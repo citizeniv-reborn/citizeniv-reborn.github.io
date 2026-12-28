@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-base=""><head><meta charset="utf-8"><script>(function(){var w;try{w=(location.search.match(/[?&]lang=(\w+)/)||[])[1]||localStorage.getItem('lang')}catch(e){}if(!w)w=((navigator.languages||[])[0]||navigator.language||'').slice(0,2).toLowerCase();if(w==='uk'||w==='ru')location.replace(w+'/lua-switch.html'+location.hash)})()</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lua for programmers | CitizenIV</title>
+<meta name="description" content="If you know JavaScript, Python, C# or anything similar, this page is enough to start writing. Variables are global by default. Write local before each one…"><link rel="icon" href="assets/icon.ico" sizes="any"><link rel="stylesheet" href="assets/style.css">
+<link rel="canonical" href="https://citizeniv-reborn.github.io/lua-switch.html"><link rel="alternate" hreflang="en" href="https://citizeniv-reborn.github.io/lua-switch.html"><link rel="alternate" hreflang="uk" href="https://citizeniv-reborn.github.io/uk/lua-switch.html"><link rel="alternate" hreflang="ru" href="https://citizeniv-reborn.github.io/ru/lua-switch.html"><link rel="alternate" hreflang="x-default" href="https://citizeniv-reborn.github.io/lua-switch.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Lua for programmers | CitizenIV"><meta property="og:description" content="If you know JavaScript, Python, C# or anything similar, this page is enough to start writing. Variables are global by default. Write local before each one…"><meta property="og:url" content="https://citizeniv-reborn.github.io/lua-switch.html"><meta property="og:image" content="https://citizeniv-reborn.github.io/assets/logo.png">
+</head><body class="">
+<header class="bar"><div><a class="brand" href="index.html"><img src="assets/logo.png" alt="CitizenIV" width="127" height="30"></a><a class="hide" href="what.html">Wiki</a><a class="hide" href="players64.html">150 players</a><a class="hide" href="natives.html">Natives</a><a class="down" href="downloads.html">Downloads</a><a class="hide" data-link="discord">Discord</a><button class="find" type="button">Search <kbd>Ctrl K</kbd></button><nav class="lang" aria-label="Language"><a href="lua-switch.html" lang="en" hreflang="en" data-lang="en" title="English" aria-current="true">EN</a><a href="uk/lua-switch.html" lang="uk" hreflang="uk" data-lang="uk" title="Українська">УКР</a><a href="ru/lua-switch.html" lang="ru" hreflang="ru" data-lang="ru" title="Русский">РУС</a></nav></div></header>
+<div class="sign l1"><div class="wrap head"><span class="bullet" title="Learn Lua">1</span><h1>Lua for programmers</h1></div></div><div class="wrap wiki l1"><nav class="rail" aria-label="Wiki pages"><details class="l1" open><summary><span class="bullet">1</span>Learn Lua</summary><ul class="stops"><li><a href="lua.html">Where to begin</a></li><li><a href="lua-basics.html">First steps</a></li><li><a href="lua-logic.html">Choices and loops</a></li><li><a href="lua-functions.html">Functions and tables</a></li><li><a href="lua-switch.html" aria-current="page">Lua for programmers</a></li><li><a href="lua-errors.html">Errors and how to find them</a></li><li><a href="lua-practice.html">Practice: a game in the chat</a></li></ul></details><details class="l2"><summary><span class="bullet">2</span>Start</summary><ul class="stops"><li><a href="what.html">What CitizenIV is</a></li><li><a href="install.html">Install the client</a></li><li><a href="join.html">Join a server</a></li><li><a href="trouble.html">Errors and fixes</a></li></ul></details><details class="l3"><summary><span class="bullet">3</span>Server</summary><ul class="stops"><li><a href="server-start.html">Set up a server</a></li><li><a href="players64.html">Up to 150 players</a></li><li><a href="config.html">citmp-server.yml</a></li><li><a href="rcon.html">Remote console (rcon)</a></li><li><a href="updates.html">Release client updates</a></li><li><a href="red-rp.html">Red RP: a roleplay server</a></li></ul></details><details class="l4"><summary><span class="bullet">4</span>Scripting</summary><ul class="stops"><li><a href="first-resource.html">Your first resource</a></li><li><a href="manifest.html">Resource manifest</a></li><li><a href="threads.html">Threads and Wait</a></li><li><a href="events.html">Events</a></li><li><a href="exports.html">Exports</a></li><li><a href="nui.html">Interfaces in HTML</a></li><li><a href="server-lua.html">Quirks of server Lua</a></li></ul></details><details class="l5"><summary><span class="bullet">5</span>Game world</summary><ul class="stops"><li><a href="players.html">Players and their numbers</a></li><li><a href="cars.html">Cars and peds</a></li><li><a href="ai.html">AI and groups</a></li><li><a href="network.html">Networked things</a></li><li><a href="spawn.html">Spawning and game modes</a></li><li><a href="draw.html">Text and blips</a></li></ul></details><details class="l6"><summary><span class="bullet">6</span>Models and maps</summary><ul class="stops"><li><a href="stream-models.html">Replace car and ped models</a></li><li><a href="add-vehicles.html">Add new vehicles</a></li><li><a href="game-files.html">Replace game files</a></li><li><a href="add-map.html">Add a map</a></li><li><a href="replace-map.html">Replace the whole map</a></li></ul></details><details class="l7"><summary><span class="bullet">7</span>Reference</summary><ul class="stops"><li><a href="natives.html">Natives</a></li><li><a href="own-natives.html">Natives of our client</a></li><li><a href="natives-how.html">How to read natives</a></li><li><a href="server-api.html">Server functions</a></li><li><a href="events-ref.html">Ready-made events</a></li><li><a href="weapons.html">Weapons</a></li><li><a href="vehicles-list.html">Vehicle models</a></li><li><a href="weather.html">Weather and time</a></li><li><a href="keys.html">Keys</a></li><li><a href="colors.html">Colour codes</a></li><li><a href="links.html">Useful links</a></li></ul></details><details class="l8"><summary><span class="bullet">8</span>Recipes</summary><ul class="stops"><li><a href="commands.html">Chat commands</a></li><li><a href="blips.html">Player blips</a></li><li><a href="teleport.html">Teleport</a></li><li><a href="saves.html">Saving and web requests</a></li><li><a href="speed.html">Speed and memory</a></li></ul></details></nav><main><article><p>If you know JavaScript, Python, C# or anything similar, this page is enough to start writing.</p>
+<h2 id="at-a-glance"><a href="#at-a-glance">At a glance</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>In Lua</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blocks</td>
+<td><code>if x then ... end</code>, <code>for ... do ... end</code>, no braces</td>
+</tr>
+<tr>
+<td>Semicolons and indents</td>
+<td>Not needed, they mean nothing</td>
+</tr>
+<tr>
+<td>Comments</td>
+<td><code>-- line</code>, <code>--[[ several lines ]]</code></td>
+</tr>
+<tr>
+<td>Not equal</td>
+<td><code>~=</code></td>
+</tr>
+<tr>
+<td>Logic</td>
+<td><code>and</code>, <code>or</code>, <code>not</code></td>
+</tr>
+<tr>
+<td>Joining strings</td>
+<td><code>..</code></td>
+</tr>
+<tr>
+<td>Length</td>
+<td><code>#list</code>, <code>#text</code></td>
+</tr>
+<tr>
+<td>No value</td>
+<td><code>nil</code></td>
+</tr>
+<tr>
+<td><code>+=</code>, <code>++</code></td>
+<td>None, write <code>i = i + 1</code></td>
+</tr>
+<tr>
+<td><code>continue</code></td>
+<td>None, use <code>goto</code> or turn the condition around</td>
+</tr>
+<tr>
+<td><code>switch</code></td>
+<td>None, use <code>elseif</code> or a table of functions</td>
+</tr>
+<tr>
+<td>Array, object, map</td>
+<td>All of them are a table</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-trips-people-up"><a href="#what-trips-people-up">What trips people up</a></h2>
+<p><strong>Variables are global by default.</strong> Write <code>local</code> before each one. Files of one resource share their globals.</p>
+<p><strong>Lists start from 1.</strong> <code>t[0]</code> works, but <code>#</code> and <code>ipairs</code> don't see it.</p>
+<p><strong><code>0</code> and <code>''</code> are true.</strong> Only <code>nil</code> and <code>false</code> are false.</p>
+<p><strong><code>#</code> doesn't like gaps.</strong> If a list has a <code>nil</code> in the middle, its length is unpredictable. Remove items with <code>table.remove</code>.</p>
+<p><strong>Division gives a fraction.</strong> <code>6 / 2</code> is <code>3.0</code>, whole division is <code>6 // 2</code>.</p>
+<p><strong>Assigning <code>nil</code> deletes a key.</strong> There is no separate command for that. The server has <a href="server-lua.html">an exception</a>.</p>
+<p><strong>Different types aren't equal.</strong> <code>'1' == 1</code> is false, and comparing them with <code>&lt;</code> is an error.</p>
+<h2 id="tables"><a href="#tables">Tables</a></h2>
+<div class="code"><pre><code><span class="kd">local</span><span class="w"> </span><span class="nv">list</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s1">'a'</span><span class="p">,</span><span class="w"> </span><span class="s1">'b'</span><span class="p">,</span><span class="w"> </span><span class="s1">'c'</span><span class="w"> </span><span class="p">}</span>
+<span class="kd">local</span><span class="w"> </span><span class="nv">map</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Niko'</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="s1">'two words'</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span>
+
+<span class="kr">for</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="nv">v</span><span class="w"> </span><span class="kr">in</span><span class="w"> </span><span class="nb">ipairs</span><span class="p">(</span><span class="nv">list</span><span class="p">)</span><span class="w"> </span><span class="kr">do</span><span class="w"> </span><span class="nb">print</span><span class="p">(</span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="nv">v</span><span class="p">)</span><span class="w"> </span><span class="kr">end</span><span class="w">      </span><span class="c1">-- in order</span>
+<span class="kr">for</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="nv">v</span><span class="w"> </span><span class="kr">in</span><span class="w"> </span><span class="nb">pairs</span><span class="p">(</span><span class="nv">map</span><span class="p">)</span><span class="w"> </span><span class="kr">do</span><span class="w"> </span><span class="nb">print</span><span class="p">(</span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="nv">v</span><span class="p">)</span><span class="w"> </span><span class="kr">end</span><span class="w">        </span><span class="c1">-- in any order</span></code></pre></div>
+<p>Tables are passed by reference. <code>==</code> compares references, not contents.</p>
+<h2 id="functions"><a href="#functions">Functions</a></h2>
+<div class="code"><pre><code><span class="kd">local</span><span class="w"> </span><span class="kr">function</span><span class="w"> </span><span class="nf">divide</span><span class="p">(</span><span class="nv">a</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="p">)</span>
+<span class="w">	</span><span class="kr">if</span><span class="w"> </span><span class="nv">b</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="kr">then</span><span class="w"> </span><span class="kr">return</span><span class="w"> </span><span class="kc">nil</span><span class="p">,</span><span class="w"> </span><span class="s1">'division by zero'</span><span class="w"> </span><span class="kr">end</span>
+<span class="w">	</span><span class="kr">return</span><span class="w"> </span><span class="nv">a</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nv">b</span>
+<span class="kr">end</span>
+
+<span class="kd">local</span><span class="w"> </span><span class="nv">result</span><span class="p">,</span><span class="w"> </span><span class="nv">err</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">divide</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nv">result</span><span class="p">,</span><span class="w"> </span><span class="nv">err</span><span class="p">)</span>
+
+<span class="kd">local</span><span class="w"> </span><span class="kr">function</span><span class="w"> </span><span class="nf">log</span><span class="p">(...)</span>
+<span class="w">	</span><span class="nb">print</span><span class="p">(</span><span class="nb">select</span><span class="p">(</span><span class="s1">'#'</span><span class="p">,</span><span class="w"> </span><span class="p">...),</span><span class="w"> </span><span class="p">...)</span>
+<span class="kr">end</span>
+<span class="nf">log</span><span class="p">(</span><span class="s1">'a'</span><span class="p">,</span><span class="w"> </span><span class="s1">'b'</span><span class="p">)</span></code></pre></div>
+<p>There can be several answers. Missing arguments become <code>nil</code>, extra ones are dropped, and there are no default values: write <code>count = count or 1</code>.</p>
+<p>Functions are ordinary values with closures, so callbacks work the way you are used to.</p>
+<h2 id="the-conditional-operator"><a href="#the-conditional-operator">The conditional operator</a></h2>
+<div class="code"><pre><code><span class="kd">local</span><span class="w"> </span><span class="nv">alive</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+<span class="kd">local</span><span class="w"> </span><span class="nv">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">alive</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="s1">'alive'</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s1">'dead'</span></code></pre></div>
+<p>It fails if the middle value is <code>false</code> or <code>nil</code>.</p>
+<h2 id="methods-and-classes"><a href="#methods-and-classes">Methods and classes</a></h2>
+<p><code>obj:method(x)</code> is short for <code>obj.method(obj, x)</code>. Classes are made with metatables:</p>
+<div class="code"><pre><code><span class="kd">local</span><span class="w"> </span><span class="nv">Account</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{}</span>
+<span class="nv">Account</span><span class="p">.</span><span class="py">__index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Account</span>
+
+<span class="kr">function</span><span class="w"> </span><span class="nc">Account</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="nv">money</span><span class="p">)</span>
+<span class="w">	</span><span class="kr">return</span><span class="w"> </span><span class="nb">setmetatable</span><span class="p">({</span><span class="w"> </span><span class="nv">money</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">money</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="nv">Account</span><span class="p">)</span>
+<span class="kr">end</span>
+
+<span class="kr">function</span><span class="w"> </span><span class="nc">Account</span><span class="p">:</span><span class="nf">pay</span><span class="p">(</span><span class="nv">sum</span><span class="p">)</span>
+<span class="w">	</span><span class="kr">if</span><span class="w"> </span><span class="nv">self</span><span class="p">.</span><span class="py">money</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nv">sum</span><span class="w"> </span><span class="kr">then</span><span class="w"> </span><span class="kr">return</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="kr">end</span>
+<span class="w">	</span><span class="nv">self</span><span class="p">.</span><span class="py">money</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">self</span><span class="p">.</span><span class="py">money</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">sum</span>
+<span class="w">	</span><span class="kr">return</span><span class="w"> </span><span class="kc">true</span>
+<span class="kr">end</span>
+
+<span class="kd">local</span><span class="w"> </span><span class="nv">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Account</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nv">a</span><span class="p">:</span><span class="nf">pay</span><span class="p">(</span><span class="mi">30</span><span class="p">),</span><span class="w"> </span><span class="nv">a</span><span class="p">.</span><span class="py">money</span><span class="p">)</span></code></pre></div>
+<p>A plain table with functions is enough for most scripts.</p>
+<h2 id="strings"><a href="#strings">Strings</a></h2>
+<p>Instead of regular expressions Lua has simpler patterns: <code>%d</code> is a digit, <code>%a</code> a letter, <code>%s</code> a space, <code>%w</code> a letter or a digit. There is no choice with <code>|</code>.</p>
+<div class="code"><pre><code><span class="kd">local</span><span class="w"> </span><span class="nv">id</span><span class="p">,</span><span class="w"> </span><span class="nv">sum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="s1">'/pay 5 200'</span><span class="p">):</span><span class="nf">match</span><span class="p">(</span><span class="s1">'^/pay%s+(%d+)%s+(%d+)$'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nv">id</span><span class="p">,</span><span class="w"> </span><span class="nv">sum</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">string.format</span><span class="p">(</span><span class="s1">'%.2f'</span><span class="p">,</span><span class="w"> </span><span class="mf">3.14159</span><span class="p">))</span></code></pre></div>
+<p><code>#</code> and <code>sub</code> count bytes, not letters. A letter outside English takes two or more.</p>
+<h2 id="errors"><a href="#errors">Errors</a></h2>
+<div class="code"><pre><code><span class="kd">local</span><span class="w"> </span><span class="nv">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">err</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">pcall</span><span class="p">(</span><span class="kr">function</span><span class="p">()</span>
+<span class="w">	</span><span class="nb">error</span><span class="p">(</span><span class="s1">'something went wrong'</span><span class="p">)</span>
+<span class="kr">end</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nv">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">err</span><span class="p">)</span></code></pre></div>
+<p><code>pcall</code> replaces <code>try</code> and <code>catch</code>.</p>
+<h2 id="what-is-special-in-citizeniv"><a href="#what-is-special-in-citizeniv">What is special in CitizenIV</a></h2>
+<ul>
+<li>There is no <code>require</code>. Files of a resource are listed in <a href="manifest.html">the manifest</a> and run in that order.</li>
+<li>Instead of <code>async</code> and <code>await</code> there are <a href="threads.html">threads</a>: <code>CreateThread</code> and <code>Wait</code>. They are coroutines, not threads of the system.</li>
+<li>The client runs Lua 5.3, the server runs <a href="server-lua.html">NeoLua</a>.</li>
+<li>Client and server talk through <a href="events.html">events</a>.</li>
+</ul><nav class="next" aria-label="Neighbouring pages"><a class="l1" href="lua-functions.html"><small>Previous page</small>Functions and tables</a><a class="l1" href="lua-errors.html"><small>Next page</small>Errors and how to find them</a></nav></article></main><nav class="toc" aria-label="On this page"><b>On this page</b><a href="#at-a-glance">At a glance</a><a href="#what-trips-people-up">What trips people up</a><a href="#tables">Tables</a><a href="#functions">Functions</a><a href="#the-conditional-operator">The conditional operator</a><a href="#methods-and-classes">Methods and classes</a><a href="#strings">Strings</a><a href="#errors">Errors</a><a href="#what-is-special-in-citizeniv">What is special in CitizenIV</a></nav></div>
+<footer><div class="wrap"><p>CitizenIV: Reborn is a community project, kept alive by its players.</p><p>Not affiliated with Rockstar Games or Take-Two Interactive. Grand Theft Auto is their trademark. You need your own copy of GTA IV to play.</p></div></footer>
+<dialog class="dlg" id="search" aria-label="Search"><form><input type="search" placeholder="What are you looking for?" autocomplete="off" aria-label="What are you looking for?"></form><div class="hits"></div></dialog>
+<script src="assets/site-config.js"></script><script src="assets/app.js"></script></body></html>

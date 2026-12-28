@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" data-base=""><head><meta charset="utf-8"><script>(function(){var w;try{w=(location.search.match(/[?&]lang=(\w+)/)||[])[1]||localStorage.getItem('lang')}catch(e){}if(!w)w=((navigator.languages||[])[0]||navigator.language||'').slice(0,2).toLowerCase();if(w==='uk'||w==='ru')location.replace(w+'/server-lua.html'+location.hash)})()</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quirks of server Lua | CitizenIV</title>
+<meta name="description" content="The client runs regular Lua 5.3. The server uses NeoLua, which looks the same but behaves differently in places. These cases were met in practice. Game…"><link rel="icon" href="assets/icon.ico" sizes="any"><link rel="stylesheet" href="assets/style.css">
+<link rel="canonical" href="https://citizeniv-reborn.github.io/server-lua.html"><link rel="alternate" hreflang="en" href="https://citizeniv-reborn.github.io/server-lua.html"><link rel="alternate" hreflang="uk" href="https://citizeniv-reborn.github.io/uk/server-lua.html"><link rel="alternate" hreflang="ru" href="https://citizeniv-reborn.github.io/ru/server-lua.html"><link rel="alternate" hreflang="x-default" href="https://citizeniv-reborn.github.io/server-lua.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Quirks of server Lua | CitizenIV"><meta property="og:description" content="The client runs regular Lua 5.3. The server uses NeoLua, which looks the same but behaves differently in places. These cases were met in practice. Game…"><meta property="og:url" content="https://citizeniv-reborn.github.io/server-lua.html"><meta property="og:image" content="https://citizeniv-reborn.github.io/assets/logo.png">
+</head><body class="">
+<header class="bar"><div><a class="brand" href="index.html"><img src="assets/logo.png" alt="CitizenIV" width="127" height="30"></a><a class="hide" href="what.html">Wiki</a><a class="hide" href="players64.html">150 players</a><a class="hide" href="natives.html">Natives</a><a class="down" href="downloads.html">Downloads</a><a class="hide" data-link="discord">Discord</a><button class="find" type="button">Search <kbd>Ctrl K</kbd></button><nav class="lang" aria-label="Language"><a href="server-lua.html" lang="en" hreflang="en" data-lang="en" title="English" aria-current="true">EN</a><a href="uk/server-lua.html" lang="uk" hreflang="uk" data-lang="uk" title="Українська">УКР</a><a href="ru/server-lua.html" lang="ru" hreflang="ru" data-lang="ru" title="Русский">РУС</a></nav></div></header>
+<div class="sign l4"><div class="wrap head"><span class="bullet" title="Scripting">4</span><h1>Quirks of server Lua</h1></div></div><div class="wrap wiki l4"><nav class="rail" aria-label="Wiki pages"><details class="l1"><summary><span class="bullet">1</span>Learn Lua</summary><ul class="stops"><li><a href="lua.html">Where to begin</a></li><li><a href="lua-basics.html">First steps</a></li><li><a href="lua-logic.html">Choices and loops</a></li><li><a href="lua-functions.html">Functions and tables</a></li><li><a href="lua-switch.html">Lua for programmers</a></li><li><a href="lua-errors.html">Errors and how to find them</a></li><li><a href="lua-practice.html">Practice: a game in the chat</a></li></ul></details><details class="l2"><summary><span class="bullet">2</span>Start</summary><ul class="stops"><li><a href="what.html">What CitizenIV is</a></li><li><a href="install.html">Install the client</a></li><li><a href="join.html">Join a server</a></li><li><a href="trouble.html">Errors and fixes</a></li></ul></details><details class="l3"><summary><span class="bullet">3</span>Server</summary><ul class="stops"><li><a href="server-start.html">Set up a server</a></li><li><a href="players64.html">Up to 150 players</a></li><li><a href="config.html">citmp-server.yml</a></li><li><a href="rcon.html">Remote console (rcon)</a></li><li><a href="updates.html">Release client updates</a></li><li><a href="red-rp.html">Red RP: a roleplay server</a></li></ul></details><details class="l4" open><summary><span class="bullet">4</span>Scripting</summary><ul class="stops"><li><a href="first-resource.html">Your first resource</a></li><li><a href="manifest.html">Resource manifest</a></li><li><a href="threads.html">Threads and Wait</a></li><li><a href="events.html">Events</a></li><li><a href="exports.html">Exports</a></li><li><a href="nui.html">Interfaces in HTML</a></li><li><a href="server-lua.html" aria-current="page">Quirks of server Lua</a></li></ul></details><details class="l5"><summary><span class="bullet">5</span>Game world</summary><ul class="stops"><li><a href="players.html">Players and their numbers</a></li><li><a href="cars.html">Cars and peds</a></li><li><a href="ai.html">AI and groups</a></li><li><a href="network.html">Networked things</a></li><li><a href="spawn.html">Spawning and game modes</a></li><li><a href="draw.html">Text and blips</a></li></ul></details><details class="l6"><summary><span class="bullet">6</span>Models and maps</summary><ul class="stops"><li><a href="stream-models.html">Replace car and ped models</a></li><li><a href="add-vehicles.html">Add new vehicles</a></li><li><a href="game-files.html">Replace game files</a></li><li><a href="add-map.html">Add a map</a></li><li><a href="replace-map.html">Replace the whole map</a></li></ul></details><details class="l7"><summary><span class="bullet">7</span>Reference</summary><ul class="stops"><li><a href="natives.html">Natives</a></li><li><a href="own-natives.html">Natives of our client</a></li><li><a href="natives-how.html">How to read natives</a></li><li><a href="server-api.html">Server functions</a></li><li><a href="events-ref.html">Ready-made events</a></li><li><a href="weapons.html">Weapons</a></li><li><a href="vehicles-list.html">Vehicle models</a></li><li><a href="weather.html">Weather and time</a></li><li><a href="keys.html">Keys</a></li><li><a href="colors.html">Colour codes</a></li><li><a href="links.html">Useful links</a></li></ul></details><details class="l8"><summary><span class="bullet">8</span>Recipes</summary><ul class="stops"><li><a href="commands.html">Chat commands</a></li><li><a href="blips.html">Player blips</a></li><li><a href="teleport.html">Teleport</a></li><li><a href="saves.html">Saving and web requests</a></li><li><a href="speed.html">Speed and memory</a></li></ul></details></nav><main><article><p>The client runs regular Lua 5.3. The server uses NeoLua, which looks the same but behaves differently in places. These cases were met in practice.</p>
+<h2 id="what-is-different"><a href="#what-is-different">What is different</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>What happens</th>
+<th>What to write</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>next(t)</code> after the first entry was removed</td>
+<td>Says the table is empty</td>
+<td>Check with <code>for _ in pairs(t) do</code></td>
+</tr>
+<tr>
+<td><code>t[key] = nil</code> when there is no such key</td>
+<td>Adds an empty entry that <code>pairs</code> returns</td>
+<td>Check first: <code>if t[key] ~= nil then</code></td>
+</tr>
+<tr>
+<td>Whole-number keys of different sizes in one table</td>
+<td>An error on access</td>
+<td>Use string keys: <code>t['p' .. id]</code></td>
+</tr>
+<tr>
+<td>Number of handler parameters</td>
+<td>Fewer than the event sends is fine. More than it sends, or <code>...</code>: the handler doesn't run, the log says <code>Number of parameters</code></td>
+<td>Declare no more than the event sends</td>
+</tr>
+<tr>
+<td><code>table.sort</code> on large tables</td>
+<td>Slow</td>
+<td>Sort less often, or split into groups</td>
+</tr>
+<tr>
+<td><code>io.open</code></td>
+<td>Works</td>
+<td>You can read and write files of the server</td>
+</tr>
+<tr>
+<td><code>os.time()</code></td>
+<td>The value can't be sent to a client</td>
+<td><code>math.floor(os.time())</code></td>
+</tr>
+<tr>
+<td>Numbers in text, when Windows uses a decimal comma</td>
+<td><code>1.5 .. ''</code> gives <code>1,5</code> and breaks files separated by commas</td>
+<td><code>(tostring(n):gsub('[,]', function() return '.' end))</code></td>
+</tr>
+<tr>
+<td><code>'%%'</code> in the replacement of <code>gsub</code></td>
+<td>Becomes <code>$</code></td>
+<td>Use a function that returns the text</td>
+</tr>
+<tr>
+<td><code>io.close(nil)</code></td>
+<td>An error that stops the handler</td>
+<td>Close only a file that has been opened</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="is-the-table-empty"><a href="#is-the-table-empty">Is the table empty</a></h2>
+<div class="code"><pre><code><span class="kd">local</span><span class="w"> </span><span class="kr">function</span><span class="w"> </span><span class="nf">isEmpty</span><span class="p">(</span><span class="nv">t</span><span class="p">)</span>
+<span class="w">	</span><span class="kr">for</span><span class="w"> </span><span class="nv">_</span><span class="w"> </span><span class="kr">in</span><span class="w"> </span><span class="nb">pairs</span><span class="p">(</span><span class="nv">t</span><span class="p">)</span><span class="w"> </span><span class="kr">do</span><span class="w"> </span><span class="kr">return</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="kr">end</span>
+<span class="w">	</span><span class="kr">return</span><span class="w"> </span><span class="kc">true</span>
+<span class="kr">end</span></code></pre></div>
+<h2 id="remove-safely"><a href="#remove-safely">Remove safely</a></h2>
+<div class="code"><pre><code><span class="kd">local</span><span class="w"> </span><span class="kr">function</span><span class="w"> </span><span class="nf">forget</span><span class="p">(</span><span class="nv">t</span><span class="p">,</span><span class="w"> </span><span class="nv">key</span><span class="p">)</span>
+<span class="w">	</span><span class="kr">if</span><span class="w"> </span><span class="nv">t</span><span class="p">[</span><span class="nv">key</span><span class="p">]</span><span class="w"> </span><span class="o">~=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="kr">then</span><span class="w"> </span><span class="nv">t</span><span class="p">[</span><span class="nv">key</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="kr">end</span>
+<span class="kr">end</span>
+
+<span class="nf">AddEventHandler</span><span class="p">(</span><span class="s1">'playerDropped'</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">()</span>
+<span class="w">	</span><span class="nf">forget</span><span class="p">(</span><span class="nv">balance</span><span class="p">,</span><span class="w"> </span><span class="nv">source</span><span class="p">)</span>
+<span class="kr">end</span><span class="p">)</span></code></pre></div>
+<h2 id="don-t-change-a-table-while-walking-through-it"><a href="#don-t-change-a-table-while-walking-through-it">Don't change a table while walking through it</a></h2>
+<div class="code"><pre><code><span class="kd">local</span><span class="w"> </span><span class="nv">old</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{}</span>
+<span class="kr">for</span><span class="w"> </span><span class="nv">id</span><span class="p">,</span><span class="w"> </span><span class="nv">time</span><span class="w"> </span><span class="kr">in</span><span class="w"> </span><span class="nb">pairs</span><span class="p">(</span><span class="nv">bans</span><span class="p">)</span><span class="w"> </span><span class="kr">do</span>
+<span class="w">	</span><span class="kr">if</span><span class="w"> </span><span class="nv">time</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nv">now</span><span class="w"> </span><span class="kr">then</span><span class="w"> </span><span class="nv">old</span><span class="p">[</span><span class="o">#</span><span class="nv">old</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">id</span><span class="w"> </span><span class="kr">end</span>
+<span class="kr">end</span>
+<span class="kr">for</span><span class="w"> </span><span class="nv">_</span><span class="p">,</span><span class="w"> </span><span class="nv">id</span><span class="w"> </span><span class="kr">in</span><span class="w"> </span><span class="nb">ipairs</span><span class="p">(</span><span class="nv">old</span><span class="p">)</span><span class="w"> </span><span class="kr">do</span><span class="w"> </span><span class="nv">bans</span><span class="p">[</span><span class="nv">id</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="kr">end</span></code></pre></div>
+<h2 id="what-the-server-doesn-t-have"><a href="#what-the-server-doesn-t-have">What the server doesn't have</a></h2>
+<p>Game natives, threads and <code>Wait</code>. Only the client knows coordinates, health and cars: ask it with an event.</p><nav class="next" aria-label="Neighbouring pages"><a class="l4" href="nui.html"><small>Previous page</small>Interfaces in HTML</a><a class="l5" href="players.html"><small>Next page</small>Players and their numbers</a></nav></article></main><nav class="toc" aria-label="On this page"><b>On this page</b><a href="#what-is-different">What is different</a><a href="#is-the-table-empty">Is the table empty</a><a href="#remove-safely">Remove safely</a><a href="#don-t-change-a-table-while-walking-through-it">Don't change a table while walking through it</a><a href="#what-the-server-doesn-t-have">What the server doesn't have</a></nav></div>
+<footer><div class="wrap"><p>CitizenIV: Reborn is a community project, kept alive by its players.</p><p>Not affiliated with Rockstar Games or Take-Two Interactive. Grand Theft Auto is their trademark. You need your own copy of GTA IV to play.</p></div></footer>
+<dialog class="dlg" id="search" aria-label="Search"><form><input type="search" placeholder="What are you looking for?" autocomplete="off" aria-label="What are you looking for?"></form><div class="hits"></div></dialog>
+<script src="assets/site-config.js"></script><script src="assets/app.js"></script></body></html>

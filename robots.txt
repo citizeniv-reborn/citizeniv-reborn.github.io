@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://citizeniv-reborn.github.io/sitemap.xml

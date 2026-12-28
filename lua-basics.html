@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-base=""><head><meta charset="utf-8"><script>(function(){var w;try{w=(location.search.match(/[?&]lang=(\w+)/)||[])[1]||localStorage.getItem('lang')}catch(e){}if(!w)w=((navigator.languages||[])[0]||navigator.language||'').slice(0,2).toLowerCase();if(w==='uk'||w==='ru')location.replace(w+'/lua-basics.html'+location.hash)})()</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>First steps | CitizenIV</title>
+<meta name="description" content="For those who have never programmed. Run every example and change something in it: that is how it sticks. The computer reads the commands from top to bottom…"><link rel="icon" href="assets/icon.ico" sizes="any"><link rel="stylesheet" href="assets/style.css">
+<link rel="canonical" href="https://citizeniv-reborn.github.io/lua-basics.html"><link rel="alternate" hreflang="en" href="https://citizeniv-reborn.github.io/lua-basics.html"><link rel="alternate" hreflang="uk" href="https://citizeniv-reborn.github.io/uk/lua-basics.html"><link rel="alternate" hreflang="ru" href="https://citizeniv-reborn.github.io/ru/lua-basics.html"><link rel="alternate" hreflang="x-default" href="https://citizeniv-reborn.github.io/lua-basics.html">
+<meta property="og:type" content="website"><meta property="og:title" content="First steps | CitizenIV"><meta property="og:description" content="For those who have never programmed. Run every example and change something in it: that is how it sticks. The computer reads the commands from top to bottom…"><meta property="og:url" content="https://citizeniv-reborn.github.io/lua-basics.html"><meta property="og:image" content="https://citizeniv-reborn.github.io/assets/logo.png">
+</head><body class="">
+<header class="bar"><div><a class="brand" href="index.html"><img src="assets/logo.png" alt="CitizenIV" width="127" height="30"></a><a class="hide" href="what.html">Wiki</a><a class="hide" href="players64.html">150 players</a><a class="hide" href="natives.html">Natives</a><a class="down" href="downloads.html">Downloads</a><a class="hide" data-link="discord">Discord</a><button class="find" type="button">Search <kbd>Ctrl K</kbd></button><nav class="lang" aria-label="Language"><a href="lua-basics.html" lang="en" hreflang="en" data-lang="en" title="English" aria-current="true">EN</a><a href="uk/lua-basics.html" lang="uk" hreflang="uk" data-lang="uk" title="Українська">УКР</a><a href="ru/lua-basics.html" lang="ru" hreflang="ru" data-lang="ru" title="Русский">РУС</a></nav></div></header>
+<div class="sign l1"><div class="wrap head"><span class="bullet" title="Learn Lua">1</span><h1>First steps</h1></div></div><div class="wrap wiki l1"><nav class="rail" aria-label="Wiki pages"><details class="l1" open><summary><span class="bullet">1</span>Learn Lua</summary><ul class="stops"><li><a href="lua.html">Where to begin</a></li><li><a href="lua-basics.html" aria-current="page">First steps</a></li><li><a href="lua-logic.html">Choices and loops</a></li><li><a href="lua-functions.html">Functions and tables</a></li><li><a href="lua-switch.html">Lua for programmers</a></li><li><a href="lua-errors.html">Errors and how to find them</a></li><li><a href="lua-practice.html">Practice: a game in the chat</a></li></ul></details><details class="l2"><summary><span class="bullet">2</span>Start</summary><ul class="stops"><li><a href="what.html">What CitizenIV is</a></li><li><a href="install.html">Install the client</a></li><li><a href="join.html">Join a server</a></li><li><a href="trouble.html">Errors and fixes</a></li></ul></details><details class="l3"><summary><span class="bullet">3</span>Server</summary><ul class="stops"><li><a href="server-start.html">Set up a server</a></li><li><a href="players64.html">Up to 150 players</a></li><li><a href="config.html">citmp-server.yml</a></li><li><a href="rcon.html">Remote console (rcon)</a></li><li><a href="updates.html">Release client updates</a></li><li><a href="red-rp.html">Red RP: a roleplay server</a></li></ul></details><details class="l4"><summary><span class="bullet">4</span>Scripting</summary><ul class="stops"><li><a href="first-resource.html">Your first resource</a></li><li><a href="manifest.html">Resource manifest</a></li><li><a href="threads.html">Threads and Wait</a></li><li><a href="events.html">Events</a></li><li><a href="exports.html">Exports</a></li><li><a href="nui.html">Interfaces in HTML</a></li><li><a href="server-lua.html">Quirks of server Lua</a></li></ul></details><details class="l5"><summary><span class="bullet">5</span>Game world</summary><ul class="stops"><li><a href="players.html">Players and their numbers</a></li><li><a href="cars.html">Cars and peds</a></li><li><a href="ai.html">AI and groups</a></li><li><a href="network.html">Networked things</a></li><li><a href="spawn.html">Spawning and game modes</a></li><li><a href="draw.html">Text and blips</a></li></ul></details><details class="l6"><summary><span class="bullet">6</span>Models and maps</summary><ul class="stops"><li><a href="stream-models.html">Replace car and ped models</a></li><li><a href="add-vehicles.html">Add new vehicles</a></li><li><a href="game-files.html">Replace game files</a></li><li><a href="add-map.html">Add a map</a></li><li><a href="replace-map.html">Replace the whole map</a></li></ul></details><details class="l7"><summary><span class="bullet">7</span>Reference</summary><ul class="stops"><li><a href="natives.html">Natives</a></li><li><a href="own-natives.html">Natives of our client</a></li><li><a href="natives-how.html">How to read natives</a></li><li><a href="server-api.html">Server functions</a></li><li><a href="events-ref.html">Ready-made events</a></li><li><a href="weapons.html">Weapons</a></li><li><a href="vehicles-list.html">Vehicle models</a></li><li><a href="weather.html">Weather and time</a></li><li><a href="keys.html">Keys</a></li><li><a href="colors.html">Colour codes</a></li><li><a href="links.html">Useful links</a></li></ul></details><details class="l8"><summary><span class="bullet">8</span>Recipes</summary><ul class="stops"><li><a href="commands.html">Chat commands</a></li><li><a href="blips.html">Player blips</a></li><li><a href="teleport.html">Teleport</a></li><li><a href="saves.html">Saving and web requests</a></li><li><a href="speed.html">Speed and memory</a></li></ul></details></nav><main><article><p>For those who have never programmed. Run every example and change something in it: that is how it sticks.</p>
+<h2 id="a-program-is-a-list-of-commands"><a href="#a-program-is-a-list-of-commands">A program is a list of commands</a></h2>
+<div class="code"><pre><code><span class="nb">print</span><span class="p">(</span><span class="s1">'Hello'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Welcome to Liberty City'</span><span class="p">)</span></code></pre></div>
+<p>The computer reads the commands from top to bottom and does them one by one. <code>print</code> shows text. The brackets hold what to show, and text always goes in quotes.</p>
+<h2 id="notes-for-yourself"><a href="#notes-for-yourself">Notes for yourself</a></h2>
+<div class="code"><pre><code><span class="c1">-- the computer skips this line</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Hello'</span><span class="p">)</span><span class="w">      </span><span class="c1">-- and everything after two dashes</span></code></pre></div>
+<h2 id="variables"><a href="#variables">Variables</a></h2>
+<p>A variable is a box with a name. You put a value into it and use it later by the name:</p>
+<div class="code"><pre><code><span class="kd">local</span><span class="w"> </span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Niko'</span>
+<span class="kd">local</span><span class="w"> </span><span class="nv">money</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">100</span>
+
+<span class="nv">money</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">money</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">50</span><span class="w">      </span><span class="c1">-- add 50 to the old value</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="nv">name</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nv">money</span><span class="p">)</span><span class="w">            </span><span class="c1">-- 150</span></code></pre></div>
+<ul>
+<li><code>local</code> is written once, when the variable is created.</li>
+<li><code>=</code> means "put into the box". It has nothing to do with being equal.</li>
+<li>A name consists of English letters, digits and <code>_</code>, and doesn't start with a digit.</li>
+<li><code>money</code> and <code>Money</code> are two different variables.</li>
+</ul>
+<h2 id="kinds-of-values"><a href="#kinds-of-values">Kinds of values</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Example</th>
+<th>What it is for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Text</td>
+<td><code>'Niko'</code> or <code>"Niko"</code></td>
+<td>Names, messages</td>
+</tr>
+<tr>
+<td>A number</td>
+<td><code>100</code>, <code>2.5</code>, <code>-7</code></td>
+<td>Money, health, coordinates</td>
+</tr>
+<tr>
+<td>Yes or no</td>
+<td><code>true</code>, <code>false</code></td>
+<td>Is the door open, is the player alive</td>
+</tr>
+<tr>
+<td>Nothing</td>
+<td><code>nil</code></td>
+<td>The box is empty or doesn't exist</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>'100'</code> in quotes is text, <code>100</code> without quotes is a number. <code>tonumber('100')</code> turns text into a number.</p>
+<h2 id="arithmetic"><a href="#arithmetic">Arithmetic</a></h2>
+<div class="code"><pre><code><span class="nb">print</span><span class="p">(</span><span class="mi">10</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w">      </span><span class="c1">-- 20</span>
+<span class="nb">print</span><span class="p">(</span><span class="mi">7</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w">           </span><span class="c1">-- 3.5</span>
+<span class="nb">print</span><span class="p">(</span><span class="mi">7</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w">           </span><span class="c1">-- 1, the remainder of the division</span></code></pre></div>
+<h2 id="joining-text"><a href="#joining-text">Joining text</a></h2>
+<p>Two dots glue pieces together:</p>
+<div class="code"><pre><code><span class="kd">local</span><span class="w"> </span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Niko'</span>
+<span class="kd">local</span><span class="w"> </span><span class="nv">money</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">150</span>
+<span class="nb">print</span><span class="p">(</span><span class="nv">name</span><span class="w"> </span><span class="o">..</span><span class="w"> </span><span class="s1">' has '</span><span class="w"> </span><span class="o">..</span><span class="w"> </span><span class="nv">money</span><span class="w"> </span><span class="o">..</span><span class="w"> </span><span class="s1">' dollars'</span><span class="p">)</span></code></pre></div>
+<h2 id="try-it-yourself"><a href="#try-it-yourself">Try it yourself</a></h2>
+<p>A taxi ride costs 5 dollars plus 2 dollars for every kilometre. Make a variable with the distance and show the price of the ride. Check yourself:</p>
+<div class="code"><pre><code><span class="kd">local</span><span class="w"> </span><span class="nv">distance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">12</span>
+<span class="kd">local</span><span class="w"> </span><span class="nv">price</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">distance</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'The ride costs '</span><span class="w"> </span><span class="o">..</span><span class="w"> </span><span class="nv">price</span><span class="w"> </span><span class="o">..</span><span class="w"> </span><span class="s1">' dollars'</span><span class="p">)</span><span class="w">      </span><span class="c1">-- 29</span></code></pre></div>
+<p>Next: <a href="lua-logic.html">choices and loops</a>.</p><nav class="next" aria-label="Neighbouring pages"><a class="l1" href="lua.html"><small>Previous page</small>Where to begin</a><a class="l1" href="lua-logic.html"><small>Next page</small>Choices and loops</a></nav></article></main><nav class="toc" aria-label="On this page"><b>On this page</b><a href="#a-program-is-a-list-of-commands">A program is a list of commands</a><a href="#notes-for-yourself">Notes for yourself</a><a href="#variables">Variables</a><a href="#kinds-of-values">Kinds of values</a><a href="#arithmetic">Arithmetic</a><a href="#joining-text">Joining text</a><a href="#try-it-yourself">Try it yourself</a></nav></div>
+<footer><div class="wrap"><p>CitizenIV: Reborn is a community project, kept alive by its players.</p><p>Not affiliated with Rockstar Games or Take-Two Interactive. Grand Theft Auto is their trademark. You need your own copy of GTA IV to play.</p></div></footer>
+<dialog class="dlg" id="search" aria-label="Search"><form><input type="search" placeholder="What are you looking for?" autocomplete="off" aria-label="What are you looking for?"></form><div class="hits"></div></dialog>
+<script src="assets/site-config.js"></script><script src="assets/app.js"></script></body></html>

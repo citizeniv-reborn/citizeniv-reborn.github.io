@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" data-base=""><head><meta charset="utf-8"><script>(function(){var w;try{w=(location.search.match(/[?&]lang=(\w+)/)||[])[1]||localStorage.getItem('lang')}catch(e){}if(!w)w=((navigator.languages||[])[0]||navigator.language||'').slice(0,2).toLowerCase();if(w==='uk'||w==='ru')location.replace(w+'/server-api.html'+location.hash)})()</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Server functions | CitizenIV</title>
+<meta name="description" content="Everything server scripts can use besides Lua itself. id everywhere below is the server ID of a player. In an event sent by a client it is source."><link rel="icon" href="assets/icon.ico" sizes="any"><link rel="stylesheet" href="assets/style.css">
+<link rel="canonical" href="https://citizeniv-reborn.github.io/server-api.html"><link rel="alternate" hreflang="en" href="https://citizeniv-reborn.github.io/server-api.html"><link rel="alternate" hreflang="uk" href="https://citizeniv-reborn.github.io/uk/server-api.html"><link rel="alternate" hreflang="ru" href="https://citizeniv-reborn.github.io/ru/server-api.html"><link rel="alternate" hreflang="x-default" href="https://citizeniv-reborn.github.io/server-api.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Server functions | CitizenIV"><meta property="og:description" content="Everything server scripts can use besides Lua itself. id everywhere below is the server ID of a player. In an event sent by a client it is source."><meta property="og:url" content="https://citizeniv-reborn.github.io/server-api.html"><meta property="og:image" content="https://citizeniv-reborn.github.io/assets/logo.png">
+</head><body class="">
+<header class="bar"><div><a class="brand" href="index.html"><img src="assets/logo.png" alt="CitizenIV" width="127" height="30"></a><a class="hide" href="what.html">Wiki</a><a class="hide" href="players64.html">150 players</a><a class="hide" href="natives.html">Natives</a><a class="down" href="downloads.html">Downloads</a><a class="hide" data-link="discord">Discord</a><button class="find" type="button">Search <kbd>Ctrl K</kbd></button><nav class="lang" aria-label="Language"><a href="server-api.html" lang="en" hreflang="en" data-lang="en" title="English" aria-current="true">EN</a><a href="uk/server-api.html" lang="uk" hreflang="uk" data-lang="uk" title="Українська">УКР</a><a href="ru/server-api.html" lang="ru" hreflang="ru" data-lang="ru" title="Русский">РУС</a></nav></div></header>
+<div class="sign l7"><div class="wrap head"><span class="bullet" title="Reference">7</span><h1>Server functions</h1></div></div><div class="wrap wiki l7"><nav class="rail" aria-label="Wiki pages"><details class="l1"><summary><span class="bullet">1</span>Learn Lua</summary><ul class="stops"><li><a href="lua.html">Where to begin</a></li><li><a href="lua-basics.html">First steps</a></li><li><a href="lua-logic.html">Choices and loops</a></li><li><a href="lua-functions.html">Functions and tables</a></li><li><a href="lua-switch.html">Lua for programmers</a></li><li><a href="lua-errors.html">Errors and how to find them</a></li><li><a href="lua-practice.html">Practice: a game in the chat</a></li></ul></details><details class="l2"><summary><span class="bullet">2</span>Start</summary><ul class="stops"><li><a href="what.html">What CitizenIV is</a></li><li><a href="install.html">Install the client</a></li><li><a href="join.html">Join a server</a></li><li><a href="trouble.html">Errors and fixes</a></li></ul></details><details class="l3"><summary><span class="bullet">3</span>Server</summary><ul class="stops"><li><a href="server-start.html">Set up a server</a></li><li><a href="players64.html">Up to 150 players</a></li><li><a href="config.html">citmp-server.yml</a></li><li><a href="rcon.html">Remote console (rcon)</a></li><li><a href="updates.html">Release client updates</a></li><li><a href="red-rp.html">Red RP: a roleplay server</a></li></ul></details><details class="l4"><summary><span class="bullet">4</span>Scripting</summary><ul class="stops"><li><a href="first-resource.html">Your first resource</a></li><li><a href="manifest.html">Resource manifest</a></li><li><a href="threads.html">Threads and Wait</a></li><li><a href="events.html">Events</a></li><li><a href="exports.html">Exports</a></li><li><a href="nui.html">Interfaces in HTML</a></li><li><a href="server-lua.html">Quirks of server Lua</a></li></ul></details><details class="l5"><summary><span class="bullet">5</span>Game world</summary><ul class="stops"><li><a href="players.html">Players and their numbers</a></li><li><a href="cars.html">Cars and peds</a></li><li><a href="ai.html">AI and groups</a></li><li><a href="network.html">Networked things</a></li><li><a href="spawn.html">Spawning and game modes</a></li><li><a href="draw.html">Text and blips</a></li></ul></details><details class="l6"><summary><span class="bullet">6</span>Models and maps</summary><ul class="stops"><li><a href="stream-models.html">Replace car and ped models</a></li><li><a href="add-vehicles.html">Add new vehicles</a></li><li><a href="game-files.html">Replace game files</a></li><li><a href="add-map.html">Add a map</a></li><li><a href="replace-map.html">Replace the whole map</a></li></ul></details><details class="l7" open><summary><span class="bullet">7</span>Reference</summary><ul class="stops"><li><a href="natives.html">Natives</a></li><li><a href="own-natives.html">Natives of our client</a></li><li><a href="natives-how.html">How to read natives</a></li><li><a href="server-api.html" aria-current="page">Server functions</a></li><li><a href="events-ref.html">Ready-made events</a></li><li><a href="weapons.html">Weapons</a></li><li><a href="vehicles-list.html">Vehicle models</a></li><li><a href="weather.html">Weather and time</a></li><li><a href="keys.html">Keys</a></li><li><a href="colors.html">Colour codes</a></li><li><a href="links.html">Useful links</a></li></ul></details><details class="l8"><summary><span class="bullet">8</span>Recipes</summary><ul class="stops"><li><a href="commands.html">Chat commands</a></li><li><a href="blips.html">Player blips</a></li><li><a href="teleport.html">Teleport</a></li><li><a href="saves.html">Saving and web requests</a></li><li><a href="speed.html">Speed and memory</a></li></ul></details></nav><main><article><p>Everything server scripts can use besides Lua itself.</p>
+<h2 id="players"><a href="#players">Players</a></h2>
+<p><code>id</code> everywhere below is the server ID of a player. In an event sent by a client it is <code>source</code>.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>What it returns or does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GetPlayers()</code></td>
+<td>Table of server IDs</td>
+</tr>
+<tr>
+<td><code>GetPlayerName(id)</code></td>
+<td>Nickname, or <code>nil</code> if there is no such player</td>
+</tr>
+<tr>
+<td><code>SetPlayerName(id, name)</code></td>
+<td>Changes the nickname</td>
+</tr>
+<tr>
+<td><code>GetPlayerIdentifiers(id)</code></td>
+<td>Table of identifiers</td>
+</tr>
+<tr>
+<td><code>GetPlayerGuid(id)</code></td>
+<td>GUID of the player</td>
+</tr>
+<tr>
+<td><code>GetPlayerPing(id)</code></td>
+<td>Ping in milliseconds</td>
+</tr>
+<tr>
+<td><code>GetPlayerEP(id)</code></td>
+<td>Address in the form <code>ip:port</code></td>
+</tr>
+<tr>
+<td><code>GetPlayerLastMsg(id)</code></td>
+<td>Milliseconds since the last data from him</td>
+</tr>
+<tr>
+<td><code>GetHostId()</code></td>
+<td>ID of the player who hosts the session</td>
+</tr>
+<tr>
+<td><code>GetMaxPlayers()</code></td>
+<td>Number of slots. Only in the build with 150-player support</td>
+</tr>
+<tr>
+<td><code>DropPlayer(id, reason)</code></td>
+<td>Disconnects</td>
+</tr>
+<tr>
+<td><code>TempBanPlayer(id, reason)</code></td>
+<td>Disconnects and blocks for a while</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="events"><a href="#events">Events</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>source</code></td>
+<td>Not a function but a variable: server ID of the player whose client sent the current event. See <a href="events.html#who-sent-it">who sent it</a></td>
+</tr>
+<tr>
+<td><code>AddEventHandler(name, f)</code></td>
+<td>Handles an event</td>
+</tr>
+<tr>
+<td><code>RegisterServerEvent(name)</code></td>
+<td>Lets clients send this event</td>
+</tr>
+<tr>
+<td><code>TriggerEvent(name, ...)</code></td>
+<td>Triggers an event on the same side, here on the server. Clients don't get it. Returns <code>false</code> if it was cancelled</td>
+</tr>
+<tr>
+<td><code>TriggerClientEvent(name, id, ...)</code></td>
+<td>Sends to the client of the player with this server ID. <code>source</code> answers the one who sent the current event, <code>-1</code> is everybody</td>
+</tr>
+<tr>
+<td><code>CancelEvent()</code></td>
+<td>Cancels the current event</td>
+</tr>
+<tr>
+<td><code>WasEventCanceled()</code></td>
+<td>Whether the last event was cancelled</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="resources-and-the-server"><a href="#resources-and-the-server">Resources and the server</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>StartResource(name)</code>, <code>StopResource(name)</code></td>
+<td>Starts or stops a resource</td>
+</tr>
+<tr>
+<td><code>GetInvokingResource()</code></td>
+<td>Which resource made the call</td>
+</tr>
+<tr>
+<td><code>SetGameType(text)</code></td>
+<td>Game mode name in the server list</td>
+</tr>
+<tr>
+<td><code>GetInstanceId()</code></td>
+<td>A random number of this launch</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="everything-else"><a href="#everything-else">Everything else</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SetTimeout(ms, f)</code></td>
+<td>Runs a function later</td>
+</tr>
+<tr>
+<td><code>PerformHttpRequest(url, f, method, data, headers)</code></td>
+<td><a href="saves.html#web-requests">Web request</a></td>
+</tr>
+<tr>
+<td><code>print(...)</code></td>
+<td>Writes to the server log</td>
+</tr>
+<tr>
+<td><code>RconPrint(text)</code></td>
+<td>Answers in rcon</td>
+</tr>
+<tr>
+<td><code>RconLog(table)</code></td>
+<td>A record for outside programs that read the log</td>
+</tr>
+</tbody>
+</table></div><nav class="next" aria-label="Neighbouring pages"><a class="l7" href="natives-how.html"><small>Previous page</small>How to read natives</a><a class="l7" href="events-ref.html"><small>Next page</small>Ready-made events</a></nav></article></main><nav class="toc" aria-label="On this page"><b>On this page</b><a href="#players">Players</a><a href="#events">Events</a><a href="#resources-and-the-server">Resources and the server</a><a href="#everything-else">Everything else</a></nav></div>
+<footer><div class="wrap"><p>CitizenIV: Reborn is a community project, kept alive by its players.</p><p>Not affiliated with Rockstar Games or Take-Two Interactive. Grand Theft Auto is their trademark. You need your own copy of GTA IV to play.</p></div></footer>
+<dialog class="dlg" id="search" aria-label="Search"><form><input type="search" placeholder="What are you looking for?" autocomplete="off" aria-label="What are you looking for?"></form><div class="hits"></div></dialog>
+<script src="assets/site-config.js"></script><script src="assets/app.js"></script></body></html>
