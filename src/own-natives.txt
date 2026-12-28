@@ -1,0 +1,9 @@
+# Natives that only this client has. One per line, fields between " | ":
+# name | parameters | what it returns | types of the parameters (V car, i whole number, b true or false, s text, f fractional, P ped, O object, U player ID, m model) | description
+# Every one also needs a section "## Name" in pages/own-natives.md. Then run build.py: it goes to the page, to the list of natives and to the search
+GetGamePool | poolName | list | s | All peds, vehicles or objects that exist on this computer now
+SetIndicatorLight | vehicle, id, set | | Vib | Turns the left or the right turn signals on and off
+IsIndicatorLightOn | vehicle, id | on | Vi | Whether a script has turned these signals on
+SetVehicleSubwoofer | vehicle, set | | Vb | Turns the loud speakers of a car on and off: its radio is heard outside
+IsVehicleSubwooferOn | vehicle | on | V | Whether the loud speakers of a car are on
+GetClientVersion | | version | | The number of the client release

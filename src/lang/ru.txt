@@ -1,0 +1,2420 @@
+What CitizenIV is	Что такое CitizenIV
+CitizenIV is a multiplayer client and server for GTA IV. Anyone can run a server and write its rules in Lua.	CitizenIV это клиент и сервер для сетевой игры в GTA IV. Любой может запустить свой сервер и написать для него правила на Lua.
+The three parts	Три части
+Part	Часть
+What it does	Что делает
+Client	Клиент
+Starts your copy of GTA IV, connects to a server, downloads its resources and runs client scripts	Запускает твою копию GTA IV, подключается к серверу, скачивает его ресурсы и выполняет клиентские скрипты
+Server	Сервер
+Lets players in, hands out resources and runs server scripts	Впускает игроков, раздаёт ресурсы и выполняет серверные скрипты
+Resource	Ресурс
+A folder with scripts, a map, models or an interface. Everything on a server is built from resources	Папка со скриптами, картой, моделями или интерфейсом. Из ресурсов состоит всё на сервере
+The game world lives on the players' computers: cars, pedestrians and physics are calculated there. The server doesn't see the world, it passes data and events between players. Keep this in mind whenever you write a script.	Игровой мир живёт на компьютерах игроков: там считаются машины, пешеходы и физика. Сервер мира не видит, он передаёт данные и события между игроками. Помни об этом, когда пишешь скрипт.
+Who runs it now	Кто ведёт проект сейчас
+The original developer has ended support. The client, the server and this wiki are looked after by the CitizenIV: Reborn community. Many of the guides here began as vlados's notes in the `#wiki` channel on Discord.	Первый разработчик прекратил поддержку. Клиентом, сервером и этой вики занимается сообщество CitizenIV: Reborn. Многие здешние инструкции выросли из заметок vlados в канале `#wiki` в Discord.
+You need your own game	Нужна своя игра
+CitizenIV doesn't include GTA IV and doesn't replace it. The project isn't affiliated with Rockstar Games or Take-Two Interactive.	CitizenIV не содержит GTA IV и не заменяет её. Проект не связан с Rockstar Games и Take-Two Interactive.
+Where to go next	Куда дальше
+To play: [install the client](install.html).	Чтобы играть: [установи клиент](install.html).
+To run a server: [set one up](server-start.html).	Чтобы завести сервер: [запусти его](server-start.html).
+To write a game mode: [your first resource](first-resource.html).	Чтобы написать режим: [первый ресурс](first-resource.html).
+Install the client	Установка клиента
+You need GTA IV installed and a separate folder for the client.	Нужны установленная GTA IV и отдельная папка для клиента.
+Prepare the game	Подготовь игру
+Before the first launch, check that your GTA IV folder has a text file called `commandline.txt` with at least these lines:	Перед первым запуском проверь, что в папке GTA IV есть текстовый файл `commandline.txt` хотя бы с такими строками:
+Install	Установка
+Download the client from the [downloads page](downloads.html).	Скачай клиент со [страницы загрузок](downloads.html).
+Unpack it into a folder of its own, close to the root of a drive, for example `D:\CitizenIV`.	Распакуй его в отдельную папку поближе к корню диска, например `D:\CitizenIV`.
+Start `CitizenIV.exe`. On the first launch it asks for the folder where GTA IV is installed.	Запусти `CitizenIV.exe`. При первом запуске он спросит папку, где установлена GTA IV.
+Type your nickname in the bottom right corner. It is saved automatically.	Введи ник в правом нижнем углу. Он сохранится сам.
+Pick a server and join. [How to find one](join.html).	Выбери сервер и заходи. [Как его найти](join.html).
+Where not to unpack it	Куда распаковывать нельзя
+Don't put the client into the GTA IV folder or into `Program Files`. It refuses to start from the first and can't write its files in the second.	Не клади клиент в папку GTA IV или в `Program Files`. Из первой он не запустится, а во второй не сможет записывать свои файлы.
+Game versions	Версии игры
+CitizenIV works with GTA IV 1.0.7.0 and newer, and with Episodes from Liberty City 1.1.2.0 and newer. The client checks this itself and tells you if the version doesn't fit.	CitizenIV работает с GTA IV 1.0.7.0 и новее, а также с Episodes from Liberty City 1.1.2.0 и новее. Клиент сам проверяет версию и скажет, если она не подходит.
+Settings	Настройки
+They are stored in `CitizenFX.ini` next to the client:	Они лежат в `CitizenFX.ini` рядом с клиентом:
+Option	Параметр
+Meaning	Значение
+The game folder. Change it if you move GTA IV	Папка игры. Измени, если перенёс GTA IV
+Your nickname. English letters, digits, spaces and `_ - . [ ] ( )` are allowed	Твой ник. Разрешены английские буквы, цифры, пробелы и `_ - . [ ] ( )`
+Updates	Обновления
+If your copy has `CitizenIV-Launcher.exe`, start the game with it. It compares your version with the latest release and installs a new one by itself. Your nickname, game path and cache stay as they are.	Если в твоей копии есть `CitizenIV-Launcher.exe`, запускай игру через него. Он сравнивает твою версию с последним выпуском и сам ставит новую. Ник, путь к игре и кеш остаются на месте.
+Join a server	Как зайти на сервер
+Most players currently meet through a shared Radmin VPN network.	Сейчас большинство игроков собирается через общую сеть Radmin VPN.
+From the list	Из списка
+The client searches your local network and your own computer, ports 30120 to 30130, and shows every server it finds. Members of the community Radmin VPN network see its servers the same way.	Клиент ищет серверы в локальной сети и на твоём компьютере, порты от 30120 до 30130, и показывает все найденные. Участники сети Radmin VPN сообщества так же видят её серверы.
+Install Radmin VPN.	Установи Radmin VPN.
+Join the community network. Its name and password are on [Discord](downloads.html#radmin).	Зайди в сеть сообщества. Её название и пароль есть в [Discord](downloads.html#radmin).
+Start CitizenIV and pick a server from the list.	Запусти CitizenIV и выбери сервер из списка.
+By address	По адресу
+Press **+** in the server list, enter any name and the IP address, then press OK. The server stays in your list.	Нажми **+** в списке серверов, введи любое название и IP-адрес, затем нажми OK. Сервер останется в списке.
+Or press ++F8++ to open the console and type:	Или нажми ++F8++, чтобы открыть консоль, и введи:
+Active servers are listed in the `#server-list` channel on Discord.	Активные серверы перечислены в канале `#server-list` в Discord.
+In the game	В игре
+Key	Клавиша
+Action	Действие
+Open the chat	Открыть чат
+Open the console	Открыть консоль
+Player list, if the server runs the `playerlist` resource	Список игроков, если на сервере работает ресурс `playerlist`
+Every server has its own chat commands. On a Freeroam server, `/commands` shows them.	На каждом сервере свои команды чата. На сервере Freeroam их показывает `/commands`.
+Errors and fixes	Ошибки и решения
+Where to look	Где смотреть
+File	Файл
+What it holds	Что в нём
+`CitizenFX.log` in the client folder	`CitizenFX.log` в папке клиента
+`scope.log` in the client folder	`scope.log` в папке клиента
+Work with players on servers with more than 32 slots	Работа с игроками на серверах, где больше 32 мест
+`crashes` folder	папка `crashes`
+Crash dumps	Дампы вылетов
+`CitizenMP.Server.log` in the server folder	`CitizenMP.Server.log` в папке сервера
+Joins, leaves, server script errors	Входы, выходы, ошибки серверных скриптов
+When you ask for help on Discord, attach the log and say what time it broke.	Когда просишь помощи в Discord, приложи журнал и напиши, во сколько всё сломалось.
+Client errors	Ошибки клиента
+Failed to connect to server after 3 attempts	Failed to connect to server after 3 attempts
+Your connection is too weak or your ping is too high. It can also happen the first time you download a custom map from a server. Try again: files that were already downloaded are kept.	Связь слишком слабая или пинг слишком высокий. Такое бывает и при первой загрузке кастомной карты сервера. Попробуй ещё раз: уже скачанные файлы сохранятся.
+If nobody can join, the server's port is probably closed. It has to be open for both UDP and TCP.	Если не может зайти никто, порт сервера, скорее всего, закрыт. Он должен быть открыт и для UDP, и для TCP.
+Recursive error: Reliable client command overflow	Recursive error: Reliable client command overflow
+The client sent too many events to the server. Usual reasons:	Клиент отправил серверу слишком много событий. Обычные причины:
+`TriggerServerEvent` runs in a loop without a long enough `Wait`;	`TriggerServerEvent` вызывается в цикле без достаточного `Wait`;
+the ping is too high;	слишком высокий пинг;
+the server went offline and events pile up.	сервер выключился, и события копятся.
+Invalid pool pointer passed	Invalid pool pointer passed
+It is hard to say what exactly causes it, but it is linked to custom maps. Remove all `*_stream.wpl` files from the `stream` folder and from your `.img` files, and the error goes away.	Точную причину назвать трудно, но она связана с кастомными картами. Убери все файлы `*_stream.wpl` из папки `stream` и из своих `.img`, и ошибка исчезнет.
+Modified vehicles.img detected	Modified vehicles.img detected
+The client doesn't allow changed vehicle models in the game itself. Restore the original file or use a clean copy of the game. A server can still [stream its own models](stream-models.html).	Клиент не разрешает изменённые модели транспорта в самой игре. Верни оригинальный файл или возьми чистую копию игры. Сервер при этом может [раздавать свои модели](stream-models.html).
+The client wants to update and can't	Клиент хочет обновиться и не может
+The old project website is gone, so the client shouldn't ask it for updates. Check that an empty file called `CitizenIV.exe.dev` lies next to `CitizenIV.exe`: it switches that check off.	Старого сайта проекта больше нет, поэтому клиент не должен искать там обновления. Проверь, что рядом с `CitizenIV.exe` лежит пустой файл `CitizenIV.exe.dev`: он отключает эту проверку.
+The server asks for a newer client	Сервер просит более новый клиент
+It has more than 32 slots and your client is too old. Update it.	На нём больше 32 мест, а твой клиент слишком старый. Обнови его.
+Script errors	Ошибки скриптов
+Error resuming coroutine	Error resuming coroutine
+There is a mistake in one of the threads. That thread stops, the others keep working. The message names the file and the line: start there.	В одном из потоков ошибка. Он останавливается, остальные работают дальше. В сообщении указаны файл и строка: начни оттуда.
+event ... was not safe for net	event ... was not safe for net
+The server sent an event the client didn't allow. Add `RegisterNetEvent('name')` before the handler.	Сервер отправил событие, которого клиент не разрешал. Добавь `RegisterNetEvent('name')` перед обработчиком.
+No such export ... in resource ...	No such export ... in resource ...
+The resource isn't running, or its manifest has no `export` line for this function.	Ресурс не запущен, или в его манифесте нет строки `export` для этой функции.
+Cars and people hang in the air	Машины и люди висят в воздухе
+A resource has used up its list of spawned things. [Why it happens and what to do](network.html#limits-of-the-game).	Ресурс исчерпал свой список созданных вещей. [Почему так бывает и что делать](network.html#limits-of-the-game).
+Set up a server	Запуск сервера
+The server is an ordinary Windows program. It needs .NET Framework, which Windows 10 and 11 already have.	Сервер это обычная программа для Windows. Ей нужен .NET Framework, в Windows 10 и 11 он уже есть.
+First start	Первый запуск
+Download the server from the [downloads page](downloads.html) and unpack it.	Скачай сервер со [страницы загрузок](downloads.html) и распакуй.
+Open `citmp-server.yml` and change at least `Hostname` and `RconPassword`. [All options](config.html).	Открой `citmp-server.yml` и измени хотя бы `Hostname` и `RconPassword`. [Все параметры](config.html).
+Open the port from that file, 30120 by default, for both **TCP and UDP**.	Открой порт из этого файла, обычно 30120, для **TCP и UDP**.
+Start `CitizenMP.Server.exe`.	Запусти `CitizenMP.Server.exe`.
+Start the client and pick your server from the list, or add it by address.	Запусти клиент и выбери свой сервер из списка или добавь по адресу.
+The folder	Что в папке
+A folder in square brackets isn't a resource, only a shelf for keeping things tidy. The server looks for resources inside it too.	Папка в квадратных скобках это не ресурс, а просто полка для порядка. Сервер ищет ресурсы и в ней.
+Let others in	Как пустить других
+In a Radmin VPN network it is enough to allow the port in Windows Firewall. To play over the internet, forward the same port on your router, TCP and UDP.	В сети Radmin VPN достаточно разрешить порт в брандмауэре Windows. Чтобы играть через интернет, пробрось этот порт на роутере, TCP и UDP.
+What the default server contains	Что есть в стандартном сервере
+The game mode and its chat commands. `gameclient.lua` also draws player blips	Режим игры и его команды чата. `gameclient.lua` ещё и рисует метки игроков
+The player list on ++Tab++	Список игроков на ++Tab++
+Weapon pickups with blips. Remove it to get rid of the blips	Оружие на земле с метками. Убери ресурс, чтобы убрать метки
+Works around bugs of the game, see below	Обходит ошибки игры, об этом ниже
+`cleanup` and `entity1`, `entity2`...	`cleanup` и `entity1`, `entity2`...
+Spawn things for `fix`. They have to run together with it	Создают вещи для `fix`. Должны работать вместе с ним
+What the fix resource repairs	Что чинит ресурс fix
+weapon switching, shooting, jumping and car entering animations;	анимации смены оружия, стрельбы, прыжков и посадки в машину;
+endless respawn;	бесконечное возрождение;
+damage between players that the game loses;	урон между игроками, который теряет игра;
+cars and people that freeze in the air after spawning.	машины и людей, застывающих в воздухе после появления.
+For the last one, spawn things through its functions:	Чтобы не было последнего, создавай вещи через его функции:
+`roomkey` is only needed inside interiors. [Load the model](cars.html) before the call.	`roomkey` нужен только в помещениях. Перед вызовом [загрузи модель](cars.html).
+After changing files	После изменения файлов
+Restart the resource with the [rcon](rcon.html) command `restart name`, or restart the server.	Перезапусти ресурс командой [rcon](rcon.html) `restart name` или весь сервер.
+Players still get the old files?	Игроки получают старые файлы?
+Stop the server, delete everything in `cache/http-files` and start it again. The files are packed anew.	Останови сервер, удали всё из `cache/http-files` и запусти снова. Файлы упакуются заново.
+citmp-server.yml	citmp-server.yml
+All server settings are in one file. Indentation matters: use spaces, never tabs.	Все настройки сервера в одном файле. Отступы важны: только пробелы, без табуляции.
+Example	Пример
+All options	Все параметры
+Port for the game (UDP) and for resource downloads (TCP)	Порт для игры (UDP) и загрузки ресурсов (TCP)
+Resources to read before the others. Keep `mapmanager` here: it adds its own words to manifests	Ресурсы, которые читаются раньше других. Оставь здесь `mapmanager`: он добавляет свои слова в манифесты
+What starts with the server, in this order	Что запускается вместе с сервером, именно в таком порядке
+Name in the server list. [Colour codes](colors.html) work here	Название в списке серверов. Здесь работают [коды цветов](colors.html)
+Link to a website or Discord	Ссылка на сайт или Discord
+Server language, only shown in the list	Язык сервера, только показывается в списке
+Number of slots, 1 to 150. More than 32 needs [some preparation](players64.html)	Число мест, от 1 до 150. Больше 32 требует [подготовки](players64.html)
+Password to join	Пароль для входа
+Password for the [remote console](rcon.html)	Пароль для [удалённой консоли](rcon.html)
+Whether client-side mods such as trainers are allowed	Разрешены ли клиентские моды, например трейнеры
+Whether to check that game files are unchanged	Проверять ли, что файлы игры не изменены
+Encrypt client scripts on the way to players	Шифровать клиентские скрипты по пути к игрокам
+Client branch, `stable` or `beta`. Encryption works only with `beta`	Ветка клиента, `stable` или `beta`. Шифрование работает только с `beta`
+Server icon, a PNG file	Значок сервера, файл PNG
+More detail in script errors	Подробнее писать об ошибках скриптов
+Write a log	Вести журнал
+Serve resources from another address if the server's connection is slow	Раздавать ресурсы с другого адреса, если у сервера медленный канал
+Change RconPassword	Смени RconPassword
+The default password is known to everybody, and it gives control over your server. Never publish your `citmp-server.yml`.	Стандартный пароль известен всем, а он даёт власть над сервером. Никогда не выкладывай свой `citmp-server.yml`.
+Encryption and non-English text	Шифрование и неанглийский текст
+In older builds, `Encryption: true` turned Cyrillic and other non-English letters in client scripts into garbage: the server read the file in one encoding and the client decoded it in another. The Reborn build with 150-player support fixes it. Save scripts as UTF-8 and write normally.	В старых сборках `Encryption: true` превращал кириллицу и другие неанглийские буквы в клиентских скриптах в мусор: сервер читал файл в одной кодировке, а клиент расшифровывал в другой. В сборке Reborn с поддержкой 150 игроков это исправлено. Сохраняй скрипты в UTF-8 и пиши как обычно.
+Remote console (rcon)	Удалённая консоль (rcon)
+The server window only shows the log. Commands are sent through rcon, also while you are in the game.	Окно сервера показывает только журнал. Команды отправляются через rcon, даже когда ты в игре.
+Connect	Подключение
+Use any rcon tool, for example IceCon. Press **Connect**, enter the address with the port and the password from `RconPassword`, then type commands in the field below. The server window shows what they did.	Подойдёт любая программа для rcon, например IceCon. Нажми **Connect**, введи адрес с портом и пароль из `RconPassword`, затем пиши команды в поле внизу. Результат виден в окне сервера.
+If the tool runs on the same network as the server, use the server's IPv4 address from the `ipconfig` command, not the public one.	Если программа работает в одной сети с сервером, указывай его IPv4-адрес из команды `ipconfig`, а не внешний.
+Server commands	Команды сервера
+Command	Команда
+Start a resource	Запустить ресурс
+Stop a resource	Остановить ресурс
+Restart a resource	Перезапустить ресурс
+Find resources added to the folder	Найти ресурсы, добавленные в папку
+Commands from default resources	Команды стандартных ресурсов
+chat	chat
+Message to everyone from `console`	Сообщение всем от имени `console`
+Message to one player	Сообщение одному игроку
+rconlog	rconlog
+Players: number, identifiers, name, address, ping	Игроки: номер, идентификаторы, имя, адрес, пинг
+mapmanager	mapmanager
+Change the map	Сменить карту
+Your own command	Своя команда
+`RconPrint` answers whoever sent the command. A plain `print` only writes to the server log.	`RconPrint` отвечает тому, кто отправил команду. Обычный `print` пишет только в журнал сервера.
+More than 32 players	Больше 32 игроков
+GTA IV only knows 32 players. A new Reborn build works around it: up to 150 can be on the server, and each of them sees up to 31 nearest ones.	GTA IV знает только 32 игроков. Новая сборка Reborn это обходит: на сервере может быть до 150, и каждый видит до 31 ближайшего.
+New and still being tested	Новое, ещё проверяется
+It was checked in the game with two real players and 60 imitated ones, not yet with dozens of real people.	В игре проверено с двумя настоящими игроками и 60 имитированными, но ещё не с десятками живых людей.
+How it works	Как это работает
+Every player has a game session of his own. The server watches where everybody is and connects those who are close. When people move more than 400 metres apart, they disappear for each other. Closer than 350 metres they are back.	У каждого игрока своя игровая сессия. Сервер следит, кто где находится, и соединяет тех, кто рядом. Когда люди расходятся дальше 400 метров, они исчезают друг для друга. Ближе 350 метров появляются снова.
+Turn it on	Как включить
+Use a server and a client with 150-player support.	Возьми сервер и клиент с поддержкой 150 игроков.
+Add `players64` to `AutoStartResources` right after `sessionmanager`.	Добавь `players64` в `AutoStartResources` сразу после `sessionmanager`.
+Set `MaxPlayers: 150`.	Поставь `MaxPlayers: 150`.
+What happens	Что происходит
+32 or less	32 или меньше
+Everything works as before, old clients can join	Всё работает как раньше, старые клиенты тоже заходят
+More than 32	Больше 32
+A new client is required. The server disconnects old ones and asks them to update	Нужен новый клиент. Старые сервер отключает и просит обновить
+Always keep players64 in the autostart list	Всегда держи players64 в автозапуске
+Even with 32 slots. Without it, the `sessionmanager` from this build waits for an answer and joining takes 6 seconds longer.	Даже с 32 местами. Без него `sessionmanager` из этой сборки ждёт ответа, и вход длится на 6 секунд дольше.
+What to change in scripts	Что изменить в скриптах
+Only the upper limit of the loop:	Только верхнюю границу цикла:
+Natives understand numbers above 31 by themselves. A player's number is the same on every client until he leaves.	Нативы сами понимают номера выше 31. Номер игрока одинаков у всех клиентов, пока он не выйдет.
+What natives return for a distant player	Что возвращают нативы для далёкого игрока
+Native	Натив
+Answer	Ответ
+Real values	Настоящие значения
+A special number. There is no real character nearby	Особый номер. Настоящего персонажа рядом нет
+Real values, updated once a second	Настоящие значения, обновляются раз в секунду
+Anything else about the character	Всё остальное о персонаже
+The same as for a character that doesn't exist	То же, что и для персонажа, которого не существует
+Limits	Ограничения
+No more than 31 others around one player. This is the limit of the game itself.	Рядом с одним игроком не больше 31 другого. Это предел самой игры.
+Things created by one player's script are only visible to those near him.	То, что создал скрипт одного игрока, видят только те, кто рядом с ним.
+A big crowd needs a fast connection. In our test with imitated players, 62 people in one spot meant about 50 Mbit/s for the server.	Большой толпе нужен быстрый канал. В нашей проверке с имитированными игроками 62 человека в одном месте давали серверу около 50 Мбит/с.
+Release client updates	Выпуск обновлений клиента
+New client versions can be handed out through GitHub Releases, without paid hosting. This page is for whoever publishes the client.	Новые версии клиента можно раздавать через GitHub Releases, без платного хостинга. Эта страница для того, кто выпускает клиент.
+Once	Один раз
+Create a public GitHub repository with the **Add a README file** box ticked.	Создай публичный репозиторий GitHub с отметкой **Add a README file**.
+Turn on two-factor authentication for the account.	Включи двухфакторную защиту аккаунта.
+For every version	Для каждой версии
+Start `Publisher.exe`, choose the client folder, enter the repository and what is new.	Запусти `Publisher.exe`, выбери папку клиента, укажи репозиторий и что нового.
+Press the build button. A folder with files and a GitHub page open.	Нажми кнопку сборки. Откроются папка с файлами и страница GitHub.
+On the page, click the **Attach binaries** strip below the description and choose every file from the version folder.	На странице нажми полосу **Attach binaries** под описанием и выбери все файлы из папки версии.
+Wait for the upload and press **Publish release**.	Дождись загрузки и нажми **Publish release**.
+Purpose	Назначение
+The whole client, for new players	Весь клиент, для новых игроков
+Only what changed, appears from the second version on	Только изменения, появляется со второй версии
+List of files and a signature	Список файлов и подпись
+The secret key	Секретный ключ
+Every release is signed with a key stored on the publisher's computer. The launcher installs only what this key has signed.	Каждый выпуск подписан ключом, который лежит на компьютере издателя. Лаунчер ставит только то, что подписано им.
+Back up the key	Сделай копию ключа
+Without it, players can't get new versions. Anyone who has it can release updates in your name.	Без него игроки не получат новых версий. А тот, у кого он есть, может выпускать обновления от твоего имени.
+Check versions on a server	Проверка версий на сервере
+The `clientversion` resource writes every player's version to the log. Set the version you need in its `server.lua`, and players with an older client get a message:	Ресурс `clientversion` записывает версию каждого игрока в журнал. Укажи нужную версию в его `server.lua`, и игроки с более старым клиентом получат сообщение:
+Your own scripts can ask `GetClientVersion()`. Old clients don't have this function, so check first:	Твои скрипты могут вызвать `GetClientVersion()`. В старых клиентах этой функции нет, поэтому сначала проверь:
+Red RP: a roleplay server	Red RP: ролевой сервер
+A complete roleplay gamemode to run as it is or to learn from: jobs, factions, houses, businesses, a phone, races and gang wars.	Готовый ролевой режим, чтобы запустить как есть или учиться на нём: работы, фракции, дома, бизнесы, телефон, гонки и войны банд.
+What is inside	Что внутри
+What it has	Что там есть
+Work	Работа
+Loader, builder, trucker, fisher, bus, taxi, mechanic, subway and more	Грузчик, строитель, дальнобойщик, рыбак, автобус, такси, механик, метро и другое
+Factions	Фракции
+Police, Medic, NOOSE and three gangs, with leaders, ranks and a radio	Полиция, медики, NOOSE и три банды с лидерами, рангами и рацией
+Property	Имущество
+16 houses with garages and wardrobes, 26 businesses, 107 cars with tuning	16 домов с гаражами и гардеробами, 26 бизнесов, 107 машин с тюнингом
+Life	Жизнь
+Inventory, phone with calls and messages, needs, licenses, casino, street races	Инвентарь, телефон со звонками и сообщениями, потребности, лицензии, казино, уличные гонки
+Voice	Голос
+Voice chat nearby, by phone and by faction radio	Голосовой чат рядом, по телефону и по рации фракции
+Administration	Администрирование
+An in-game menu, bans, prison	Меню в игре, баны, тюрьма
+Start it	Запуск
+Download the archive from the [downloads page](downloads.html#redrp) and unpack it. It is a whole server, nothing else is needed.	Скачай архив со [страницы загрузок](downloads.html#redrp) и распакуй. Это целый сервер, больше ничего не нужно.
+Open `citmp-server.yml`, change `RconPassword` and `Hostname`.	Открой `citmp-server.yml`, измени `RconPassword` и `Hostname`.
+Open port 30120, TCP and UDP.	Открой порт 30120, TCP и UDP.
+Start `CitizenMP.Server.exe` and join. The first download takes a while: the server has about 250 MB of models.	Запусти `CitizenMP.Server.exe` и заходи. Первая загрузка будет долгой: на сервере около 250 МБ моделей.
+Make somebody an administrator	Как назначить администратора
+He joins and chooses a password first. Then type in [rcon](rcon.html):	Сначала он заходит и создаёт пароль. Потом введи в [rcon](rcon.html):
+The same command takes the rights away, and `rpunban nickname` lifts a ban. The admin menu opens with ++F5++.	Та же команда забирает права, а `rpunban nickname` снимает бан. Меню администратора открывается на ++F5++.
+Keys	Клавиши
+Hold to see the list	Удерживай, чтобы увидеть список
+Phone	Телефон
+Inventory	Инвентарь
+Interaction with the player you look at	Действия с игроком, на которого смотришь
+Work menu	Рабочее меню
+Use, buy, open	Использовать, купить, открыть
+Voice nearby, faction radio	Голос рядом, рация фракции
+`/help` in the chat shows all commands.	`/help` в чате показывает все команды.
+Everything is in `resources/rp`:	Всё лежит в `resources/rp`:
+What to change there	Что там менять
+Limits of earnings, prices and levels for factions, length of gang wars	Пределы заработка, цены и уровни для фракций, длительность войн банд
+Prices the server checks purchases against	Цены, по которым сервер проверяет покупки
+Places and lists the players see	Места и списки, которые видят игроки
+Two files for one price	Два файла для одной цены
+A new house goes into `houseinfo` in `house.lua` and its price into `HOUSE_PRICE` in `prices.lua`. The same goes for businesses and cars. Always add to the end: saves keep the number, not the name.	Новый дом добавляется в `houseinfo` в `house.lua`, а его цена в `HOUSE_PRICE` в `prices.lua`. Так же с бизнесами и машинами. Всегда добавляй в конец: сохранения помнят номер, а не название.
+How it is protected	Как это защищено
+The client asks, the server decides. Passwords are stored as hashes. Factions, ranks, administrator rights, transfers, houses, businesses and cars are checked on the server.	Клиент просит, сервер решает. Пароли хранятся в виде хешей. Фракции, ранги, права администратора, переводы, дома, бизнесы и машины проверяет сервер.
+Income from jobs and the casino is still counted by the player's own game. The server only limits how fast it can come, see `config.lua`.	Доход с работ и казино по-прежнему считает игра самого игрока. Сервер только ограничивает скорость, смотри `config.lua`.
+Add your own script	Добавь свой скрипт
+To send something to one player from a client script:	Чтобы отправить что-то одному игроку из клиентского скрипта:
+To take money and give it to somebody:	Чтобы взять деньги и отдать их кому-то:
+A new event has to be registered on the server. In a server file of the resource, `GetAccount(source)` returns the player only after he has entered his password:	Новое событие нужно зарегистрировать на сервере. В серверном файле ресурса `GetAccount(source)` возвращает игрока только после того, как он ввёл пароль:
+Moving from an old Red RP	Переход со старого Red RP
+Copy the old `saves` folder into the new server. Passwords are converted when their owners log in.	Скопируй старую папку `saves` в новый сервер. Пароли преобразуются, когда их владельцы зайдут.
+Your first resource	Первый ресурс
+In five minutes you will have a chat command that spawns a car.	Через пять минут у тебя будет команда чата, которая создаёт машину.
+Folder and manifest	Папка и манифест
+Create the folder `resources/mycar` with three files. The first one is `__resource.lua`, with two underscores:	Создай папку `resources/mycar` с тремя файлами. Первый это `__resource.lua`, с двумя подчёркиваниями:
+The server catches the command	Сервер ловит команду
+The client spawns the car	Клиент создаёт машину
+Run it	Запусти
+Add `- mycar` to `AutoStartResources` and restart the server. Then type `/car infernus` in the chat.	Добавь `- mycar` в `AutoStartResources` и перезапусти сервер. Потом набери в чате `/car infernus`.
+What matters here	Что здесь важно
+The server can't create a car, so it asks the client to do it through an [event](events.html).	Сервер не может создать машину, поэтому просит об этом клиент через [событие](events.html).
+`RegisterNetEvent` lets the event come from the server. Without it, the client throws the event away.	`RegisterNetEvent` разрешает событию прийти с сервера. Без него клиент его отбросит.
+A model has to be loaded before it is used. `Wait(0)` inside the loop lets the game draw a frame. Without it, the game freezes.	Модель нужно загрузить до использования. `Wait(0)` в цикле даёт игре нарисовать кадр. Без него игра зависнет.
+`MarkCarAsNoLongerNeeded` lets the game remove the car when nobody needs it. Without it, cars pile up.	`MarkCarAsNoLongerNeeded` разрешает игре убрать машину, когда она никому не нужна. Без него машины копятся.
+Resource manifest	Манифест ресурса
+`__resource.lua` says what a resource consists of. A folder without this file isn't a resource.	`__resource.lua` описывает, из чего состоит ресурс. Папка без этого файла не ресурс.
+Scripts	Скрипты
+One per line, or several at once:	По одному в строке или несколько сразу:
+Scripts run in the order they are listed, so put shared settings first.	Скрипты выполняются в том порядке, в котором указаны, поэтому общие настройки ставь первыми.
+Other files	Другие файлы
+Everything that isn't a script but has to reach players goes into `file` or `files`:	Всё, что не скрипт, но должно дойти до игроков, указывают в `file` или `files`:
+Models and textures don't need this: put them into the `stream` folder. [More about models](stream-models.html).	Моделям и текстурам это не нужно: клади их в папку `stream`. [Подробнее о моделях](stream-models.html).
+A complete example	Полный пример
+All words	Все слова
+Word	Слово
+Scripts that run on players' computers	Скрипты, которые выполняются на компьютерах игроков
+Scripts that run on the server	Скрипты, которые выполняются на сервере
+Files for players: pages, images, `.dat`, `.ide`, `.wpl`	Файлы для игроков: страницы, картинки, `.dat`, `.ide`, `.wpl`
+The [interface](nui.html) page. The file has to be in `files` too	Страница [интерфейса](nui.html). Файл должен быть и в `files`
+A client function for [other resources](exports.html). One per line	Клиентская функция для [других ресурсов](exports.html). По одной в строке
+Resources that start before this one	Ресурсы, которые запускаются раньше этого
+For people	Для людей
+`'gametype'` for a game mode, `'map'` for a map. Added by `mapmanager`	`'gametype'` для режима, `'map'` для карты. Добавляет `mapmanager`
+A [map file](spawn.html) with spawn points	[Файл карты](spawn.html) с точками появления
+Replaces the [whole world](replace-map.html)	Заменяет [весь мир](replace-map.html)
+Unknown words cause no error. The client keeps them as metadata, and `GetResourceMetadata` reads them.	Неизвестные слова не ошибка. Клиент хранит их как метаданные, а читает их `GetResourceMetadata`.
+Everyone can read client files	Клиентские файлы может прочитать каждый
+Whatever is listed in `client_script` and `files` ends up on the player's computer. Keep passwords, keys and permission checks in `server_script`.	Всё из `client_script` и `files` попадает на компьютер игрока. Пароли, ключи и проверку прав держи в `server_script`.
+Threads and Wait	Потоки и Wait
+A client script shares time with the game. A thread is a function that can pause and continue later.	Клиентский скрипт делит время с игрой. Поток это функция, которая может остановиться и продолжить позже.
+Create a thread	Создать поток
+The code after `CreateThread` goes on at once, and the thread runs beside it. When its function ends, the thread is gone.	Код после `CreateThread` выполняется дальше сразу, а поток работает рядом. Когда функция закончится, поток исчезнет.
+`Wait(ms)` pauses only the current thread. `Wait(0)` continues it on the next frame.	`Wait(ms)` останавливает только текущий поток. `Wait(0)` продолжает его в следующем кадре.
+An endless loop without Wait	Бесконечный цикл без Wait
+It never gives control back, and the game freezes for good.	Он никогда не отдаёт управление, и игра зависает навсегда.
+When you can't do without it	Когда без этого никак
+The most common case is waiting for a model:	Самый частый случай это ожидание модели:
+How long to wait	Сколько ждать
+Task	Задача
+Wait	Пауза
+Draw on the screen, catch a key press	Рисовать на экране, ловить нажатия
+Check whether the player got into a car	Проверить, сел ли игрок в машину
+`100` to `250`	от `100` до `250`
+Check whether he entered a zone	Проверить, зашёл ли он в зону
+`250` to `500`	от `250` до `500`
+Update blips, save something	Обновить метки, что-то сохранить
+`1000` and more	`1000` и больше
+The pause can depend on the situation:	Пауза может зависеть от ситуации:
+Functions	Функции
+Function	Функция
+Starts a thread on the nearest frame	Запускает поток в ближайшем кадре
+Starts it at once, before the next line	Запускает сразу, до следующей строки
+Pauses the current thread	Останавливает текущий поток
+Game time in milliseconds	Время игры в миллисекундах
+Event handlers run in a thread too, so `Wait` works in them.	Обработчики событий тоже выполняются в потоке, поэтому `Wait` в них работает.
+On the server	На сервере
+The server has no threads and no `Wait`. Use `SetTimeout`:	На сервере нет потоков и `Wait`. Используй `SetTimeout`:
+With the next call planned on the first line, an error further down can't stop the timer forever.	Следующий вызов запланирован в первой строке, поэтому ошибка ниже не остановит таймер навсегда.
+Events	События
+Resources talk to each other through events. So do the client and the server.	Ресурсы общаются между собой через события. Клиент и сервер тоже.
+Three directions	Три направления
+From and to	Откуда и куда
+Who allows it	Кто разрешает
+Not needed	Не нужно
+Client to server	Клиент серверу
+`RegisterServerEvent(name)` on the server	`RegisterServerEvent(name)` на сервере
+Server to client	Сервер клиенту
+`RegisterNetEvent(name)` on the client	`RegisterNetEvent(name)` на клиенте
+There and back	Туда и обратно
+Who sent it	Кто отправил
+Don't trust the client	Не доверяй клиенту
+A player can send any registered event with any values. Check them on the server:	Игрок может отправить любое зарегистрированное событие с любыми значениями. Проверяй их на сервере:
+Never send a price, a reward or admin rights from the client. Send only the wish, and let the server decide.	Никогда не отправляй с клиента цену, награду или права. Отправляй только желание, а решает пусть сервер.
+Cancel an event	Отменить событие
+`CancelEvent()` asks to skip the default action. Whoever triggered the event checks it with `WasEventCanceled()`.	`CancelEvent()` просит пропустить обычное действие. Тот, кто вызвал событие, проверяет это через `WasEventCanceled()`.
+Names	Названия
+Event names are shared by all resources. Put the resource name first: `bank:show`, not `show`.	Названия событий общие для всех ресурсов. Ставь впереди имя ресурса: `bank:show`, а не `show`.
+Ready-made events are in the [reference](events-ref.html).	Готовые события есть в [справочнике](events-ref.html).
+Exports	Экспорты
+An export lets other resources call your client function and get an answer.	Экспорт позволяет другим ресурсам вызвать твою клиентскую функцию и получить ответ.
+Offer a function	Предложить функцию
+Call it	Вызвать её
+If the resource name has a hyphen: `exports['my-bank']:getMoney()`.	Если в имени ресурса есть дефис: `exports['my-bank']:getMoney()`.
+Use the colon	Ставь двоеточие
+Write `exports.bank:pay(5)`. With a dot, the first argument is lost.	Пиши `exports.bank:pay(5)`. С точкой первый аргумент теряется.
+If the resource is missing	Если ресурса нет
+Calling a missing export raises `No such export`. Add the resource to `dependencies`, or wrap the call:	Вызов отсутствующего экспорта даёт ошибку `No such export`. Добавь ресурс в `dependencies` или оберни вызов:
+In the default build, exports work only on the client. Server resources use [events](events.html), and an answer can come through a function:	В стандартной сборке экспорты работают только на клиенте. Серверные ресурсы используют [события](events.html), а ответ может прийти через функцию:
+Useful exports you already have	Полезные экспорты, которые уже есть
+Call	Вызов
+Respawn the player automatically	Возрождать игрока автоматически
+Respawn now	Возродить сейчас
+Add a spawn point	Добавить точку появления
+Respawn with your own function	Возрождать своей функцией
+Spawn a car that won't freeze in the air	Создать машину, которая не застынет в воздухе
+Interfaces in HTML	Интерфейсы на HTML
+Menus, lists and windows are ordinary web pages. They are drawn over the game and talk to your script.	Меню, списки и окна это обычные веб-страницы. Они рисуются поверх игры и общаются с твоим скриптом.
+Add a page	Добавить страницу
+From Lua to the page	Из Lua на страницу
+From the page to Lua	Со страницы в Lua
+The page sends a request to `http://resource_name/callback_name`:	Страница отправляет запрос на `http://resource_name/callback_name`:
+Mouse and keyboard	Мышь и клавиатура
+`SetNuiFocus(true, true)` gives the keyboard and the mouse to the page. The game gets no input meanwhile. Don't forget to give it back with `SetNuiFocus(false)`.	`SetNuiFocus(true, true)` отдаёт странице клавиатуру и мышь. Игра в это время ничего не получает. Не забудь вернуть их через `SetNuiFocus(false)`.
+Tips	Советы
+The page is loaded all the time. Hide it with `display: none` until it is needed.	Страница загружена всё время. Прячь её через `display: none`, пока она не нужна.
+Keep the background of `body` transparent, or it covers the game.	Фон `body` оставляй прозрачным, иначе он закроет игру.
+The browser inside the client is old. Test new CSS and JavaScript features in the game, not only in your own browser.	Браузер в клиенте старый. Проверяй новые возможности CSS и JavaScript в игре, а не только в своём браузере.
+Insert text from players with `textContent`, not `innerHTML`. Otherwise somebody can put code into a nickname or a message.	Текст от игроков вставляй через `textContent`, а не `innerHTML`. Иначе кто-нибудь спрячет код в нике или сообщении.
+Don't send messages every frame if nothing has changed.	Не отправляй сообщения каждый кадр, если ничего не изменилось.
+Quirks of server Lua	Особенности серверного Lua
+The client runs regular Lua 5.3. The server uses NeoLua, which looks the same but behaves differently in places. These cases were met in practice.	В клиенте обычный Lua 5.3. На сервере NeoLua, который выглядит так же, но местами ведёт себя иначе. Эти случаи встретились на практике.
+What is different	Что иначе
+Case	Случай
+What to write	Что писать
+`next(t)` after the first entry was removed	`next(t)` после удаления первой записи
+Says the table is empty	Говорит, что таблица пуста
+Check with `for _ in pairs(t) do`	Проверяй через `for _ in pairs(t) do`
+`t[key] = nil` when there is no such key	`t[key] = nil`, когда такого ключа нет
+Adds an empty entry that `pairs` returns	Добавляет пустую запись, которую возвращает `pairs`
+Check first: `if t[key] ~= nil then`	Сначала проверь: `if t[key] ~= nil then`
+Whole-number keys of different sizes in one table	Целые ключи разного размера в одной таблице
+An error on access	Ошибка при обращении
+Use string keys: `t['p' .. id]`	Используй текстовые ключи: `t['p' .. id]`
+Number of handler parameters	Число параметров обработчика
+`table.sort` on large tables	`table.sort` на больших таблицах
+Slow	Медленно
+Sort less often, or split into groups	Сортируй реже или дели на группы
+Works	Работает
+You can read and write files of the server	Можно читать и писать файлы сервера
+The value can't be sent to a client	Значение нельзя отправить клиенту
+Numbers in text, when Windows uses a decimal comma	Числа в тексте, когда в Windows десятичная запятая
+`1.5 .. ''` gives `1,5` and breaks files separated by commas	`1.5 .. ''` даёт `1,5` и портит файлы, разделённые запятыми
+`'%%'` in the replacement of `gsub`	`'%%'` в замене `gsub`
+Becomes `$`	Становится `$`
+Use a function that returns the text	Используй функцию, которая возвращает текст
+An error that stops the handler	Ошибка, которая останавливает обработчик
+Close only a file that has been opened	Закрывай только открытый файл
+Is the table empty	Пуста ли таблица
+Remove safely	Удаляй безопасно
+Don't change a table while walking through it	Не меняй таблицу, пока идёшь по ней
+What the server doesn't have	Чего нет на сервере
+Game natives, threads and `Wait`. Only the client knows coordinates, health and cars: ask it with an event.	Нативов игры, потоков и `Wait`. Координаты, здоровье и машины знает только клиент: спроси его событием.
+Players and their numbers	Игроки и их номера
+Every player has two different numbers, and they are easy to mix up.	У каждого игрока два разных номера, и их легко перепутать.
+Player ID and server ID	Игровой и серверный номера
+Player ID	Игровой номер
+Server ID	Серверный номер
+Used by	Где используется
+Natives on the client	Нативы на клиенте
+Events and server functions	События и серверные функции
+Values	Значения
+0 to `NetworkGetMaxSlots() - 1`	От 0 до `NetworkGetMaxSlots() - 1`
+1, 2, 3 and so on	1, 2, 3 и так далее
+Your own	Свой
+Convert	Преобразовать
+`GetPlayerFromServerId(id)`, `-1` if there is no such player	`GetPlayerFromServerId(id)`, `-1`, если такого игрока нет
+Send only server IDs	Отправляй только серверные номера
+Always put the server ID into events. A player ID goes to the next person who joins as soon as the slot is free.	В события всегда передавай серверный номер. Игровой номер достаётся следующему игроку, как только место освободится.
+`GetPlayerId()` returns a plain number here, so you can compare it with the loop variable. Older scripts wrap it in `ConvertIntToPlayerindex`, which does no harm.	`GetPlayerId()` здесь возвращает обычное число, поэтому его можно сравнивать с переменной цикла. Старые скрипты оборачивают его в `ConvertIntToPlayerindex`, это не вредит.
+Loop over everybody	Обойти всех
+The short form is `for _, i in ipairs(GetPlayers()) do`. Older scripts use `for i = 0, 31`, which works on servers with up to 32 slots.	Короткая форма: `for _, i in ipairs(GetPlayers()) do`. Старые скрипты пишут `for i = 0, 31`, это работает на серверах до 32 мест.
+Player and ped	Игрок и персонаж
+A player is a participant, a ped is his body in the world. The ped changes after a respawn or a model change, so don't keep it for long. Your own ped is `GetPlayerChar(-1)`.	Игрок это участник, а персонаж это его тело в мире. Персонаж меняется после возрождения или смены модели, поэтому не храни его долго. Свой персонаж это `GetPlayerChar(-1)`.
+What you need	Что нужно
+How	Как
+Health	Здоровье
+Armour	Броня
+Heading	Направление
+Is he in a car	В машине ли он
+His car	Его машина
+Is he dead	Мёртв ли он
+Walking and running	Ходьба и бег
+`SetNetworkWalkModeEnabled(set)` changes how movement works:	`SetNetworkWalkModeEnabled(set)` меняет движение:
+Value	Значение
+Without sprint	Без спринта
+With sprint	Со спринтом
+Walks	Идёт
+Jogs	Бежит трусцой
+Runs	Бежит
+Recognise people between visits	Как узнать человека в следующий раз
+The server ID is new after every join, and a nickname can be changed. For saves and permissions use identifiers:	Серверный номер новый после каждого входа, а ник можно сменить. Для сохранений и прав бери идентификаторы:
+Don't give rights by nickname	Не давай права по нику
+A nickname is typed in the client, and anybody can call himself anything.	Ник вводят в клиенте, поэтому кто угодно может назваться как угодно.
+Cars and peds	Машины и персонажи
+Load a model first, and let go of what you have created when it isn't needed.	Сначала загрузи модель, а созданное отпусти, когда оно больше не нужно.
+Load a model	Загрузить модель
+A car	Машина
+All names are in the [vehicle list](vehicles-list.html).	Все названия есть в [списке транспорта](vehicles-list.html).
+A ped	Персонаж
+What to do with him next is in [AI and groups](ai.html).	Что делать с ним дальше: [ИИ и группы](ai.html).
+If a game mode spawns a lot	Если режим создаёт много
+Use `exports.fix:SpawnCar`, `SpawnPed` and `SpawnObject` instead of the natives. They protect from cars and people that [hang in the air](network.html#limits-of-the-game).	Вместо нативов бери `exports.fix:SpawnCar`, `SpawnPed` и `SpawnObject`. Они защищают от машин и людей, которые [висят в воздухе](network.html#limits-of-the-game).
+Let go or delete	Отпустить или удалить
+The game removes the car itself when nobody is near	Игра сама уберёт машину, когда рядом никого не будет
+The same for a ped	То же для персонажа
+Removes at once	Удаляет сразу
+Check before doing anything	Проверяй перед любым действием
+Don't create it on every client	Не создавай на каждом клиенте
+If all players get the event and each creates a car, there will be as many cars as players. Send the event to one of them, and the others will see the result.	Если событие получат все игроки и каждый создаст машину, машин будет столько же, сколько игроков. Отправь событие одному, остальные увидят результат.
+AI and groups	ИИ и группы
+How to make a ped walk, fight, speak and follow somebody.	Как заставить персонажа идти, драться, говорить и ходить за кем-то.
+Walk	Движение
+The first one goes in a straight line. The second one finds its own way, but doesn't work on custom maps without navmeshes. `movetype` sets the pace: a higher number is faster.	Первый ведёт по прямой. Второй сам ищет путь, но не работает на кастомных картах без навмешей. `movetype` задаёт темп: чем больше число, тем быстрее.
+Fight	Бой
+A ped gets scared and runs away by default. This makes him fearless:	Обычно персонаж пугается и убегает. Так он станет бесстрашным:
+`SetDontActivateRagdollFromPlayerImpact(ped, true)` keeps him on his feet when a player pushes him.	`SetDontActivateRagdollFromPlayerImpact(ped, true)` не даёт ему упасть, когда его толкает игрок.
+Speak	Речь
+Groups	Группы
+Members follow the leader:	Участники идут за лидером:
+Creates a group and returns its number	Создаёт группу и возвращает её номер
+Sets the leader	Назначает лидера
+Adds a member	Добавляет участника
+`true`: he stays in the group. `false`: he leaves it when the leader is too far	`true`: остаётся в группе. `false`: выходит, когда лидер слишком далеко
+Takes a ped out	Выводит персонажа
+Removes the group	Удаляет группу
+Networked things	Сетевые объекты
+Everybody sees a car, but only one player's computer controls it.	Машину видят все, но управляет ею компьютер только одного игрока.
+Local and network IDs	Локальные и сетевые номера
+Whatever you create gets two numbers. The local one, returned by `CreateCar`, means something only on your computer. The network ID is the same for everyone. Send the network ID in events:	Всё, что ты создаёшь, получает два номера. Локальный, который возвращает `CreateCar`, имеет смысл только на твоём компьютере. Сетевой одинаков для всех. В событиях отправляй сетевой:
+What	Что
+To a network ID	В сетевой номер
+Back	Обратно
+Does it exist here	Существует ли здесь
+Car	Машина
+Ped	Персонаж
+Object	Предмет
+Control	Управление
+Only the player who controls a network ID can change the thing behind it. At first that is whoever created it. If you change somebody else's car, the change is ignored or rolled back. Ask for control:	Менять объект может только тот игрок, который управляет его сетевым номером. Сначала это тот, кто его создал. Если изменить чужую машину, изменение не подействует или откатится. Попроси управление:
+Tries to get control, returns whether it worked	Пытается получить управление, возвращает, удалось ли
+Do you control it	Управляешь ли им ты
+Does this player control it	Управляет ли им этот игрок
+Whether control may move to another player	Может ли управление перейти к другому игроку
+Whether it exists for all players	Существует ли он для всех игроков
+Stops syncing. The thing stays only with the player who controlled it last, and network functions no longer work for it	Прекращает синхронизацию. Объект остаётся только у того, кто управлял им последним, и сетевые функции для него больше не работают
+SetNetworkIdCanMigrate(net, false)	SetNetworkIdCanMigrate(net, false)
+Control stays with the last owner forever, and `RequestControlOfNetworkId` stops working. Another player at the wheel won't be able to drive such a car.	Управление навсегда остаётся у последнего владельца, и `RequestControlOfNetworkId` перестаёт действовать. Другой игрок за рулём не сможет вести такую машину.
+Limits of the game	Пределы игры
+How many	Сколько
+Cars in the world at once	Машин в мире одновременно
+Objects in the world at once	Предметов в мире одновременно
+1300, including those of the map	1300, вместе с теми, что на карте
+Networked things of one player	Сетевых объектов одного игрока
+200, including the traffic he controls	200, вместе с трафиком, которым он управляет
+Spawned things one resource can keep track of	Созданных вещей, за которыми может следить один ресурс
+The last limit causes a well-known bug. A new car or ped is frozen until the ground under it has loaded, and the game unfreezes only what is on the list of its resource. When the list is full, everything new **hangs in the air**. Things that vanished on their own can stay on the list, so on a long session it fills up even if few things exist at a time.	Последний предел вызывает известный баг. Новая машина или человек заморожены, пока под ними не загрузится земля, а размораживает игра только то, что есть в списке ресурса. Когда список полон, всё новое **висит в воздухе**. Вещи, исчезнувшие сами, могут оставаться в списке, поэтому за долгую игру он заполняется, даже если одновременно их немного.
+What helps:	Что помогает:
+spawn through `exports.fix:SpawnCar`, `SpawnPed` and `SpawnObject`. The work is spread over the `entity1`, `entity2`... resources, and each has a list of its own;	создавать через `exports.fix:SpawnCar`, `SpawnPed` и `SpawnObject`. Работа делится между ресурсами `entity1`, `entity2`..., и у каждого свой список;
+delete what you don't need with `DeleteCar`, `DeleteChar` and `DeleteObject`;	удалять ненужное через `DeleteCar`, `DeleteChar` и `DeleteObject`;
+restarting a resource empties its list.	перезапуск ресурса очищает его список.
+Damage	Урон
+GTA IV loses part of the damage between players. The `fix` resource notices a hit on the shooter's side and reports it through the server.	GTA IV теряет часть урона между игроками. Ресурс `fix` замечает попадание у того, кто стрелял, и сообщает о нём через сервер.
+Spawning and game modes	Появление и режимы игры
+`spawnmanager` puts players into the world, `mapmanager` handles maps and game modes.	`spawnmanager` вводит игроков в мир, `mapmanager` отвечает за карты и режимы.
+Turn spawning on	Включить появление
+A map with spawn points	Карта с точками появления
+It is a separate resource:	Это отдельный ресурс:
+Where a player appears and as whom	Где появляется игрок и кем
+Where a car is parked. `heading`, `color1` and `color2` are optional	Где стоит машина. `heading`, `color1` и `color2` необязательны
+New buildings and roads are a different matter: see [add a map](add-map.html).	Новые здания и дороги это другое дело: смотри [как добавить карту](add-map.html).
+A game mode	Режим игры
+One game mode and one map run at a time. When a mode starts, `mapmanager` picks a suitable map.	Одновременно работают один режим и одна карта. Когда режим запускается, `mapmanager` подбирает подходящую карту.
+When the player appears	Когда игрок появился
+It fires after every respawn, which makes it a good place to hand out equipment.	Событие срабатывает после каждого возрождения, поэтому здесь удобно выдавать снаряжение.
+Find coordinates	Узнать координаты
+Text and blips	Текст и метки
+Simple things are easier to draw with the game itself, without HTML.	Простые вещи легче рисовать самой игрой, без HTML.
+A message at the bottom of the screen	Сообщение внизу экрана
+Colours inside the text: `~r~` red, `~g~` green, `~b~` blue, `~y~` yellow, `~w~` white.	Цвета в тексте: `~r~` красный, `~g~` зелёный, `~b~` синий, `~y~` жёлтый, `~w~` белый.
+Text anywhere	Текст где угодно
+Coordinates go from 0 to 1: `0, 0` is the top left corner, `1, 1` the bottom right. Draw it every frame.	Координаты от 0 до 1: `0, 0` это левый верхний угол, `1, 1` правый нижний. Рисуй каждый кадр.
+Chat	Чат
+Parts of a message can have [their own colour](colors.html).	Части сообщения могут иметь [свой цвет](colors.html).
+A blip on the map	Метка на карте
+`RemoveBlip(blip)` removes it. Blips of other players are in the [recipes](blips.html).	`RemoveBlip(blip)` её убирает. Метки других игроков есть в [рецептах](blips.html).
+Non-English letters	Неанглийские буквы
+The game's fonts depend on its language. If you see strange symbols, show the text through [HTML](nui.html).	Шрифты игры зависят от её языка. Если видишь странные символы, показывай текст через [HTML](nui.html).
+Replace car and ped models	Замена моделей машин и людей
+Files in a folder called `stream` replace the game's models with the same names. Players download them when they join.	Файлы в папке `stream` заменяют модели игры с такими же именами. Игроки скачивают их при входе.
+Steps	Шаги
+In `resources`, create a folder called `[models]`, with the square brackets. Inside it, create a folder with any name, for example `vehicles`.	В `resources` создай папку `[models]`, вместе с квадратными скобками. В ней создай папку с любым именем, например `vehicles`.
+In `vehicles`, create a text file called `__resource.lua`, with two underscores, and a folder called `stream`. The text file can stay empty.	В `vehicles` создай текстовый файл `__resource.lua`, с двумя подчёркиваниями, и папку `stream`. Текстовый файл может быть пустым.
+Put your `.wft`, `.wtd` and `.wdd` files into `stream`.	Положи свои файлы `.wft`, `.wtd` и `.wdd` в `stream`.
+Add the resource to the end of `AutoStartResources` in `citmp-server.yml`:	Добавь ресурс в конец `AutoStartResources` в `citmp-server.yml`:
+The `[models]` folder is optional. A `stream` folder works in any resource that has a `__resource.lua`.	Папка `[models]` необязательна. Папка `stream` работает в любом ресурсе, где есть `__resource.lua`.
+Changed a model and nothing happened?	Заменил модель, а ничего не изменилось?
+Stop the server, delete everything in `cache/http-files` and start it again.	Останови сервер, удали всё из `cache/http-files` и запусти снова.
+To add a new car instead of replacing one, see [add new vehicles](add-vehicles.html).	Чтобы добавить новую машину, а не заменить имеющуюся, смотри [новые машины](add-vehicles.html).
+Add new vehicles	Добавление новых машин
+A new vehicle needs its model, its handling line and its entry in a vehicle list.	Новой машине нужны модель, строка хендлинга и запись в списке транспорта.
+Files	Файлы
+Create the folder `resources/test`. Any name will do, but use it everywhere below.	Создай папку `resources/test`. Имя может быть любым, но пиши его везде ниже.
+Put the vehicle's `.wft` and `.wtd` files into `stream`.	Положи файлы машины `.wft` и `.wtd` в `stream`.
+Create `setup.xml`:	Создай `setup.xml`:
+Create `handling.dat` with the vehicle's handling. A line for a motorcycle, for example:	Создай `handling.dat` с хендлингом машины. Например, строка для мотоцикла:
+Create `vehicles.ide` with the vehicle's description. The section starts with `cars` and closes with `end`:	Создай `vehicles.ide` с описанием машины. Раздел начинается с `cars` и закрывается словом `end`:
+In `content.dat`, say where these files are:	В `content.dat` укажи, где эти файлы:
+List everything in `__resource.lua`:	Перечисли всё в `__resource.lua`:
+Add `- test` to the end of `AutoStartResources` in `citmp-server.yml`.	Добавь `- test` в конец `AutoStartResources` в `citmp-server.yml`.
+Now `GetHashKey('caddy')` works like the name of any other car.	Теперь `GetHashKey('caddy')` работает так же, как имя любой другой машины.
+Handling and names have to match	Хендлинг и имена должны совпадать
+The handling name in `vehicles.ide`, the fifth field, has to exist in `handling.dat` or in the game's own handling file.	Имя хендлинга в `vehicles.ide`, пятое поле, должно быть в `handling.dat` или в файле хендлинга самой игры.
+Replace game files	Замена файлов игры
+Create a folder in `resources`, for example `test`, and put your files into it.	Создай папку в `resources`, например `test`, и положи туда свои файлы.
+In `content.dat`, write one line for every file except `content.dat` and `setup.xml`:	В `content.dat` напиши по строке для каждого файла, кроме `content.dat` и `setup.xml`:
+For example:	Например:
+Changed a file and nothing happened?	Изменил файл, а ничего не произошло?
+File types	Типы файлов
+These can be used in `content.dat`:	Эти можно писать в `content.dat`:
+These exist in the game, but don't work in `content.dat`:	Эти есть в игре, но в `content.dat` не работают:
+Type	Тип
+Why	Почему
+Doesn't really exist	На самом деле не существует
+Only for `gta.dat`, used when you [replace the map](replace-map.html)	Только для `gta.dat`, нужен, когда [заменяешь карту](replace-map.html)
+Not read from `content.dat`	Не читается из `content.dat`
+frontend_360.wtd	frontend_360.wtd
+This file needs a different approach. Put it into the `stream` folder and point to the cache instead of the resource:	Этому файлу нужен другой подход. Положи его в папку `stream` и укажи кеш вместо ресурса:
+`test` is the name of your resource. The file isn't listed in `files`, only `content.dat` and `setup.xml` are.	`test` это имя твоего ресурса. Сам файл в `files` не указывают, только `content.dat` и `setup.xml`.
+Add a map	Добавление карты
+A new island or building on top of Liberty City. To remove the city itself, see [replace the map](replace-map.html).	Новый остров или здание поверх Либерти-Сити. Чтобы убрать сам город, смотри [замену карты](replace-map.html).
+Create the folder `resources/testmap`.	Создай папку `resources/testmap`.
+Put the map files into `stream`: `.wtd`, `.wdr`, `.wbn`, `.wbd`, and those `.wpl` files that have `_stream` in their names.	Положи файлы карты в `stream`: `.wtd`, `.wdr`, `.wbn`, `.wbd` и те `.wpl`, в именах которых есть `_stream`.
+Put all `.ide` files and the other `.wpl` files next to `content.dat`.	Положи все файлы `.ide` и остальные `.wpl` рядом с `content.dat`.
+List them in `content.dat`, `.ide` first:	Перечисли их в `content.dat`, сначала `.ide`:
+List everything outside `stream` in `__resource.lua`:	Перечисли всё, что лежит вне `stream`, в `__resource.lua`:
+Add `- testmap` to the end of `AutoStartResources` in `citmp-server.yml`.	Добавь `- testmap` в конец `AutoStartResources` в `citmp-server.yml`.
+If this error appears, remove the `*_stream.wpl` files. The rest of the map keeps working.	Если появилась эта ошибка, убери файлы `*_stream.wpl`. Остальная карта продолжит работать.
+Peds and traffic don't know the way around a new map until it has its own `.wnv` and `.nod` files.	Пешеходы и транспорт не знают дорог новой карты, пока у неё нет своих файлов `.wnv` и `.nod`.
+Replace the whole map	Замена всей карты
+Liberty City goes away and only your map is left. The first steps are the same, then choose one of two ways to deliver the files.	Либерти-Сити исчезает, остаётся только твоя карта. Первые шаги общие, а дальше выбери один из двух способов передавать файлы.
+Two methods	Два способа
+Method 1: `stream`	Способ 1: `stream`
+Method 2: `.img`	Способ 2: `.img`
+Loading	Загрузка
+Files load as the player moves around	Файлы загружаются, пока игрок движется
+The whole map loads on the first join	Вся карта загружается при первом входе
+Good	Хорошо
+Players get in faster	Игроки заходят быстрее
+Fewer crashes, even with a high ping	Меньше вылетов, даже с высоким пингом
+Bad	Плохо
+With a high ping, players lose connection or crash when they leave the spawn area	С высоким пингом игроки теряют связь или вылетают, как только отходят от места появления
+The first join can take very long. If the player quits or crashes during it, the download starts over	Первый вход может длиться очень долго. Если игрок выйдет или вылетит, загрузка начнётся сначала
+First steps	Первые шаги
+The examples use the name `testmap`. If your resource is called differently, change it in every line.	В примерах ресурс называется `testmap`. Если твой называется иначе, измени имя в каждой строке.
+Create the folder `resources/testmap` with a `setup.xml`:	Создай папку `resources/testmap` с файлом `setup.xml`:
+Create an empty `content.dat` there.	Создай там пустой `content.dat`.
+Put all `.ide` and `.wpl` files into `testmap`, except the `.wpl` files with `_stream` in their names.	Положи все файлы `.ide` и `.wpl` в `testmap`, кроме `.wpl` с `_stream` в имени.
+Download [gta5.dat](files/gta5.dat) and [images.txt](files/images.txt) and put them there too.	Скачай [gta5.dat](files/gta5.dat) и [images.txt](files/images.txt) и положи туда же.
+In `gta5.dat`, find the line that starts with `## Add your custom ide lines in this section` and add your `.ide` files below it:	В `gta5.dat` найди строку, которая начинается с `## Add your custom ide lines in this section`, и добавь под ней свои `.ide`:
+Below the line that starts with `## Add your custom ipl/wpl lines in this section`, add the `.wpl` files:	Под строкой, которая начинается с `## Add your custom ipl/wpl lines in this section`, добавь файлы `.wpl`:
+Method 1: stream	Способ 1: stream
+Put the map files into the `stream` folder: `.wtd`, `.wdr`, `.wbn`, `.wbd` and the `_stream` `.wpl` files.	Положи файлы карты в папку `stream`: `.wtd`, `.wdr`, `.wbn`, `.wbd` и файлы `_stream` `.wpl`.
+In `__resource.lua`, start with the world description:	`__resource.lua` начни с описания мира:
+Method 2: img	Способ 2: img
+Create an archive, for example `test.img`, with OpenIV and put all map files into it. The `.nod` and `.wnv` files, paths for traffic and peds, go into the `stream` folder instead, or they won't work.	Создай в OpenIV архив, например `test.img`, и положи в него все файлы карты. Файлы `.nod` и `.wnv`, пути для транспорта и пешеходов, клади в папку `stream`, иначе они не заработают.
+The first line of `gta5.dat` is switched off with `#`. Remove the `#`, so that it looks like this:	Первая строка `gta5.dat` отключена знаком `#`. Убери `#`, чтобы получилось так:
+If you need your own water level, put a `WATER.DAT` file into `testmap` and remove the `#` from this line too:	Если нужен свой уровень воды, положи файл `WATER.DAT` в `testmap` и убери `#` ещё и здесь:
+At the end of `images.txt`, add your archive without its extension:	В конце `images.txt` добавь свой архив без расширения:
+Write `__resource.lua` as in method 1 and add `'test.img'` to `files`. Add `'WATER.DAT'` too, if you have it.	Напиши `__resource.lua` как в способе 1 и добавь `'test.img'` в `files`. Если есть `'WATER.DAT'`, добавь и его.
+Finish	Завершение
+Add `- testmap` to the end of `AutoStartResources` in `citmp-server.yml` and start the server.	Добавь `- testmap` в конец `AutoStartResources` в `citmp-server.yml` и запусти сервер.
+Textures flash while driving	Текстуры мигают при езде
+It happens with total conversions, because the game still hides things behind the buildings of Liberty City. The `gta5.dat` from this page has it switched off already. In a file of your own, find the occluders section and put `#` in front of this line:	Такое бывает при полной замене мира, потому что игра всё ещё прячет вещи за зданиями Либерти-Сити. В `gta5.dat` с этой страницы это уже отключено. В своём файле найди раздел occluders и поставь `#` перед этой строкой:
+Natives	Нативы
+Functions of the game itself, available to client scripts. The list is built from the client's `natives.lua`.	Функции самой игры, доступные клиентским скриптам. Список собран из `natives.lua` клиента.
+How to read natives	Как читать нативы
+The client has more than three thousand natives. Many have never been documented, so it pays to know how to work them out.	В клиенте больше трёх тысяч нативов. Многие из них никто не описал, поэтому стоит уметь разбираться самому.
+A Lua name is the original name without underscores: `GET_CHAR_COORDINATES` becomes `GetCharCoordinates`. The original name is better for searching the web.	Имя в Lua это оригинальное имя без подчёркиваний: `GET_CHAR_COORDINATES` становится `GetCharCoordinates`. Для поиска в интернете лучше подходит оригинальное.
+Parameters	Параметры
+Parameter	Параметр
+What it is	Что это
+A character, for example `GetPlayerChar(-1)`	Персонаж, например `GetPlayerChar(-1)`
+A player ID	Игровой номер игрока
+An object	Предмет
+A mark on the map	Отметка на карте
+A model hash, `GetHashKey('name')`	Хеш модели, `GetHashKey('name')`
+Name of a string from the game files. For your own text use `'STRING'`	Имя строки из файлов игры. Для своего текста пиши `'STRING'`
+Nobody knows. Try `0`, `1` or `true`	Никто не знает. Попробуй `0`, `1` или `true`
+Several answers	Несколько ответов
+Some natives return several values at once:	Некоторые нативы возвращают несколько значений сразу:
+Whole and fractional numbers	Целые и дробные числа
+Coordinates, angles and speeds have to be fractional: `10.0`, not `10`. The game misreads a whole number, and the character ends up at the centre of the map.	Координаты, углы и скорости должны быть дробными: `10.0`, а не `10`. Целое число игра читает неправильно, и персонаж оказывается в центре карты.
+If the game crashes	Если игра вылетает
+Usually a native got a ped or a car that no longer exists. Check first:	Обычно натив получил персонажа или машину, которых уже нет. Сначала проверь:
+Natives of GTA V and FiveM don't fit here: their names and parameters are different. More lists are on the [useful links](links.html) page.	Нативы GTA V и FiveM здесь не подходят: у них другие имена и параметры. Больше списков на странице [полезных ссылок](links.html).
+Server functions	Серверные функции
+Everything server scripts can use besides Lua itself.	Всё, чем могут пользоваться серверные скрипты, кроме самого Lua.
+Players	Игроки
+What it returns or does	Что возвращает или делает
+Table of server IDs	Таблица серверных номеров
+Nickname, or `nil` if there is no such player	Ник или `nil`, если такого игрока нет
+Changes the nickname	Меняет ник
+Table of identifiers	Таблица идентификаторов
+GUID of the player	GUID игрока
+Ping in milliseconds	Пинг в миллисекундах
+Address in the form `ip:port`	Адрес в виде `ip:port`
+Milliseconds since the last data from him	Миллисекунды с последних данных от него
+ID of the player who hosts the session	Номер игрока, который держит сессию
+Number of slots. Only in the build with 150-player support	Число мест. Только в сборке с поддержкой 150 игроков
+Disconnects	Отключает
+Disconnects and blocks for a while	Отключает и блокирует на время
+Handles an event	Обрабатывает событие
+Lets clients send this event	Разрешает клиентам отправлять это событие
+Cancels the current event	Отменяет текущее событие
+Whether the last event was cancelled	Отменено ли последнее событие
+Resources and the server	Ресурсы и сервер
+Starts or stops a resource	Запускает или останавливает ресурс
+Which resource made the call	Какой ресурс сделал вызов
+Game mode name in the server list	Название режима в списке серверов
+A random number of this launch	Случайное число этого запуска
+Everything else	Всё остальное
+Runs a function later	Вызывает функцию позже
+[Web request](saves.html#web-requests)	[Веб-запрос](saves.html#web-requests)
+Writes to the server log	Пишет в журнал сервера
+Answers in rcon	Отвечает в rcon
+A record for outside programs that read the log	Запись для сторонних программ, читающих журнал
+Ready-made events	Готовые события
+Triggered by the client, the server and the default resources. Subscribe with `AddEventHandler`.	Их вызывают клиент, сервер и стандартные ресурсы. Подписывайся через `AddEventHandler`.
+Event	Событие
+Arguments	Аргументы
+When	Когда
+A player is connecting. `CancelEvent()` keeps him out	Игрок подключается. `CancelEvent()` не пустит его
+none	нет
+A player has loaded into the game, before the spawn	Игрок загрузился в игру, ещё до появления
+A player left	Игрок вышел
+A chat message. Cancel to hide it	Сообщение чата. Отмени, чтобы скрыть
+An rcon command	Команда rcon
+A resource is about to start. Can be cancelled	Ресурс сейчас запустится. Можно отменить
+A resource has started	Ресурс запустился
+A resource is stopping	Ресурс останавливается
+A game mode started or stopped	Режим игры запустился или остановился
+A map started or stopped	Карта запустилась или остановилась
+On the client	На клиенте
+The local player has spawned	Локальный игрок появился
+A resource has started. Fires for other resources too	Ресурс запустился. Срабатывает и для других ресурсов
+A map is ready or goes away	Карта готова или исчезает
+A game mode is ready	Режим игры готов
+The game session is open	Игровая сессия открыта
+Trigger it yourself to write in the chat	Вызови сам, чтобы написать в чат
+From baseevents	От baseevents
+They fire on the client and on the server.	Срабатывают на клиенте и на сервере.
+The local player got into a vehicle	Локальный игрок сел в транспорт
+He got out	Он вышел
+He died by himself	Он погиб сам
+Another player killed him	Его убил другой игрок
+He died in any way	Он погиб любым способом
+`id` is the server ID of the one who died. Fields of `data`:	`id` это серверный номер погибшего. Поля `data`:
+Field	Поле
+Server ID of the killer	Серверный номер убийцы
+What he was killed with, see [weapons](weapons.html)	Чем его убили, смотри [оружие](weapons.html)
+Was the killer in a vehicle	Был ли убийца в транспорте
+His seat	Его место
+Name of the vehicle	Название транспорта
+Coordinates of the killer	Координаты убийцы
+The client reports this	Об этом сообщает клиент
+On the server, these events come from the player himself. They are fine for statistics. To pay for kills, add a check of your own.	На сервер эти события приходят от самого игрока. Для статистики годится. Если платишь за убийства, добавь свою проверку.
+My own resource has started	Запустился мой ресурс
+Weapons	Оружие
+Numbers for `GiveWeaponToChar`, `HasCharGotWeapon` and death reasons.	Номера для `GiveWeaponToChar`, `HasCharGotWeapon` и причин смерти.
+Numbers from 21 on belong to the episodes. The `betaguns` resource uses some of them. The full list is on [GTAMods](https://gtamods.com/wiki/List_of_Weapons_(GTA4)).	Номера от 21 относятся к эпизодам. Некоторые из них использует ресурс `betaguns`. Полный список есть на [GTAMods](https://gtamods.com/wiki/List_of_Weapons_(GTA4)).
+Vehicle models	Модели транспорта
+Names for `GetHashKey` and the `/veh` command. Click a name to copy it.	Имена для `GetHashKey` и команды `/veh`. Нажми на имя, чтобы скопировать.
+Where the list comes from	Откуда список
+These are the commonly known model names of GTA IV, with hashes calculated from them. Not every model was checked in the client, so call `IsModelInCdimage` before creating one.	Это общеизвестные имена моделей GTA IV и хеши, посчитанные из них. Не каждая модель проверена в клиенте, поэтому перед созданием вызови `IsModelInCdimage`.
+Weather and time	Погода и время
+The player who hosts the session controls the weather and the time, and the others follow him.	Погодой и временем управляет игрок, который держит сессию, а остальные следуют за ним.
+Weather	Погода
+Number	Номер
+Extra sunny	Очень солнечно
+Sunny	Солнечно
+Sunny and windy	Солнечно и ветрено
+Cloudy	Облачно
+Rain	Дождь
+Drizzle	Морось
+Fog	Туман
+Thunderstorm	Гроза
+Extra sunny, second version	Очень солнечно, второй вариант
+Sunny and windy, second version	Солнечно и ветрено, второй вариант
+The numbers come from commonly known GTA IV lists. Check the ones you need in the game before you rely on them.	Номера взяты из общеизвестных списков GTA IV. Проверь нужные в игре, прежде чем на них полагаться.
+Time	Время
+The same for everybody	Одинаково для всех
+The default `sessionmanager` already does this. On servers with more than 32 slots everyone has a session of his own, so `players64` passes the weather and the time on. It takes them from the first player.	Стандартный `sessionmanager` уже это делает. На серверах, где больше 32 мест, у каждого своя сессия, поэтому погоду и время передаёт `players64`. Он берёт их у первого игрока.
+There are two ways to notice a press: by key and by action.	Нажатие можно заметить двумя способами: по клавише и по действию.
+By key	По клавише
+When it returns `true`	Когда возвращает `true`
+Once, at the moment of the press	Один раз, в момент нажатия
+All the time while the key is held	Всё время, пока клавишу удерживают
+By action	По действию
+`IsControlPressed(0, number)` and `IsControlJustPressed(0, number)` follow an action of the game, such as firing or aiming. They respect changed controls and gamepads.	`IsControlPressed(0, number)` и `IsControlJustPressed(0, number)` следят за действием игры, например стрельбой или прицеливанием. Они учитывают изменённое управление и геймпады.
+Fire	Стрелять
+Next and previous weapon	Следующее и предыдущее оружие
+Aim	Целиться
+These are the numbers used by the `fix` resource.	Эти номера использует ресурс `fix`.
+Colour codes	Коды цветов
+They work in chat messages and in the server name. Put a code before the text it should colour.	Работают в сообщениях чата и в названии сервера. Ставь код перед текстом, который он должен окрасить.
+Codes	Коды
+`^0` and `^7` return to the normal colour. `^8` and `^9` look the same.	`^0` и `^7` возвращают обычный цвет. `^8` и `^9` выглядят одинаково.
+Examples	Примеры
+On the screen	На экране
+Messages drawn by the game itself use other codes: `~r~`, `~g~`, `~b~`, `~y~` and `~w~`. See [text and blips](draw.html).	В сообщениях, которые рисует сама игра, другие коды: `~r~`, `~g~`, `~b~`, `~y~` и `~w~`. Смотри [текст и метки](draw.html).
+Useful links	Полезные ссылки
+Lists and tools outside this wiki.	Списки и программы за пределами этой вики.
+Reference	Справочник
+[Native functions of GTA IV](https://gtamods.com/wiki/List_of_native_functions_(GTA_IV)), GTAMods	[Нативные функции GTA IV](https://gtamods.com/wiki/List_of_native_functions_(GTA_IV)), GTAMods
+[Model hashes](https://gtamods.com/wiki/List_of_models_hashes), GTAMods	[Хеши моделей](https://gtamods.com/wiki/List_of_models_hashes), GTAMods
+[Weapons](https://gtamods.com/wiki/List_of_Weapons_(GTA4)), GTAMods	[Оружие](https://gtamods.com/wiki/List_of_Weapons_(GTA4)), GTAMods
+[Animations](https://gtamods.com/wiki/List_of_Animations_(GTA4)), GTAMods	[Анимации](https://gtamods.com/wiki/List_of_Animations_(GTA4)), GTAMods
+[Key codes](https://gtamods.com/wiki/Key_Codes_(GTA_IV)), GTAMods	[Коды клавиш](https://gtamods.com/wiki/Key_Codes_(GTA_IV)), GTAMods
+[Blip icons](http://public.sannybuilder.com/GTA4/blips/), Sanny Builder	[Значки меток](http://public.sannybuilder.com/GTA4/blips/), Sanny Builder
+Tools	Программы
+**OpenIV** opens and builds `.img` archives and shows models and textures.	**OpenIV** открывает и создаёт архивы `.img`, показывает модели и текстуры.
+**IceCon** sends rcon commands to a server.	**IceCon** отправляет серверу команды rcon.
+Community	Сообщество
+Questions go to `#support` and `#scripting` on the community Discord. There is a link on the [downloads page](downloads.html#radmin).	Вопросы задавай в каналах `#support` и `#scripting` в Discord сообщества. Ссылка есть на [странице загрузок](downloads.html#radmin).
+Chat commands	Команды чата
+One handler for all commands, with permissions and help.	Один обработчик для всех команд, с правами и справкой.
+Entries in `ADMINS` look like this: `['identifier'] = true`.	Записи в `ADMINS` выглядят так: `['identifier'] = true`.
+If freeroam is running	Если работает freeroam
+It handles messages with `/` too and answers that it doesn't know the command. Keep one handler per server. The freeroam commands are in `resources/[gamemodes]/freeroam`.	Он тоже обрабатывает сообщения с `/` и отвечает, что не знает команды. Держи один обработчик на сервер. Команды freeroam лежат в `resources/[gamemodes]/freeroam`.
+Player blips	Метки игроков
+A blip is created once and removed when the player leaves or gets a new ped.	Метка создаётся один раз и исчезает, когда игрок выходит или получает нового персонажа.
+Why it is written this way	Почему написано именно так
+Once a second is enough, because the blip follows the ped by itself.	Раз в секунду достаточно, потому что метка сама следует за персонажем.
+Creating a new blip without removing the old one leaves hundreds of them after half an hour.	Если создавать новую метку, не убрав старую, через полчаса их будут сотни.
+The ped is compared because it changes after a respawn.	Персонаж сравнивается, потому что после возрождения он другой.
+Teleport	Телепорт
+Load the destination before you move the player there, or he falls through the map.	Загрузи место назначения до того, как перенести игрока, иначе он провалится сквозь карту.
+Pass fractional coordinates. If they may turn out whole, add `0.0001`: some natives misread whole numbers.	Передавай дробные координаты. Если они могут получиться целыми, прибавь `0.0001`: некоторые нативы неправильно читают целые числа.
+Saving and web requests	Сохранения и веб-запросы
+The simplest storage is a file on the server.	Самое простое хранилище это файл на сервере.
+Save and load	Сохранить и загрузить
+The file appears next to `CitizenMP.Server.exe`.	Файл появится рядом с `CitizenMP.Server.exe`.
+Use the player's identifier as the key, not his nickname or ID.	Ключом должен быть идентификатор игрока, а не ник или номер.
+Save once a minute and when a player leaves, not on every change.	Сохраняй раз в минуту и когда игрок выходит, а не после каждого изменения.
+Keep backups: if the server closes while writing, the file may be cut short.	Делай копии: если сервер закроется во время записи, файл может оборваться.
+Web requests	Веб-запросы
+`status` is `0` when everything went well. Otherwise it holds the error code.	`status` равен `0`, когда всё хорошо. Иначе в нём код ошибки.
+The answer comes later, so write everything that depends on it inside the function.	Ответ приходит позже, поэтому всё, что от него зависит, пиши внутри функции.
+Speed and memory	Скорость и память
+If the game stutters or gets worse after half an hour, one of these is almost always to blame.	Если игра дёргается или через полчаса становится хуже, почти всегда виновата одна из этих причин.
+What to check first	Что проверить сначала
+Symptom	Признак
+Common cause	Частая причина
+Low FPS from the start	Низкий FPS с самого начала
+Many threads with `Wait(0)`, heavy work every frame	Много потоков с `Wait(0)`, тяжёлая работа каждый кадр
+FPS drops over time	FPS постепенно падает
+Blips, cars, objects or event handlers pile up	Копятся метки, машины, предметы или обработчики событий
+The [list of spawned things](network.html#limits-of-the-game) is full	[Список созданных вещей](network.html#limits-of-the-game) полон
+A stutter every few seconds	Рывок каждые несколько секунд
+A large loop without pauses, or frequent large events	Большой цикл без пауз или частые большие события
+Everybody lags at once	Лагает сразу у всех
+The server is busy with a heavy calculation	Сервер занят тяжёлым вычислением
+Only the necessary every frame	Каждый кадр только необходимое
+Clean up after yourself	Убирай за собой
+You loaded a model: `MarkModelAsNoLongerNeeded`.	Загрузил модель: `MarkModelAsNoLongerNeeded`.
+You created a car and no longer need it: `DeleteCar` or `MarkCarAsNoLongerNeeded`.	Создал машину, и она больше не нужна: `DeleteCar` или `MarkCarAsNoLongerNeeded`.
+A blip isn't needed: `RemoveBlip`.	Метка не нужна: `RemoveBlip`.
+A player left: erase his data in `playerDropped`.	Игрок вышел: сотри его данные в `playerDropped`.
+Never call `AddEventHandler` inside another handler or a loop. Every call adds one more handler.	Никогда не вызывай `AddEventHandler` в другом обработчике или в цикле. Каждый вызов добавляет ещё один обработчик.
+Save bandwidth	Береги канал
+Don't send events every frame. Two to four times a second is usually enough.	Не отправляй события каждый кадр. Обычно хватает двух-четырёх раз в секунду.
+Don't send what hasn't changed.	Не отправляй то, что не изменилось.
+Don't send to everybody (`-1`) what only one needs.	Не отправляй всем (`-1`) то, что нужно одному.
+Find the culprit	Найди виновника
+Stop resources one at a time with the `stop` command and watch when it gets better. This is faster than reading all the code.	Останавливай ресурсы по одному командой `stop` и смотри, когда станет лучше. Это быстрее, чем читать весь код.
+Resources and events	Ресурсы и события
+Peds	Персонажи
+Ped tasks	Задачи персонажей
+Vehicles	Транспорт
+Objects and pickups	Предметы
+Network	Сеть
+Blips and radar	Метки и радар
+Text and screen	Текст и экран
+Camera	Камера
+Sound and speech	Звук и речь
+Animations	Анимации
+World, weather and time	Мир, погода и время
+Controls	Управление
+Loading models	Загрузка моделей
+Stats and achievements	Статистика и достижения
+Other	Другое
+Start	Начало
+Scripting	Скрипты
+Game world	Игровой мир
+Models and maps	Модели и карты
+Recipes	Рецепты
+Baseball bat	Бейсбольная бита
+Pool cue	Бильярдный кий
+Knife	Нож
+Grenade	Граната
+Molotov cocktail	Коктейль Молотова
+Pistol	Пистолет
+Combat Pistol (Desert Eagle)	Боевой пистолет (Desert Eagle)
+Pump shotgun	Помповый дробовик
+Combat shotgun (Baretta)	Боевой дробовик (Baretta)
+Micro SMG (Uzi)	Микро-ПП (Uzi)
+SMG (MP5)	Пистолет-пулемёт (MP5)
+AK-47 assault rifle	Автомат АК-47
+M4 carbine	Карабин M4
+Combat sniper rifle	Боевая снайперская винтовка
+M40A1 sniper rifle	Снайперская винтовка M40A1
+RPG	Гранатомёт
+White	Белый
+Red	Красный
+Green	Зелёный
+Yellow	Жёлтый
+Blue	Синий
+Light blue	Голубой
+Purple	Фиолетовый
+Dark red	Тёмно-красный
+Peds and the player	Персонажи и игрок
+World	Мир
+Weapons and effects	Оружие и эффекты
+Interface	Интерфейс
+Text and fonts	Текст и шрифты
+Radio	Радио
+Cars	Машины
+Service vehicles and trucks	Служебный транспорт и грузовики
+Motorcycles	Мотоциклы
+Helicopters	Вертолёты
+Boats	Лодки
+Left Ctrl	Левый Ctrl
+Left Shift	Левый Shift
+Space	Пробел
+Up arrow	Стрелка вверх
+Left arrow	Стрелка влево
+Right arrow	Стрелка вправо
+Down arrow	Стрелка вниз
+Weapon	Оружие
+Code	Код
+Colour	Цвет
+Group	Группа
+Types	Типы
+Copy the name	Скопировать имя
+Name, parameter, hash or description	Имя, параметр, хеш или описание
+Search natives	Поиск нативов
+Section	Раздел
+All sections	Все разделы
+With a description	С описанием
+Show more	Показать ещё
+CitizenIV: multiplayer for GTA IV, downloads and a developer wiki	CitizenIV: сетевая игра для GTA IV, загрузки и вики для разработчиков
+Wiki	Вики
+Downloads	Загрузки
+Search	Поиск
+Language	Язык
+CitizenIV: Reborn is a community project, kept alive by its players.	CitizenIV: Reborn это проект сообщества, который живёт благодаря игрокам.
+Not affiliated with Rockstar Games or Take-Two Interactive. Grand Theft Auto is their trademark. You need your own copy of GTA IV to play.	Не связан с Rockstar Games и Take-Two Interactive. Grand Theft Auto это их торговая марка. Чтобы играть, нужна своя копия GTA IV.
+What are you looking for?	Что ищешь?
+Previous page	Предыдущая страница
+Next page	Следующая страница
+On this page	На этой странице
+Wiki pages	Страницы вики
+Neighbouring pages	Соседние страницы
+CitizenIV: GTA IV multiplayer	CitizenIV: сетевая игра в GTA IV
+GTA&nbsp;IV online, on&nbsp;your own servers	GTA&nbsp;IV онлайн, на&nbsp;своих серверах
+Install the client and join your friends, or run a server and write a game mode for it in Lua.	Установи клиент и играй с друзьями или запусти сервер и напиши для него режим на Lua.
+Download the client	Скачать клиент
+for players	для игроков
+Download the server	Скачать сервер
+for owners	для владельцев
+Write your first resource	Написать первый ресурс
+5 minutes	5 минут
+For everyone who wants to play. Works with GTA IV 1.0.7.0 and newer.	Для всех, кто хочет играть. Работает с GTA IV 1.0.7.0 и новее.
+How to install it	Как установить
+For those who want a server of their own. For Windows, with the default resources.	Для тех, кто хочет свой сервер. Для Windows, со стандартными ресурсами.
+How to set it up	Как настроить
+A complete roleplay server: jobs, factions, houses, businesses and a phone. Unpack and start.	Готовый ролевой сервер: работы, фракции, дома, бизнесы и телефон. Распакуй и запускай.
+Download Red RP	Скачать Red RP
+What is inside and how to set it up	Что внутри и как настроить
+Radmin VPN and Discord	Radmin VPN и Discord
+The community plays through a shared Radmin VPN network. Ask for its name on Discord.	Сообщество играет через общую сеть Radmin VPN. Её название спроси в Discord.
+Radmin VPN website	Сайт Radmin VPN
+Community Discord	Discord сообщества
+Copied	Готово
+Failed	Не вышло
+Copy	Копировать
+No link yet. Add it in assets/site-config.js.	Ссылки пока нет. Добавь её в assets/site-config.js.
+MB	МБ
+Hash	Хеш
+Original name	Оригинальное имя
+Accepts IDs above 31 on servers with more than 32 slots	Принимает номера выше 31 на серверах, где больше 32 мест
+Found	Найдено
+Nothing found. Try part of a name, for example car or blip.	Ничего не найдено. Попробуй часть имени, например car или blip.
+Nothing found. Try another word or a function name.	Ничего не найдено. Попробуй другое слово или имя функции.
+fractional number, for example 1.0	дробное число, например 1.0
+whole number	целое число
+true or false	true или false
+text	текст
+ped	персонаж
+car	машина
+object	предмет
+player ID	игровой номер игрока
+model hash	хеш модели
+unknown	неизвестно
+does nothing	ничего не делает
+hidden parameters	скрытые параметры
+doubtful	сомнительная
+Does nothing	Ничего не делают
+Hidden parameters	Скрытые параметры
+Doubtful	Сомнительные
+This function is empty in GTA IV 1.0.7.0, calling it has no effect.	В GTA IV 1.0.7.0 эта функция пустая, вызов ничего не даёт.
+It always returns	Всегда возвращает
+Alexander Blade marked it as broken in his list. It has code, but it may do nothing useful or crash the game.	Alexander Blade отметил её в своём списке как нерабочую. Код в ней есть, но толку может не быть, или игра вылетит.
+The game reads more parameters here than the client passes, so the last ones are lost. To pass them all, call the function directly. Number of parameters:	Игра читает здесь больше параметров, чем передаёт клиент, поэтому последние теряются. Чтобы передать все, вызови функцию напрямую. Число параметров:
+Functions of the game itself, available to client scripts. The list is built from the client's `natives.lua` and checked against the code of GTA IV 1.0.7.0. [What the marks mean](natives-how.html#marks-in-the-list).	Функции самой игры, доступные клиентским скриптам. Список собран из `natives.lua` клиента и сверен с кодом GTA IV 1.0.7.0. [Что значат пометки](natives-how.html#marks-in-the-list).
+Marks in the list	Пометки в списке
+The code of GTA IV 1.0.7.0 shows which functions are empty and how many parameters each of them reads. That is where these marks come from:	По коду GTA IV 1.0.7.0 видно, какие функции пустые и сколько параметров читает каждая. Отсюда и эти пометки:
+Mark	Пометка
+The function is empty. It was left over from development or switched off before the release	Функция пустая. Осталась после разработки или её отключили перед выходом игры
+The game reads more parameters than the client passes. The list shows how to call such a function directly	Игра читает больше параметров, чем передаёт клиент. В списке показано, как вызвать такую функцию напрямую
+Alexander Blade marked it as broken in his list of 2011. It has code, but may do nothing useful or crash the game	Alexander Blade отметил её в списке 2011 года как нерабочую. Код в ней есть, но толку может не быть, или игра вылетит
+Types of parameters come from the same list and from the code of the game. Descriptions follow from names, parameters and use in scripts, and not all of them were tried in the game. Episodes from Liberty City is a different version of the game, so some functions may behave differently there.	Типы параметров взяты из того же списка и из кода игры. Описания составлены по именам, параметрам и использованию в скриптах, и не все проверены в игре. Episodes from Liberty City это другая версия игры, поэтому некоторые функции там могут вести себя иначе.
+How many cars there are, moving and parked. 1.0 is normal	Сколько машин на улицах, вместе с припаркованными. 1.0 это норма
+How many moving cars there are. 1.0 is normal	Сколько машин ездит. 1.0 это норма
+How many parked cars there are. 1.0 is normal	Сколько припаркованных машин. 1.0 это норма
+How many pedestrians there are. 1.0 is normal	Сколько пешеходов. 1.0 это норма
+How many people sit, trade or stand around	Сколько людей сидит, торгует или стоит на улицах
+Makes the ped silent	Запрещает персонажу говорить
+The way the ped walks	Походка персонажа
+The ped dies as soon as he falls into water	Персонаж погибает, как только упадёт в воду
+The main camera	Главная камера
+Height of the water at a point, with waves	Высота воды в точке, с волнами
+Height of the water at a point, without waves	Высота воды в точке, без волн
+The ped screams in panic	Персонаж кричит в панике
+The ped leaves blood	Персонаж истекает кровью
+The camera sways as if the player is drunk	Камера качается, будто игрок пьян
+Moves the ped to the exact point, without lifting him above the ground	Переносит персонажа точно в точку, не поднимая над землёй
+How often the ped shoots	Как часто персонаж стреляет
+Shows a name above the ped, like a player's	Показывает над персонажем имя, как у игрока
+Removes that name	Убирает это имя
+Whether the object can move when pushed	Двигается ли предмет от толчка
+Makes the object unbreakable	Делает предмет неразрушимым
+Freezes the object in place	Замораживает предмет на месте
+Shoot at a ped	Стрелять в персонажа
+How fast the ped moves. 1.0 is normal	Скорость движений персонажа. 1.0 это норма
+Stops what the ped is saying	Обрывает фразу персонажа
+Adds money. A negative number takes it away	Добавляет деньги. Отрицательное число забирает
+How much money the player has	Сколько у игрока денег
+Whether the player has more money than this	Больше ли у игрока денег, чем указано
+Raises the wanted level, never lowers it	Повышает уровень розыска, но не снижает
+Shows the new wanted level at once	Применяет новый уровень розыска сразу
+The current wanted level	Текущий уровень розыска
+Whether the wanted level is higher than this	Выше ли уровень розыска указанного
+Turns a number into a player index. Not needed in CitizenIV, harmless	Превращает число в номер игрока. В CitizenIV не нужна, но не вредит
+Turns off automatic aiming	Отключает автоматическое прицеливание
+Turns off sprinting	Отключает бег
+The group the player leads	Группа, которую ведёт игрок
+The highest armour the player can have	Наибольшая возможная броня игрока
+The highest health the player can have	Наибольшее возможное здоровье игрока
+The last car the player was in	Последняя машина игрока
+Whether the player picked this up	Подобрал ли игрок этот предмет
+Whether the player is climbing	Карабкается ли игрок
+Whether the player's controls are on	Включено ли управление игрока
+Whether the player is aiming at this ped by hand	Целится ли игрок в этого персонажа вручную
+Whether the player is honking	Сигналит ли игрок
+Whether the player is locked on anything	Навёлся ли игрок на что-нибудь
+Whether the player is locked on this ped	Навёлся ли игрок на этого персонажа
+Whether the player is locked on this object	Навёлся ли игрок на этот предмет
+Nobody pays attention to the player	Никто не обращает внимания на игрока
+The police don't pay attention to the player	Полиция не обращает внимания на игрока
+Whether the player can shoot from a car	Может ли игрок стрелять из машины
+Whether the player can take cover	Может ли игрок прятаться за укрытием
+Faster reloading	Быстрая перезарядка
+The player can sprint without getting tired	Игрок не устаёт от бега
+Takes off the player's helmet	Снимает шлем с игрока
+Turns off jumping	Отключает прыжки
+Turns off crouching	Отключает приседание
+Stops the player from getting into cars	Не даёт игроку садиться в машины
+Whether getting into cars is turned off	Запрещено ли садиться в машины
+Keeps the player aiming	Держит игрока в прицеливании
+Makes the player a cop in the eyes of the game	Игра считает игрока полицейским
+No police cars are sent after the player	К игроку не высылают полицию
+Raises the highest armour	Повышает предел брони
+Raises the highest health	Повышает предел здоровья
+Whether the player rides on the back wheel	Едет ли игрок на заднем колесе
+Whether the player rides on the front wheel	Едет ли игрок на переднем колесе
+The car the player would get into now	Машина, в которую игрок сел бы сейчас
+The player doesn't burn	Игрок не горит
+The player can only get into this car	Игрок может сесть только в эту машину
+Whether weapons stay after death	Остаётся ли оружие после смерти
+Makes the gamepad vibrate	Вибрация геймпада
+Whether this ped belongs to a player	Принадлежит ли персонаж игроку
+Which player this ped belongs to	Какому игроку принадлежит персонаж
+Adds ammo	Добавляет патроны
+Sets the ammo in the clip	Задаёт патроны в магазине
+The most ammo one can carry for this weapon	Наибольший запас патронов для этого оружия
+How much ammo the clip holds	Сколько патронов в магазине этого оружия
+Pushes the ped	Толкает персонажа
+Pushes the car	Толкает машину
+Pushes the object	Толкает предмет
+Fixes the ped to a car	Прикрепляет персонажа к машине
+Fixes the ped to an object	Прикрепляет персонажа к предмету
+Fixes the object to a car	Прикрепляет предмет к машине
+Fixes the object to a bone of the ped	Прикрепляет предмет к кости персонажа
+Fixes one object to another	Прикрепляет один предмет к другому
+Fixes one car to another	Прикрепляет одну машину к другой
+Releases the ped	Открепляет персонажа
+Releases the object	Открепляет предмет
+Releases the car	Открепляет машину
+Whether the object is fixed to something	Прикреплён ли предмет
+Whether the car is fixed to something	Прикреплена ли машина
+Whether the ped can change weapons	Запрещено ли персонажу менять оружие
+Turns off gestures	Отключает жесты
+Turns off idle animations	Отключает случайные анимации
+The ped finishes what he is doing and stands still	Персонаж заканчивает действие и останавливается
+Stops the additional task, for example a gesture	Прекращает дополнительную задачу, например жест
+Takes off hats and glasses	Снимает шляпы и очки
+Puts on a hat or glasses	Надевает шляпу или очки
+Which hat or glasses the ped wears	Какая шляпа или очки на персонаже
+Tells the game that the ped is outside	Говорит игре, что персонаж на улице
+Tells the game in which room the ped is. Without it he may be invisible indoors	Говорит игре, в какой комнате персонаж. Без этого его может быть не видно в помещении
+Key of the room the ped is in	Ключ комнаты, где находится персонаж
+Tells the game in which room the car is	Говорит игре, в каком помещении машина
+Key of the room the car is in	Ключ помещения, где стоит машина
+Puts the object into a room	Привязывает предмет к комнате
+Puts the object into a room, by the room's name	Привязывает предмет к комнате по названию
+A random pedestrian at a point	Случайный пешеход в точке
+A random man at a point	Случайный мужчина в точке
+A random woman at a point	Случайная женщина в точке
+A random ped at the wheel	Случайный персонаж за рулём
+A random ped in a passenger seat	Случайный персонаж на месте пассажира
+A ped at the wheel	Персонаж за рулём
+A ped in a passenger seat	Персонаж на месте пассажира
+Damages one part of the body	Наносит урон части тела
+The ped drops what he is holding	Персонаж бросает то, что держит
+Puts out the burning ped	Тушит персонажа
+Sets the ped on fire	Поджигает персонажа
+One shot at a point	Один выстрел в точку
+One bullet from a point to a point	Одна пуля из точки в точку
+The ped drops his weapon	Персонаж бросает оружие
+Freezes the ped and doesn't load the ground under him	Замораживает персонажа и не загружает землю под ним
+Freezes the car and doesn't load the ground under it	Замораживает машину и не загружает землю под ней
+Name of the ped's way of walking	Название походки персонажа
+How far the animation has played, from 0.0 to 1.0	Сколько анимации проиграно, от 0.0 до 1.0
+Jumps to a moment of the animation, from 0.0 to 1.0	Переходит к моменту анимации, от 0.0 до 1.0
+Length of the animation	Длительность анимации
+Speed of the animation. 1.0 is normal	Скорость анимации. 1.0 это норма
+Speed of all the ped's animations	Скорость всех анимаций персонажа
+Whether the animation is over	Закончилась ли анимация
+Which clothes the ped wears in this slot	Какая одежда в этом слоте
+Which colour the clothes have in this slot	Какой цвет одежды в этом слоте
+How many kinds of clothes there are for this slot	Сколько вариантов одежды для этого слота
+How many colours these clothes have	Сколько цветов у этой одежды
+Changes the clothes in one slot	Меняет одежду в одном слоте
+Standard clothes	Стандартная одежда
+Random clothes	Случайная одежда
+How high the ped is above the ground	Высота персонажа над землёй
+Speed of the ped	Скорость персонажа
+Speed along each axis	Скорость по осям
+Sets the speed along each axis	Задаёт скорость по осям
+Money the ped carries	Деньги, которые носит персонаж
+Money the ped will drop	Деньги, которые выпадут из персонажа
+The bone that was hit last	Кость, в которую попали последней
+Forgets that bone	Забывает эту кость
+Forgets who damaged the ped	Забывает, кто нанёс урон персонажу
+Forgets what the ped was damaged with	Забывает, чем ранили персонажа
+Forgets who damaged the car	Забывает, кто повредил машину
+Forgets what the car was damaged with	Забывает, чем повредили машину
+Weapon and ammo in a slot	Оружие и патроны в слоте
+Which slot this weapon takes	Какой слот занимает это оружие
+Model of this weapon	Модель этого оружия
+The object in the ped's hands	Предмет в руках персонажа
+A point next to the ped: right, forward, up	Точка рядом с персонажем: вправо, вперёд, вверх
+A point next to the car: right, forward, up	Точка рядом с машиной: вправо, вперёд, вверх
+Where a world point is relative to the car	Где точка мира относительно машины
+A point next to the object: right, forward, up	Точка рядом с предметом: вправо, вперёд, вверх
+Where a bone of the ped is	Где кость персонажа
+The group the ped is in	Группа, в которой персонаж
+Kind of ped: player, civilian, cop	Вид персонажа: игрок, гражданский, полицейский
+Puts a helmet on the ped	Надевает шлем на персонажа
+Takes off the helmet	Снимает шлем
+Whether the ped puts on a helmet on a bike	Надевает ли персонаж шлем на мотоцикле
+Whether this car hurt the ped	Нанесла ли урон персонажу эта машина
+Whether that ped hurt this one	Нанёс ли урон персонажу тот другой
+Whether the ped was hurt with this weapon	Ранили ли персонажа этим оружием
+Whether one ped has seen the other	Увидел ли один персонаж другого
+The same, only in front of him	То же, но только перед собой
+Whether the ped is speaking	Говорит ли персонаж
+Whether the ped has a weapon in this slot	Есть ли у персонажа оружие в этом слоте
+Whether the ped is crouching	Присел ли персонаж
+Makes the ped crouch or stand up	Заставляет присесть или встать
+Whether one ped faces the other within this angle	Смотрит ли один персонаж на другого в пределах угла
+Whether the ped is getting into a car	Садится ли персонаж в машину
+Whether the ped is getting up	Встаёт ли персонаж
+Whether health is above this number	Больше ли здоровье указанного
+Whether the ped is in the air	В воздухе ли персонаж
+Whether the ped is in a boat	В лодке ли персонаж
+Whether the ped is in a helicopter	В вертолёте ли персонаж
+Whether the ped is in a police car	В полицейской ли машине персонаж
+Whether the ped is in a train	В поезде ли персонаж
+Whether the ped is in a taxi	В такси ли персонаж
+Whether the ped is in a car of this model	В машине ли этой модели персонаж
+Whether the ped is in the water	В воде ли персонаж
+Whether the ped is swimming	Плывёт ли персонаж
+Whether the ped is fighting hand to hand	Дерётся ли персонаж врукопашную
+Whether the ped is badly hurt or dead	Тяжело ли ранен персонаж или мёртв
+Whether the ped is a man	Мужчина ли персонаж
+Whether the ped has this model	Такая ли у персонажа модель
+Whether the ped is on a motorcycle	На мотоцикле ли персонаж
+Whether the ped is burning	Горит ли персонаж
+Whether the ped is on the screen	Виден ли персонаж на экране
+Whether the ped is shooting inside an area	Стреляет ли персонаж в пределах участка
+Whether the ped has already sat down in a car	Сидит ли уже персонаж в машине
+Whether the ped has already sat down in this car	Сидит ли уже персонаж в этой машине
+Whether the ped is sitting	Сидит ли персонаж
+Whether the ped stands still	Стоит ли персонаж
+Whether two peds touch	Касаются ли персонажи
+Whether the ped touches an object	Касается ли персонаж предмета
+Whether the ped touches a car	Касается ли персонаж машины
+Whether the ped is trying a locked door	Дёргает ли персонаж запертую дверь
+Whether the ped is visible	Видим ли персонаж
+Whether the ped is being pulled out of a car	Вытаскивают ли персонажа из машины
+Whether the ped is pulling someone out of a car	Вытаскивает ли персонаж кого-то из машины
+Whether the ped is climbing	Карабкается ли персонаж
+Whether the ped is shooting from a car	Стреляет ли персонаж из машины
+Whether the ped is running away	Убегает ли персонаж
+Whether the ped is holding an object	Держит ли персонаж предмет
+Whether the ped is behind cover	За укрытием ли персонаж
+Whether the ped is in a group	В группе ли персонаж
+Whether one ped looks at the other	Смотрит ли персонаж на другого
+Whether the ped looks at a car	Смотрит ли персонаж на машину
+Whether the ped looks at an object	Смотрит ли персонаж на предмет
+Whether the ped is falling like a doll	Падает ли персонаж как кукла
+The ped falls down like a doll	Персонаж падает как кукла
+The ped gets control of his body back	Персонаж снова управляет телом
+Whether the ped can fall like a doll	Может ли персонаж падать как кукла
+The ped fades away smoothly	Персонаж плавно исчезает
+Brings the wounded ped back to life	Оживляет раненого персонажа
+The ped says a phrase	Персонаж говорит фразу
+The ped says a phrase in another voice	Персонаж говорит фразу другим голосом
+The ped does only what the script says and doesn't react to anything	Персонаж делает только то, что велит скрипт, и ни на что не реагирует
+How well the ped shoots, 0 to 100	Меткость персонажа, от 0 до 100
+Marks the ped as an enemy	Помечает персонажа врагом
+The game won't remove the ped by itself	Игра не уберёт персонажа сама
+The game won't remove the car by itself	Игра не уберёт машину сама
+Whether the ped can fall off a bike	Может ли персонаж упасть с мотоцикла
+Whether bullets reach the ped inside a car	Достают ли пули персонажа в машине
+Nobody can pull the ped out of a car	Персонажа нельзя вытащить из машины
+The ped turns smoothly to this angle	Персонаж плавно поворачивается на угол
+Whether the ped drops weapons when he dies	Выпадает ли оружие после смерти
+How much fire hurts the ped	Насколько вредит огонь
+Gravity for this ped	Гравитация для персонажа
+The ped keeps doing his task after the script lets go of him	Персонаж продолжает задачу, когда скрипт его отпустит
+Sets the highest health	Задаёт предел здоровья
+What the ped is protected from: bullets, fire, explosions, falls, blows	От чего защищён персонаж: пули, огонь, взрывы, падения, удары
+What the car is protected from: bullets, fire, explosions, crashes, blows	От чего защищена машина: пули, огонь, взрывы, столкновения, удары
+What the object is protected from	От чего защищён предмет
+Turns the ped around all axes	Поворачивает персонажа по всем осям
+Whether a shot in the head kills at once	Убивает ли выстрел в голову сразу
+Whether the police look for the ped	Ищет ли персонажа полиция
+Whether the ped shoots from a car	Стреляет ли персонаж из машины
+Whether the ped flies through the glass in a crash	Вылетает ли персонаж через стекло при аварии
+Whether the ped uses cars in a fight	Использует ли персонаж машины в бою
+Whether the ped takes cover	Прячется ли персонаж за укрытием
+The ped dies instead of lying wounded	Персонаж погибает, а не лежит раненым
+The ped attacks everybody	Персонаж нападает на всех
+The ped behaves as if drunk	Персонаж ведёт себя как пьяный
+How far the ped notices things	Насколько далеко персонаж замечает события
+Transparency of the ped	Прозрачность персонажа
+Swimming speed	Скорость плавания
+Whether the ped can drown	Может ли персонаж утонуть
+How long the ped can hold his breath	Сколько персонаж может быть под водой
+Whether the ped can crouch	Может ли персонаж приседать
+Nobody can lock on the ped	На персонажа нельзя навестись
+Only the player can hurt the ped	Урон персонажу может нанести только игрок
+Dropped weapons don't disappear	Выпавшее оружие не исчезает
+Shows or hides the weapon in hand	Показывает или прячет оружие в руках
+The ped dies inside the car and stays there	Персонаж погибает в машине и остаётся в ней
+The ped stays in the car when somebody takes it	Персонаж остаётся в машине, когда её угоняют
+Whether a shot in the head killed the ped	Погиб ли персонаж от выстрела в голову
+Moves the ped from one car to another at once	Сразу переносит персонажа в другую машину
+Removes blood and wounds	Убирает кровь и раны
+The ped screams as if falling from a height	Персонаж кричит, будто падает с высоты
+The ped screams as if on fire	Персонаж кричит, будто горит
+Pedestrians of this model stop appearing	Пешеходы с этой моделью больше не появляются
+They appear again	Они снова появляются
+Cars of this model stop appearing in traffic	Машины этой модели больше не появляются в трафике
+Changes the speed of the driving task	Меняет скорость в задаче ехать
+Turn to an angle	Повернуться на угол
+Aim at a ped	Целиться в персонажа
+Aim at a point	Целиться в точку
+Drive around without a goal	Ездить без цели
+Drive to a point	Ехать к точке
+Drive with a goal set by missionType, for example follow a car	Ехать с целью, которую задаёт missionType, например за машиной
+Drive with a goal related to a point	Ехать с целью, связанной с точкой
+Drive with a goal related to a ped	Ехать с целью, связанной с персонажем
+One short action in a car, for example brake or turn	Одно короткое действие в машине, например затормозить или повернуть
+Climb	Карабкаться
+Climb a ladder	Лезть по лестнице
+Attack enemies nearby	Напасть на врагов поблизости
+Attack enemies nearby for some time	Напасть на врагов поблизости на время
+Attack a ped for some time	Нападать на персонажа некоторое время
+Cower in fear	Съёжиться от страха
+Die	Умереть
+Lie dead	Лежать мёртвым
+Shoot from a moving car	Стрелять из машины на ходу
+Crouch	Присесть
+Get in as a passenger	Сесть пассажиром
+Everybody gets out of the car	Все выходят из машины
+The same, without slowing down at the end	То же, не замедляясь в конце
+Go to a ped	Идти к персонажу
+Go to a car	Идти к машине
+Go to an object	Идти к предмету
+Follow a ped at a distance	Идти за персонажем на расстоянии
+Go to a ped while aiming at him	Идти к персонажу, целясь в него
+Go to a point while aiming	Идти к точке, целясь
+Go to a point while shooting	Идти к точке, стреляя
+Guard this place	Охранять это место
+Put hands up	Поднять руки
+Fly a helicopter with a goal	Лететь на вертолёте с целью
+Jump	Прыгнуть
+Get out of this car	Выйти из этой машины
+Get out and leave the door open	Выйти, не закрывая дверь
+Get out at once, even on the move	Выйти сразу, даже на ходу
+Get out and run away	Выйти и убегать
+Leave the group	Выйти из группы
+Look at a ped	Смотреть на персонажа
+Look at a point	Смотреть в точку
+Look at an object	Смотреть на предмет
+Look at a car	Смотреть на машину
+Stop looking there	Больше не смотреть туда
+Open the driver's door	Открыть дверь водителя
+Open a passenger door	Открыть дверь пассажира
+Wait a little, inside a sequence	Подождать, в последовательности задач
+Pick up an object and carry it	Поднять предмет и нести
+Plays an animation with flags: loop, freeze at the end and others	Проигрывает анимацию с флагами: повтор, застыть в конце и другие
+Plays an animation that can't be interrupted	Проигрывает анимацию, которую нельзя прервать
+Plays an animation over another task	Проигрывает анимацию поверх другой задачи
+Plays an animation with the upper body only	Проигрывает анимацию только верхом тела
+Upper body animation over another task	Анимация верха тела поверх другой задачи
+Animation while sitting in a car	Анимация, когда персонаж сидит в машине
+Animation of the face	Анимация лица
+Hide from a ped	Спрятаться от персонажа
+Hide from a point	Спрятаться от точки
+Shake a fist	Погрозить кулаком
+Shoot at a point	Стрелять в точку
+Move to the next seat	Пересесть на соседнее место
+Sit down	Сесть
+Sit down on an object	Сесть на предмет
+Sit down on the nearest object of a model	Сесть на ближайший предмет этой модели
+Run away from a ped	Убегать от персонажа
+Run away from a point	Убегать от точки
+Stand still	Стоять на месте
+Stand on guard at a point	Стоять на страже в точке
+Change the weapon	Сменить оружие
+Swim to a point	Плыть к точке
+Turn to a ped	Повернуться к персонажу
+Turn to a point	Повернуться к точке
+Take out or put away the phone	Достать или убрать телефон
+Talk on the phone for some time	Говорить по телефону некоторое время
+Chat with a ped	Разговаривать с персонажем
+At the wheel at once, as a task	Сразу за руль, как задача
+In a passenger seat at once, as a task	Сразу на место пассажира, как задача
+Roll	Перекатиться
+Fall and get up	Упасть и встать
+Destroy a car	Уничтожить машину
+Arrest a ped	Арестовать персонажа
+Behave by a ready scenario on the spot, for example smoke	Вести себя по готовому сценарию на месте, например курить
+The same at a given point	То же в указанной точке
+Starts writing a list of tasks	Начинает запись списка задач
+Finishes the list	Завершает список
+Does the list of tasks one by one	Выполняет список задач по очереди
+Deletes the list	Удаляет список
+Which task of the list is being done	Какая задача из списка выполняется
+Whether the list repeats	Повторяется ли список
+Whether the ped is still doing this task	Выполняет ли персонаж ещё эту задачу
+The nearest ped	Ближайший персонаж
+Whether the group exists	Существует ли группа
+Leader of the group	Лидер группы
+Member of the group by number	Участник группы по номеру
+How many are in the group	Сколько людей в группе
+Whether the ped leads the group	Ведёт ли персонаж группу
+Whether the ped is in the group	Состоит ли персонаж в группе
+How the group walks: line, circle and so on	Как идёт группа: шеренгой, кругом и так далее
+Distance between members	Расстояние между участниками
+How far a member may fall behind	Как далеко может отстать участник
+How the ped treats a kind of people	Как персонаж относится к определённым людям
+Which kind of people the ped belongs to	К каким людям относится персонаж
+How two kinds of people treat each other	Как две группы людей относятся друг к другу
+This kind of people can't hurt the ped	Эти люди не могут навредить персонажу
+Drops or raises the anchor	Бросает или поднимает якорь
+Whether the taxi sign is lit	Горит ли знак такси
+Lights the taxi sign	Включает знак такси
+Tears off a door	Отрывает дверь
+Bursts a tyre	Пробивает шину
+Repairs a tyre	Чинит шину
+Whether the tyres can be shot	Можно ли пробить шины
+Whether the tyre is burst	Пробита ли шина
+Closes all doors	Закрывает все двери
+Opens a door	Открывает дверь
+Closes a door	Закрывает дверь
+Opens a door to an angle	Открывает дверь на угол
+How far the door is open, from 0.0 to 1.0	Насколько открыта дверь, от 0.0 до 1.0
+Whether the door is damaged or missing	Повреждена ли дверь или её нет
+Whether the door is wide open	Открыта ли дверь полностью
+Opens the boot	Открывает багажник
+Whether the doors are locked	Заперты ли двери
+Whether the car has a roof	Есть ли у машины крыша
+Raises or lowers the roof	Поднимает или опускает крышу
+Puts out the burning car	Тушит машину
+Whether the car is burning	Горит ли машина
+Two main colours	Два основных цвета
+Two additional colours	Два дополнительных цвета
+Changes the two additional colours	Меняет два дополнительных цвета
+How many colour sets the model has	Сколько наборов цветов у модели
+One of the model's colour sets	Один из наборов цветов модели
+Number of the livery	Номер раскраски
+Changes the livery	Меняет раскраску
+How many liveries there are	Сколько раскрасок
+Direction of the car, X part	Направление машины, часть X
+Direction of the car, Y part	Направление машины, часть Y
+Direction of the car	Направление машины
+Mass of the car	Масса машины
+Tilt forward or back	Наклон вперёд или назад
+Tilt to the side	Наклон вбок
+How upright the car stands. 1.0 is on its wheels	Насколько ровно стоит машина. 1.0 это на колёсах
+Whether the car stands on its wheels	Стоит ли машина ровно
+Whether the car lies on its roof	Лежит ли машина на крыше
+Whether the car is stuck on its roof	Застряла ли машина на крыше
+Whether the car is stuck	Застряла ли машина
+Whether the car has been stuck for this long	Застряла ли машина на такое время
+A road point by distance, with the direction of the road	Точка дороги по удалённости, с направлением
+A road point by distance	Точка дороги по удалённости
+The nearest road point and the direction of the road	Ближайшая точка дороги и её направление
+The nearest point of a big road	Ближайшая точка большой дороги
+A random road point nearby	Случайная точка дороги поблизости
+The nearest road	Ближайшая дорога
+Distance between two points by road	Расстояние между точками по дорогам
+Traffic doesn't use the roads in this area	Трафик не ездит по дорогам на этом участке
+Traffic uses them again	Трафик снова ездит по ним
+Roads as they were	Дороги как были
+Health of the engine	Состояние двигателя
+Sets the health of the engine	Задаёт состояние двигателя
+Health of the petrol tank	Состояние бензобака
+Sets the health of the petrol tank	Задаёт состояние бензобака
+How many passengers there are	Сколько пассажиров
+Whether the seat is free	Свободно ли место
+A car model that is already loaded	Уже загруженная модель машины
+How dirty the car is	Насколько машина грязная
+Washes the car	Моет машину
+Whether that car hit this one	Повредила ли эту машину та другая
+Whether the ped damaged the car	Повредил ли машину персонаж
+Whether the car was damaged with this weapon	Повредили ли машину этим оружием
+Whether it is a big vehicle, such as a truck	Большой ли это транспорт, например грузовик
+Whether the car is destroyed	Уничтожена ли машина
+Whether the car can still be driven	Можно ли ещё ехать
+Whether the car is in the water	В воде ли машина
+Whether the car is in the air	В воздухе ли машина
+Whether all wheels touch the ground	Все ли колёса на земле
+Whether it is a car of this model	Этой ли модели машина
+Whether the car is on the screen	Видна ли машина на экране
+Whether the siren is on	Включена ли сирена
+Turns the siren on or off	Включает или выключает сирену
+Whether the car stands still	Стоит ли машина
+Whether the car waits at traffic lights	Стоит ли машина на светофоре
+Whether two cars touch	Касаются ли машины
+Whether the window is whole	Цело ли окно
+Breaks a window	Разбивает окно
+Removes a window	Убирает окно
+Whether the additional part is on	Включена ли дополнительная деталь
+Turns an additional part off or on	Выключает или включает дополнительную деталь
+Knocks the rider off the bike	Сбрасывает водителя с мотоцикла
+Whether the car can be damaged	Можно ли повредить машину
+Whether dents are visible	Видны ли вмятины
+The car takes less damage	Машина прочнее
+Shows or hides the car	Показывает или прячет машину
+Turns collisions on or off	Включает или выключает коллизии
+Transparency of the car	Прозрачность машины
+Moves the car to the exact point	Переносит машину точно в точку
+Hazard lights	Аварийные огни
+Indicator lights	Указатели поворота
+Light inside the car	Свет в салоне
+Headlights: 0 as usual, 1 off, 2 on	Фары: 0 как обычно, 1 выключены, 2 включены
+Brightness of the headlights	Яркость фар
+Sounds the horn for some time	Сигналит некоторое время
+Turns the alarm on or off	Включает или выключает сигнализацию
+How long the alarm sounds	Сколько звучит сигнализация
+Grip of the tyres	Сцепление с дорогой
+Makes the car steer to one side	Машину ведёт в сторону
+How much the car dents	Насколько мнётся машина
+Whether water stays out of the car	Не попадает ли вода в машину
+The rotor spins at full speed at once	Винт сразу крутится на полную
+Keeps the helicopter steady	Стабилизирует вертолёт
+Whether a part of the helicopter is broken	Сломана ли часть вертолёта
+The car has to be hotwired	Машину надо заводить без ключа
+The game treats the car as the player's own	Игра считает машину собственностью игрока
+Exact rotation of the car	Точный поворот машины
+Engine speed	Обороты двигателя
+Current gear	Текущая передача
+Dents the car at a point	Мнёт машину в точке
+Starts the alarm	Запускает сигнализацию
+A place where a car appears by itself	Место, где машина появляется сама
+Turns such a place on (101) or off (0)	Включает (101) или выключает (0) такое место
+Deletes such a place	Удаляет такое место
+Creates a train	Создаёт поезд
+Deletes a train	Удаляет поезд
+Speed of the train now	Скорость поезда сейчас
+Speed the train keeps	Скорость, которую держит поезд
+A carriage by number	Вагон по номеру
+Turns ordinary trains on or off	Включает или выключает обычные поезда
+Turns boats in traffic on or off	Включает или выключает лодки в трафике
+Turns garbage trucks on or off	Включает или выключает мусоровозы
+Drivers behave like crazy	Водители ездят как сумасшедшие
+Turns planes in the sky on or off	Включает или выключает самолёты в небе
+Turns police helicopters on or off	Включает или выключает полицейские вертолёты
+Whether the model is a motorcycle	Модель ли это мотоцикла
+Whether the model is a boat	Модель ли это лодки
+Whether the model is a car	Модель ли это машины
+Whether the model is a helicopter	Модель ли это вертолёта
+Whether the model is a person	Модель ли это человека
+Whether the model is any vehicle	Модель ли это транспорта
+Corners of the model, to find its size	Углы модели, чтобы узнать размер
+Loads the collision of a model	Загружает коллизию модели
+Whether the collision has loaded	Загрузилась ли коллизия
+Creates an object at the exact point	Создаёт предмет точно в точке
+Whether there is an object of this model nearby	Есть ли рядом предмет этой модели
+Whether the object has this model	Такая ли у предмета модель
+Where the object is	Где предмет
+Where the object is facing	Куда повёрнут предмет
+Turns the object	Поворачивает предмет
+Turns the object around all axes	Поворачивает предмет по всем осям
+Health of the object	Прочность предмета
+Sets the health of the object	Задаёт прочность предмета
+Hash of the object's model	Хеш модели предмета
+Speed of the object	Скорость предмета
+Mass of the object	Масса предмета
+Shows or hides the object	Показывает или прячет предмет
+Transparency of the object	Прозрачность предмета
+Size of the object	Размер предмета
+Whether the object is damaged	Повреждён ли предмет
+Whether this car damaged the object	Повредила ли предмет эта машина
+Whether this ped damaged the object	Повредил ли предмет этот персонаж
+Whether the object hit something	Ударился ли предмет обо что-то
+Whether the object is in the water	В воде ли предмет
+Whether the object is on the screen	Виден ли предмет на экране
+Lets the game remove the object	Разрешает игре убрать предмет
+Moves the object step by step, call it every frame	Двигает предмет шаг за шагом, вызывай каждый кадр
+Turns the object step by step, call it every frame	Поворачивает предмет шаг за шагом, вызывай каждый кадр
+Plays an animation of the object	Проигрывает анимацию предмета
+Plays an animation of the car	Проигрывает анимацию машины
+Locks or opens the nearest door of this model	Запирает или отпирает ближайшую дверь этой модели
+Whether the nearest door of this model is locked	Заперта ли ближайшая дверь этой модели
+Replaces the nearest building with another model	Заменяет ближайшее здание другой моделью
+Hides or shows the nearest object of this model	Прячет или показывает ближайший предмет этой модели
+Freezes the nearest object of this model	Замораживает ближайший предмет этой модели
+Money on the ground	Деньги на земле
+A weapon on the ground with ammo	Оружие на земле с патронами
+A pickup with rotation	Предмет, который можно подобрать, с поворотом
+Whether the pickup exists	Существует ли предмет
+Whether somebody picked it up	Подобрали ли предмет
+Removes the pickup	Убирает предмет
+Where the pickup is	Где лежит предмет
+You can't pick anything up	Ты ничего не можешь подобрать
+A point nearby where a ped can stand	Точка рядом, где может стоять персонаж
+Removes cars, people and objects around a point	Убирает машины, людей и предметы вокруг точки
+Removes cars around a point	Убирает машины вокруг точки
+Removes people around a point	Убирает людей вокруг точки
+Removes police around a point	Убирает полицию вокруг точки
+Removes objects around a point	Убирает предметы вокруг точки
+People don't appear in this area	Люди не появляются на этом участке
+They appear there again	Они снова там появляются
+Whether something is in this area	Занят ли участок
+Whether a bullet flies near a point	Летит ли пуля возле точки
+Whether something created by a script blocks the point	Закрывает ли точку что-то, созданное скриптом
+Puts out fire around a point	Тушит огонь вокруг точки
+Starts a fire at a point	Зажигает огонь в точке
+Puts out this fire	Тушит этот огонь
+How many fires there are nearby	Сколько очагов огня поблизости
+Whether something exploded in this area	Был ли взрыв на участке
+Whether something exploded near a point	Был ли взрыв возле точки
+Sets the wind	Задаёт ветер
+Fixes the time	Фиксирует время
+Lets the time go again	Время снова идёт
+Winds the time forward	Перематывает время вперёд
+Current hour	Текущий час
+Current minute	Текущая минута
+Day of the week	День недели
+Day and month in the game	День и месяц в игре
+One day forward	День вперёд
+One day back	День назад
+Speed of the whole game. 1.0 is normal	Скорость всей игры. 1.0 это норма
+Changes colours and light of the picture, by the name from timecycle files	Меняет цвета и свет по имени из файлов timecycle
+Normal colours again	Снова обычные цвета
+Whether ambulances and fire trucks come	Приезжают ли скорая и пожарные
+Whether police appear on the streets	Появляется ли полиция на улицах
+How fast the wanted level grows	Как быстро растёт розыск
+The highest possible wanted level	Наибольший возможный уровень розыска
+Shows stars without real pursuit	Показывает звёзды без настоящей погони
+Loads a part of the map	Загружает часть карты
+Unloads a part of the map	Выгружает часть карты
+Name of the district	Название района
+Names of the streets at a point, as hashes	Названия улиц в точке, в виде хешей
+Opens a garage	Открывает гараж
+Closes a garage	Закрывает гараж
+Whether the garage is open	Открыт ли гараж
+Whether the garage is closed	Закрыт ли гараж
+A place to appear after death	Место появления после смерти
+A place to appear after arrest	Место появления после ареста
+Whether the scene is indoors	В помещении ли действие
+Blip that follows an object	Метка, которая следует за предметом
+Blip of a pickup	Метка предмета, который можно подобрать
+A circle on the map	Круг на карте
+Transparency of the blip	Прозрачность метки
+Where the blip is shown: nowhere, on the ground, on the map	Где видна метка: нигде, на земле, на карте
+Which blip is drawn on top	Какая метка рисуется сверху
+Turns the blip	Поворачивает метку
+Name of the blip from the game's text files	Название метки из текстовых файлов игры
+The blip gets a player's name	Метка получает ник игрока
+Makes the blip blink	Метка мигает
+The blip is only visible nearby	Метка видна только поблизости
+The blip of a friend or an enemy	Метка друга или врага
+Moves the blip	Переносит метку
+Where the blip is	Где метка
+Colour of the blip	Цвет метки
+Icon of the blip	Значок метки
+The first blip with this icon. For the waypoint use 8	Первая метка с этим значком. Для метки пути укажи 8
+The next blip with this icon	Следующая метка с этим значком
+Whether the blip is only visible nearby	Видна ли метка только поблизости
+Removes the waypoint	Убирает метку пути
+Zoom of the radar	Масштаб радара
+Size of the radar	Размер радара
+Text from the game's files for one frame	Текст из файлов игры на один кадр
+Text with a number for one frame	Текст с числом на один кадр
+Text with two numbers for one frame	Текст с двумя числами на один кадр
+Text with a fractional number for one frame	Текст с дробным числом на один кадр
+Text with another text inside, from the game's files	Текст с другим текстом внутри, из файлов игры
+Two texts of your own in one line	Два своих текста в одной строке
+Width of the text	Ширина текста
+Width of your own text	Ширина своего текста
+Hint in the corner, from the game's files	Подсказка в углу, из файлов игры
+A hint that stays	Подсказка, которая не исчезает
+Hint with a text inside	Подсказка с текстом внутри
+Hint with a number	Подсказка с числом
+Removes the hint	Убирает подсказку
+Whether a hint is on the screen	Показана ли подсказка
+Message at the bottom, waits its turn	Сообщение внизу, в порядке очереди
+Message at the bottom at once	Сообщение внизу сразу
+Big text in the middle	Большой текст посередине
+Message with a number, waits its turn	Сообщение с числом, в порядке очереди
+Message with a number at once	Сообщение с числом сразу
+Your own message at the bottom, waits its turn	Своё сообщение внизу, в порядке очереди
+Removes messages	Убирает сообщения
+Whether a message is on the screen	Показано ли сообщение
+Text in the middle of the point	Текст по центру точки
+Text on both edges	Текст по ширине
+Text to the right edge	Текст по правому краю
+Left and right edges of the text	Левый и правый край текста
+Outline of the text	Контур текста
+Background behind the text	Фон под текстом
+Letters of different width	Буквы разной ширины
+Distance between lines	Расстояние между строками
+Picture for one frame	Картинка на один кадр
+Glow at a point for one frame	Сияние в точке на один кадр
+Light at a point for one frame	Свет в точке на один кадр
+Sphere for one frame	Сфера на один кадр
+Coloured cylinder for one frame	Цветной цилиндр на один кадр
+Checkpoint with transparency for one frame	Контрольная точка с прозрачностью на один кадр
+Loads a set of pictures	Загружает набор картинок
+Whether the set of pictures has loaded	Загрузился ли набор картинок
+Unloads the set of pictures	Выгружает набор картинок
+A picture from the set	Картинка из набора
+Loads pictures from the pc/textures folder of the game	Загружает картинки из папки pc/textures игры
+A picture by name	Картинка по имени
+Lets go of the picture	Отпускает картинку
+Unloads the pictures	Выгружает картинки
+Screen size	Размер экрана
+Whether the screen is wide	Широкий ли экран
+Whether the picture is visible	Видно ли изображение
+Whether the screen is black	Чёрный ли экран
+Whether the screen is changing now	Меняется ли экран сейчас
+Whether the pause menu is open	Открыто ли меню паузы
+Turns off the pause menu	Отключает меню паузы
+No interface for one frame	Без интерфейса на один кадр
+No hints for one frame	Без подсказок на один кадр
+Shows or hides money	Показывает или прячет деньги
+Shows or hides ammo	Показывает или прячет патроны
+Shows or hides the name of the district	Показывает или прячет название района
+Hides the weapon icon	Прячет значок оружия
+Black bars as in a film	Чёрные полосы, как в кино
+Colour from the interface settings	Цвет из настроек интерфейса
+Deletes a camera	Удаляет камеру
+Deletes all cameras	Удаляет все камеры
+Whether the camera exists	Существует ли камера
+The game's own camera	Камера самой игры
+Angle of view	Угол обзора
+Sets the angle of view	Задаёт угол обзора
+Where the camera is	Где камера
+Where the camera looks, in degrees	Куда смотрит камера, в градусах
+Turns the camera	Поворачивает камеру
+Shows the picture of this camera on the screen	Показывает на экране изображение этой камеры
+Turns your own cameras on or off	Включает или выключает свои камеры
+The camera goes behind the ped	Камера становится за спиной персонажа
+The camera goes in front of the ped	Камера становится перед персонажем
+The camera follows this ped	Камера следит за персонажем
+Whether the camera is on	Включена ли камера
+Whether a smooth move between cameras is going on	Идёт ли плавный переход между камерами
+Smooth move from one camera to another	Плавный переход между камерами
+Shakes the camera	Трясёт камеру
+The camera stops following the target	Камера больше не следит за целью
+Releases the camera	Открепляет камеру
+Shift of the camera from what it is fixed to	Сдвиг камеры от того, к чему прикреплена
+Turns the game's camera sideways	Поворачивает камеру игры вбок
+Tilts the game's camera	Наклоняет камеру игры
+Whether the camera sees a sphere	Видит ли камера сферу
+Where a point of the world is on the screen	Где точка мира на экране
+Number of the main viewport	Номер главного окна просмотра
+A free number for a sound	Свободный номер для звука
+Lets go of the number	Освобождает номер
+Whether the sound is over	Закончился ли звук
+Stops the sound	Останавливает звук
+Plays a sound everywhere	Проигрывает звук везде
+Interface sound	Звук интерфейса
+Sound at a point	Звук в точке
+Sound from a ped	Звук от персонажа
+Sound from a car	Звук от машины
+Sound from an object	Звук от предмета
+Plays a sound event	Проигрывает звуковое событие
+Sound event from a ped	Звуковое событие от персонажа
+Sound event from a car	Звуковое событие от машины
+Sound event from an object	Звуковое событие от предмета
+Prepares a long sound	Готовит длинный звук
+Plays the prepared sound	Проигрывает подготовленный звук
+Plays the prepared sound from a ped	Проигрывает подготовленный звук от персонажа
+Plays the prepared sound from an object	Проигрывает подготовленный звук от предмета
+Stops this sound	Останавливает этот звук
+Turns on a radio station by name	Включает радиостанцию по имени
+Turns on a radio station by number	Включает радиостанцию по номеру
+The next station	Следующая станция
+The previous station	Предыдущая станция
+Name of the station that is playing	Имя играющей станции
+Number of the station that is playing	Номер играющей станции
+Name of a station by number	Имя станции по номеру
+Radio without a car	Радио без машины
+Turns that radio off	Выключает это радио
+Radio on foot	Радио пешком
+Turns off the sounds of the world	Выключает звуки мира
+Loud radio in the car	Громкое радио в машине
+Police radio reports a crime	Полицейская рация сообщает о преступлении
+A message on the police radio	Сообщение полицейской рации
+Unloads a set of animations	Выгружает набор анимаций
+Whether the object's animation is playing	Проигрывается ли анимация предмета
+Whether the car's animation is playing	Проигрывается ли анимация машины
+The gamepad button is held	Кнопку геймпада удерживают
+The gamepad button has just been pressed	Кнопка геймпада только что нажата
+Position of the gamepad sticks	Положение стиков геймпада
+The key is held, also in menus	Клавишу удерживают, даже в меню
+The key has just been pressed, also in menus	Клавиша только что нажата, даже в меню
+The mouse button is held	Кнопку мыши удерживают
+The mouse button has just been pressed	Кнопка мыши только что нажата
+Position of the cursor	Положение курсора
+How much the mouse moved	Насколько сдвинулась мышь
+Turn of the mouse wheel	Поворот колёсика мыши
+Whether a gamepad is in use	Играют ли на геймпаде
+How far the action is pressed	Насколько нажато действие
+Length of a frame in seconds	Длительность кадра в секундах
+Which game is running: IV, TLaD or TBoGT	Какая игра запущена: IV, TLaD или TBoGT
+Language of the game	Язык игры
+Random fractional number	Случайное дробное число
+Random whole number	Случайное целое число
+Start of the random numbers	Начало случайных чисел
+Distance between two points without height	Расстояние между точками без высоты
+Angle between two directions	Угол между двумя направлениями
+Turns a direction into degrees	Превращает направление в градусы
+Distance between two points	Расстояние между двумя точками
+Square of the distance. Faster than Vdist	Квадрат расстояния. Быстрее Vdist
+Length of a vector	Длина вектора
+Square of the length	Квадрат длины
+Loads a script of the game itself	Загружает скрипт самой игры
+Whether that script has loaded	Загрузился ли скрипт
+Starts a script of the game itself	Запускает скрипт самой игры
+Stops the game's scripts with this name	Останавливает скрипты игры с этим именем
+Shows the phone	Показывает телефон
+Hides the phone	Прячет телефон
+Position of the phone on the screen	Положение телефона на экране
+Rotation of the phone	Поворот телефона
+Size of the phone	Размер телефона
+Respawns the player at a point	Возрождает игрока в точке
+Whether the player is visible	Виден ли игрок
+Hides the player from others	Прячет игрока от других
+Who killed the player	Кто убил игрока
+Who destroyed the thing	Кто уничтожил объект
+Whether the player has left	Вышел ли игрок
+How long the player has been dead	Сколько времени игрок мёртв
+Whether the game is online	Сетевая ли игра
+Whether the online session has started	Началась ли сетевая сессия
+Whether friends can hurt each other	Могут ли свои наносить урон
+How far voices are heard	Как далеко слышен голос
+Whether the player is speaking	Говорит ли игрок
+Mutes a player's voice for you	Выключает для тебя голос игрока
+The car is untouchable for a while after it appears	Машина неуязвима некоторое время после появления
+Whether weather and time follow the session host	Берутся ли погода и время у того, кто держит сессию
+Names in the player's colour, not the team's	Ники цветом игрока, а не команды
+Changes the player's colour	Меняет цвет игрока
+The team's colour: red, green, blue	Цвет команды: красный, зелёный, синий
+Changes the team's colour	Меняет цвет команды
+Shows or hides the name above the player	Показывает или прячет ник над игроком
+Effect at a point that lasts, returns its number	Длительный эффект в точке, возвращает номер
+One effect at a point, for example smoke	Один эффект в точке, например дым
+Lets the effect fade out	Эффект плавно исчезает
+Removes the effect at once	Убирает эффект сразу
+Turns the player's controls on or off, with extra options	Включает или выключает управление, с дополнительными параметрами
+Whether the ped is near a point, without height	Рядом ли персонаж с точкой, без высоты
+Whether the ped is near a point	Рядом ли персонаж с точкой
+Whether the ped is near a car, without height	Рядом ли персонаж с машиной, без высоты
+Whether the ped is near a car	Рядом ли персонаж с машиной
+Whether the ped is near another ped, without height	Рядом ли персонаж с другим персонажем, без высоты
+Whether the ped is near another ped	Рядом ли персонаж с другим персонажем
+Whether the ped is near an object, without height	Рядом ли персонаж с предметом, без высоты
+Whether the ped is near an object	Рядом ли персонаж с предметом
+Whether the ped is near a point, in a car, without height	Рядом ли персонаж с точкой, в машине, без высоты
+Whether the ped is near a point, in a car	Рядом ли персонаж с точкой, в машине
+Whether the ped is near a car, in a car, without height	Рядом ли персонаж с машиной, в машине, без высоты
+Whether the ped is near a car, in a car	Рядом ли персонаж с машиной, в машине
+Whether the ped is near another ped, in a car, without height	Рядом ли персонаж с другим персонажем, в машине, без высоты
+Whether the ped is near another ped, in a car	Рядом ли персонаж с другим персонажем, в машине
+Whether the ped is near an object, in a car, without height	Рядом ли персонаж с предметом, в машине, без высоты
+Whether the ped is near an object, in a car	Рядом ли персонаж с предметом, в машине
+Whether the ped is near a point, on foot, without height	Рядом ли персонаж с точкой, пешком, без высоты
+Whether the ped is near a point, on foot	Рядом ли персонаж с точкой, пешком
+Whether the ped is near a car, on foot, without height	Рядом ли персонаж с машиной, пешком, без высоты
+Whether the ped is near a car, on foot	Рядом ли персонаж с машиной, пешком
+Whether the ped is near another ped, on foot, without height	Рядом ли персонаж с другим персонажем, пешком, без высоты
+Whether the ped is near another ped, on foot	Рядом ли персонаж с другим персонажем, пешком
+Whether the ped is near an object, on foot, without height	Рядом ли персонаж с предметом, пешком, без высоты
+Whether the ped is near an object, on foot	Рядом ли персонаж с предметом, пешком
+Whether the car is near a point, without height	Рядом ли машина с точкой, без высоты
+Whether the car is near a point	Рядом ли машина с точкой
+Whether the object is near a point, without height	Рядом ли предмет с точкой, без высоты
+Whether the object is near a point	Рядом ли предмет с точкой
+Whether the ped is inside a rectangle	Внутри ли прямоугольника персонаж
+Whether the ped is inside a box	Внутри ли параллелепипеда персонаж
+Whether the ped is inside a turned rectangle	Внутри ли повёрнутого прямоугольника персонаж
+Whether the ped is inside a turned box	Внутри ли повёрнутого параллелепипеда персонаж
+Whether the car is inside a rectangle	Внутри ли прямоугольника машина
+Whether the car is inside a box	Внутри ли параллелепипеда машина
+Whether the car is inside a turned rectangle	Внутри ли повёрнутого прямоугольника машина
+Whether the car is inside a turned box	Внутри ли повёрнутого параллелепипеда машина
+Whether the object is inside a rectangle	Внутри ли прямоугольника предмет
+Whether the object is inside a box	Внутри ли параллелепипеда предмет
+Whether the object is inside a turned rectangle	Внутри ли повёрнутого прямоугольника предмет
+Whether the object is inside a turned box	Внутри ли повёрнутого параллелепипеда предмет
+The camera keeps looking at a ped	Камера всё время смотрит на персонажа
+The camera keeps looking at a car	Камера всё время смотрит на машину
+The camera keeps looking at an object	Камера всё время смотрит на предмет
+The camera keeps looking at another camera	Камера всё время смотрит на другую камеру
+Fixes the camera to a ped	Прикрепляет камеру к персонажу
+Fixes the camera to a car	Прикрепляет камеру к машине
+Fixes the camera to an object	Прикрепляет камеру к предмету
+Effect on a ped that lasts, returns its number	Длительный эффект на персонаже, возвращает номер
+One effect on a ped	Один эффект на персонаже
+Effect on a bone of a ped that lasts, returns its number	Длительный эффект на кости персонажа, возвращает номер
+One effect on a bone of a ped	Один эффект на кости персонажа
+Effect on a car that lasts, returns its number	Длительный эффект на машине, возвращает номер
+One effect on a car	Один эффект на машине
+Effect on an object that lasts, returns its number	Длительный эффект на предмете, возвращает номер
+One effect on an object	Один эффект на предмете
+Effect on a part of an object that lasts, returns its number	Длительный эффект на части предмета, возвращает номер
+One effect on a part of an object	Один эффект на части предмета
+Message with two numbers, waits its turn	Сообщение с двумя числами, в порядке очереди
+Message with two numbers at once	Сообщение с двумя числами сразу
+Message with three numbers, waits its turn	Сообщение с тремя числами, в порядке очереди
+Message with three numbers at once	Сообщение с тремя числами сразу
+Message with four numbers, waits its turn	Сообщение с четырьмя числами, в порядке очереди
+Message with four numbers at once	Сообщение с четырьмя числами сразу
+Message with five numbers, waits its turn	Сообщение с пятью числами, в порядке очереди
+Message with five numbers at once	Сообщение с пятью числами сразу
+Message with six numbers, waits its turn	Сообщение с шестью числами, в порядке очереди
+Message with six numbers at once	Сообщение с шестью числами сразу
+Sine of an angle	Синус угла
+Cosine of an angle	Косинус угла
+Tangent of an angle	Тангенс угла
+Arcsine	Арксинус
+Arccosine	Арккосинус
+Arctangent	Арктангенс
+Arctangent of two numbers	Арктангенс двух чисел
+Square root	Квадратный корень
+Power of a number	Степень числа
+Rounds down	Округляет вниз
+Rounds up	Округляет вверх
+Rounds to the nearest	Округляет до ближайшего
+Number without its sign, fractional	Число без знака, дробное
+Number without its sign, whole	Число без знака, целое
+Turns a whole number into a fractional one	Превращает целое число в дробное
+Adds armour	Добавляет броню
+Blip that follows a car	Метка, которая следует за машиной
+Blip that follows a ped	Метка, которая следует за персонажем
+Blip at a point	Метка в точке
+Explosion at a point	Взрыв в точке
+Changes the wanted level	Меняет уровень розыска
+Name of the blip	Название метки
+Size of the blip	Размер метки
+Changes the two main colours	Меняет два основных цвета
+Changes the model of your ped. The ped's handle changes too	Меняет модель твоего персонажа. Его номер тоже меняется
+Stops everything the ped is doing	Прекращает всё, что делает персонаж
+Clears the wanted level	Снимает розыск
+Creates a camera	Создаёт камеру
+Creates a car	Создаёт машину
+Creates a ped	Создаёт персонажа
+Creates a checkpoint	Создаёт контрольную точку
+Creates a group, returns its number	Создаёт группу, возвращает её номер
+Creates an object	Создаёт предмет
+Creates a pickup	Создаёт предмет, который можно подобрать
+Deals damage	Наносит урон
+Deletes a car	Удаляет машину
+Deletes a ped	Удаляет персонажа
+Deletes a checkpoint	Удаляет контрольную точку
+Deletes an object	Удаляет предмет
+Shows or hides the game's HUD	Показывает или прячет интерфейс игры
+Shows or hides the radar	Показывает или прячет радар
+Your own text for one frame	Свой текст на один кадр
+Fades the screen in	Плавно проявляет экран
+Fades the screen out	Плавно затемняет экран
+Whether the blip exists	Существует ли метка
+Whether the ped exists	Существует ли персонаж
+Whether the object exists	Существует ли предмет
+Whether an object with this network ID exists here	Есть ли здесь предмет с этим сетевым номером
+Whether a ped with this network ID exists here	Есть ли здесь персонаж с этим сетевым номером
+Whether this player controls the network ID	Управляет ли этот игрок сетевым номером
+Whether the car exists	Существует ли машина
+Whether a car with this network ID exists here	Есть ли здесь машина с этим сетевым номером
+Draws a checkpoint for one frame	Рисует контрольную точку на один кадр
+Rectangle for one frame	Прямоугольник на один кадр
+Blows up the car	Взрывает машину
+Blows up the head	Взрывает голову
+Repairs the car	Чинит машину
+Changes the weather smoothly	Плавно меняет погоду
+Changes the weather at once	Меняет погоду сразу
+Freezes the car	Замораживает машину
+Freezes the ped in place	Замораживает персонажа на месте
+How much ammo is left	Сколько осталось патронов
+Ammo in the clip	Патроны в магазине
+The car the ped is in	Машина, в которой сидит персонаж
+Where the car is	Где машина
+Where the car is facing	Куда повёрнута машина
+Health of the car	Прочность машины
+Hash of the car's model	Хеш модели машины
+Speed in metres per second	Скорость в метрах в секунду
+Where the ped is	Где персонаж
+Where the ped is facing, in degrees	Куда повёрнут персонаж, в градусах
+Health of the ped	Здоровье персонажа
+Who is in this seat	Кто сидит на этом месте
+Hash of the ped's model	Хеш модели персонажа
+The nearest car	Ближайшая машина
+The nearest road point	Ближайшая точка дороги
+The weapon in hand	Оружие в руках
+Name of your own resource	Имя своего ресурса
+Number of the current weather	Номер текущей погоды
+Name of the car model	Название модели машины
+Who is driving	Кто за рулём
+Height of the ground at a point	Высота земли в точке
+Hash of a name	Хеш имени
+How many passenger seats there are	Сколько пассажирских мест
+Network ID of an object	Сетевой номер предмета
+Network ID of a ped	Сетевой номер персонажа
+Network ID of a car	Сетевой номер машины
+How many players are on the server	Сколько игроков на сервере
+Object from its network ID	Предмет по сетевому номеру
+Ped from its network ID	Персонаж по сетевому номеру
+The player's ped. Use -1 for your own	Персонаж игрока. Для своего укажи -1
+Number of the player's colour	Номер цвета игрока
+Player ID from the server ID. -1 if there is no such player	Игровой номер по серверному. -1, если такого игрока нет
+Your own player ID	Твой игровой номер
+The player's nickname	Ник игрока
+The player's colour: red, green, blue	Цвет игрока: красный, зелёный, синий
+Server ID of a player, from the player ID	Серверный номер игрока по игровому
+The player's team	Команда игрока
+Reads a word from the manifest	Читает слово из манифеста
+Hour and minute	Час и минута
+Car from its network ID	Машина по сетевому номеру
+Gives a weapon with ammo	Выдаёт оружие с патронами
+Whether the ped has this weapon	Есть ли у персонажа это оружие
+Whether you control this network ID	Управляешь ли ты этим сетевым номером
+Whether the model has loaded	Загрузилась ли модель
+Whether the set of animations has loaded	Загрузился ли набор анимаций
+Whether the ped is dead	Мёртв ли персонаж
+Whether the ped is dying or already dead	Умирает ли персонаж или уже мёртв
+Whether the ped is in any car	В какой-нибудь ли машине персонаж
+Whether the ped is in this very car	В этой ли машине персонаж
+Whether the ped is on foot	Пешком ли персонаж
+Whether the animation is playing	Проигрывается ли анимация
+Whether the ped is shooting now	Стреляет ли персонаж сейчас
+The action has just been pressed	Действие только что нажато
+The action is held	Действие удерживают
+The key has just been pressed	Клавиша только что нажата
+The key is held down	Клавишу удерживают
+Whether the game has this model	Есть ли в игре такая модель
+Whether a player with this ID is on the server	Есть ли на сервере игрок с этим номером
+Whether the ped is fighting	Дерётся ли персонаж
+Whether the player is dead	Мёртв ли игрок
+Whether the player is alive and in control of his ped	Жив ли игрок и управляет ли персонажем
+Whether this player hosts the session	Держит ли сессию этот игрок
+Reads a file of a resource	Читает файл ресурса
+Loads the whole place	Загружает место целиком
+Locks the doors. 1 is open, 2 is locked	Запирает двери. 1 открыто, 2 заперто
+Lets the game remove the car	Разрешает игре убрать машину
+Lets the game remove the ped	Разрешает игре убрать персонажа
+Unloads the model when it isn't needed	Выгружает модель, когда она не нужна
+Number of slots on the server	Число мест на сервере
+Points a camera at a point	Наводит камеру на точку
+Message at the bottom of the screen	Сообщение внизу экрана
+Returns to normal weather changes	Возвращает обычную смену погоды
+Takes all weapons	Забирает всё оружие
+Removes a blip	Убирает метку
+Takes a ped out of his group	Выводит персонажа из группы
+Removes a group	Удаляет группу
+Takes one weapon	Забирает одно оружие
+Loads a set of animations	Загружает набор анимаций
+Loads collisions at a point	Загружает коллизии в точке
+Asks for control of a network ID	Просит управление сетевым номером
+Starts loading a model	Начинает загружать модель
+Sends JSON to the page. SendNUIMessage is easier	Отправляет JSON на страницу. SendNUIMessage проще
+Voice of the ped	Голос персонажа
+Turns a camera on	Включает камеру
+Moves a camera to a point	Переносит камеру в точку
+Moves the car	Переносит машину
+Starts or stops the engine	Заводит или глушит двигатель
+Sets the forward speed	Задаёт скорость вперёд
+Turns the car	Поворачивает машину
+Sets the health	Задаёт здоровье
+Puts the car on its wheels	Ставит машину на колёса
+Sets the amount of ammo	Задаёт число патронов
+Moves the ped	Переносит персонажа
+Turns the ped	Поворачивает персонажа
+Makes the ped invincible	Делает персонажа неуязвимым
+Keeps the ped in his group when the leader is far	Не даёт персонажу выйти из группы, когда лидер далеко
+Shows or hides the ped	Показывает или прячет персонажа
+Takes a weapon in hand	Берёт оружие в руки
+Whether a player's push can knock the ped down	Может ли толчок игрока сбить персонажа с ног
+Sets the leader of a group	Назначает лидера группы
+Adds a ped to a group	Добавляет персонажа в группу
+Whether control of the thing may move to another player	Может ли управление объектом перейти к другому игроку
+Stops syncing the thing	Прекращает синхронизацию объекта
+Walking and jogging instead of jogging and running	Ходьба и трусца вместо трусцы и бега
+Gives the keyboard and mouse to the page	Отдаёт странице клавиатуру и мышь
+Moves the object	Переносит предмет
+Turns the player's controls on or off	Включает или выключает управление игрока
+Makes the player invincible	Делает игрока неуязвимым
+Sets the team	Назначает команду
+Draws a route to the blip	Рисует маршрут до метки
+Text colour	Цвет текста
+Text shadow	Тень текста
+Text font	Шрифт текста
+Text size	Размер текста
+Sets the time	Задаёт время
+Attack a ped	Напасть на персонажа
+Get in at the wheel	Сесть за руль
+Go to a point around obstacles	Идти к точке, обходя препятствия
+Go to a point in a straight line	Идти к точке по прямой
+Go to a point, choosing the way. Not for custom maps without navmeshes	Идти к точке, выбирая путь. Не для кастомных карт без навмешей
+Get out of the car	Выйти из машины
+Plays an animation	Проигрывает анимацию
+Wander around	Бродить вокруг
+Takes the ped out of the car to the given place	Достаёт персонажа из машины в указанное место
+Puts the ped at the wheel at once, without an animation	Сразу сажает персонажа за руль, без анимации
+Puts the ped in a passenger seat at once	Сразу сажает персонажа на пассажирское место
+Handling, timecycle, HUD colours, blips and many other files can be sent from the server.	Хендлинг, таймцикл, цвета интерфейса, метки и многие другие файлы можно отправлять с сервера.
+`Citizen.Trace` writes to the ++F8++ console.	`Citizen.Trace` пишет в консоль ++F8++.
+Writes to the ++F8++ console, but not to the log	Пишет в консоль ++F8++, но не в журнал
+Start with the messages: the reason is almost always written in the log or in the console.	Начни с сообщений: причина почти всегда записана в журнале или в консоли.
+Where	Где
+Startup, connection and resource downloads	Запуск, подключение и загрузка ресурсов
+++F8++ console in the game	консоль ++F8++ в игре
+Errors and messages of client scripts. They are not written to the log, so make a screenshot	Ошибки и сообщения клиентских скриптов. В журнал они не попадают, поэтому сделай снимок экрана
+Where to begin	С чего начать
+Everything on a CitizenIV server is written in Lua. It is a small language: the basics take an evening, and this section teaches the part you need here.	Всё на сервере CitizenIV пишется на Lua. Это небольшой язык: основы можно освоить за вечер, а здесь собрано то, что пригодится именно тебе.
+Pick your way	Выбери свой путь
+You	Ты
+Read	Читай
+Have never programmed	Никогда не программировал
+[First steps](lua-basics.html), [Choices and loops](lua-logic.html), [Functions and tables](lua-functions.html), then [a game in the chat](lua-practice.html)	[Первые шаги](lua-basics.html), [Условия и циклы](lua-logic.html), [Функции и таблицы](lua-functions.html), затем [игра в чате](lua-practice.html)
+Know another language	Знаешь другой язык
+[Lua for programmers](lua-switch.html), then [a game in the chat](lua-practice.html)	[Lua для программистов](lua-switch.html), затем [игра в чате](lua-practice.html)
+Know Lua already	Уже знаешь Lua
+[Threads and Wait](threads.html) and [quirks of server Lua](server-lua.html)	[Потоки и Wait](threads.html) и [особенности серверного Lua](server-lua.html)
+Where to try the code	Где пробовать код
+The quickest way is the [demo page of Lua](https://www.lua.org/demo.html): paste an example, run it and look at the result. It knows nothing about the game, but it is enough for the first lessons.	Быстрее всего на [демо-странице Lua](https://www.lua.org/demo.html): вставь пример, запусти и посмотри на результат. Об игре она ничего не знает, но для первых уроков её хватит.
+Later you will write scripts for your own server. Two things are handy for that:	Позже ты будешь писать скрипты для своего сервера. Для этого пригодятся две вещи:
+a text editor that colours code, for example Notepad++ or Visual Studio Code. Save files in UTF-8;	текстовый редактор, который раскрашивает код, например Notepad++ или Visual Studio Code. Сохраняй файлы в UTF-8;
+[a server on your computer](server-start.html). It is free and works without the internet.	[сервер на твоём компьютере](server-start.html). Он бесплатный и работает без интернета.
+Where to see the result	Где смотреть результат
+Where the code runs	Где работает код
+How to show something	Как что-то показать
+Demo page	Демо-страница
+Server script	Серверный скрипт
+`print('Hello')`, the text appears in the server window	`print('Hello')`, текст появится в окне сервера
+Client script	Клиентский скрипт
+`Citizen.Trace('Hello\n')`, the text appears in the ++F8++ console	`Citizen.Trace('Hello\n')`, текст появится в консоли ++F8++
+`\n` at the end starts a new line. `print` adds it by itself, `Citizen.Trace` doesn't.	`\n` в конце начинает новую строку. `print` добавляет её сам, а `Citizen.Trace` нет.
+For those who have never programmed. Run every example and change something in it: that is how it sticks.	Для тех, кто никогда не программировал. Запускай каждый пример и меняй в нём что-нибудь: так лучше запоминается.
+A program is a list of commands	Программа это список команд
+The computer reads the commands from top to bottom and does them one by one. `print` shows text. The brackets hold what to show, and text always goes in quotes.	Компьютер читает команды сверху вниз и выполняет их по одной. `print` показывает текст. В скобках стоит то, что надо показать, а текст всегда берётся в кавычки.
+Notes for yourself	Заметки для себя
+the computer skips this line	эту строку компьютер пропускает
+and everything after two dashes	и всё, что после двух дефисов
+Variables	Переменные
+A variable is a box with a name. You put a value into it and use it later by the name:	Переменная это коробка с именем. В неё кладут значение, а потом берут его по имени:
+add 50 to the old value	прибавить 50 к старому значению
+`local` is written once, when the variable is created.	`local` пишется один раз, когда переменная создаётся.
+`=` means "put into the box". It has nothing to do with being equal.	`=` означает «положить в коробку». С равенством это никак не связано.
+A name consists of English letters, digits and `_`, and doesn't start with a digit.	Имя состоит из английских букв, цифр и `_` и не начинается с цифры.
+`money` and `Money` are two different variables.	`money` и `Money` это две разные переменные.
+Kinds of values	Виды значений
+What it is for	Для чего
+Text	Текст
+`'Niko'` or `"Niko"`	`'Niko'` или `"Niko"`
+Names, messages	Имена, сообщения
+A number	Число
+Money, health, coordinates	Деньги, здоровье, координаты
+Yes or no	Да или нет
+Is the door open, is the player alive	Открыта ли дверь, жив ли игрок
+Nothing	Ничего
+The box is empty or doesn't exist	Коробка пуста или её нет
+`'100'` in quotes is text, `100` without quotes is a number. `tonumber('100')` turns text into a number.	`'100'` в кавычках это текст, `100` без кавычек это число. `tonumber('100')` превращает текст в число.
+Arithmetic	Арифметика
+1, the remainder of the division	1, остаток от деления
+Joining text	Склеить текст
+Two dots glue pieces together:	Две точки соединяют куски:
+Try it yourself	Попробуй сам
+A taxi ride costs 5 dollars plus 2 dollars for every kilometre. Make a variable with the distance and show the price of the ride. Check yourself:	Поездка на такси стоит 5 долларов плюс 2 доллара за каждый километр. Заведи переменную с расстоянием и покажи цену поездки. Проверь себя:
+Next: [choices and loops](lua-logic.html).	Дальше: [условия и циклы](lua-logic.html).
+Choices and loops	Условия и циклы
+So far the program did the same thing every time. Now it learns to decide and to repeat.	До сих пор программа каждый раз делала одно и то же. Теперь она научится решать и повторять.
+If	Если
+Read it as a sentence: if there is 100 or more, then do the first thing, else the second. `end` closes the condition. The part with `else` can be left out.	Читай как предложение: если денег 100 или больше, то сделай первое, иначе второе. `end` закрывает условие. Часть с `else` можно не писать.
+When there are several cases:	Когда случаев несколько:
+How to compare	Как сравнивать
+Sign	Знак
+Equal. Two signs, because one puts a value into a variable	Равно. Знаков два, потому что один кладёт значение в переменную
+Not equal	Не равно
+`<` and `>`	`<` и `>`
+Less, more	Меньше, больше
+`<=` and `>=`	`<=` и `>=`
+Less or equal, more or equal	Меньше или равно, больше или равно
+Conditions can be joined with the words `and`, `or` and `not`:	Условия можно соединять словами `and` (и), `or` (или) и `not` (не):
+Only `false` and `nil` count as "no". Everything else is "yes", even `0` and empty text.	«Нет» это только `false` и `nil`. Всё остальное «да», даже `0` и пустой текст.
+Repeat a number of times	Повторить несколько раз
+The code between `do` and `end` runs five times, and `i` is 1, 2, 3, 4, 5 in turn. The third number sets the step:	Код между `do` и `end` выполнится пять раз, а `i` по очереди будет равно 1, 2, 3, 4, 5. Третье число задаёт шаг:
+Repeat while something is true	Повторять, пока условие верно
+`break` leaves a loop early.	`break` выходит из цикла раньше.
+The loop has to end	Цикл должен закончиться
+If the condition never becomes false, the program hangs. In a client script the whole game hangs with it, so loops there use [Wait](threads.html).	Если условие никогда не станет ложным, программа зависнет. В клиентском скрипте вместе с ней зависнет вся игра, поэтому циклы там используют [Wait](threads.html).
+Show the numbers from 1 to 20, but write "bang" instead of those that divide by 5. A hint: the remainder of such a division is zero.	Покажи числа от 1 до 20, но вместо тех, что делятся на 5, пиши «bang». Подсказка: остаток от такого деления равен нулю.
+Next: [functions and tables](lua-functions.html).	Дальше: [функции и таблицы](lua-functions.html).
+Functions and tables	Функции и таблицы
+The last two things you need to write real scripts.	Последние две вещи, которые нужны для настоящих скриптов.
+A function is a piece of code with a name. You write it once and call it as many times as you like:	Функция это кусок кода с именем. Его пишут один раз, а вызывают сколько угодно:
+`name` in brackets is a parameter: a variable that gets its value at every call.	`name` в скобках это параметр: переменная, которая получает значение при каждом вызове.
+A function can give an answer. `return` does that:	Функция может дать ответ. Для этого есть `return`:
+`print` is a function too, and so are all the commands of the game: `GetCharHealth(ped)` takes a ped and returns his health.	`print` тоже функция, как и все команды игры: `GetCharHealth(ped)` берёт персонажа и возвращает его здоровье.
+A list	Список
+A table holds many values at once. The simplest table is a list:	Таблица хранит сразу много значений. Самая простая таблица это список:
+infernus	infernus
+3, the number of items	3, сколько всего в списке
+add to the end	добавить в конец
+remove the first one	убрать первую
+Counting starts from 1. To go through the whole list:	Счёт начинается с 1. Чтобы пройти весь список:
+A table with names	Таблица с именами
+Instead of numbers, values can have names. This is how one thing with several properties is described:	Вместо номеров у значений могут быть имена. Так описывают одну вещь с несколькими свойствами:
+`pairs` goes through such a table, in no particular order:	По такой таблице проходит `pairs`, порядок при этом любой:
+If the name is in a variable, use square brackets: `prices[item]`. If there is no such name, the answer is `nil`.	Если имя лежит в переменной, нужны квадратные скобки: `prices[item]`. Если такого имени нет, ответ будет `nil`.
+A list of tables	Список таблиц
+Shops, houses and garages are usually written like this:	Так обычно записывают магазины, дома и гаражи:
+`_` is an ordinary variable. It is named like that when the value isn't needed.	`_` это обычная переменная. Её так называют, когда значение не нужно.
+Where a variable is visible	Где видна переменная
+A variable with `local` lives until the nearest `end`:	Переменная с `local` живёт до ближайшего `end`:
+nil: outside there is no such variable	nil: снаружи такой переменной нет
+If you need it later, create it above the condition. Without `local` the variable is visible everywhere in the resource, and two scripts can spoil each other's values. So write `local` always.	Если она нужна дальше, создай её выше условия. Без `local` переменная видна во всём ресурсе, и два скрипта могут портить значения друг другу. Поэтому всегда пиши `local`.
+Write a function `buy(item)` for the table `prices`. It has to say that there is no such item, that there isn't enough money, or sell the item.	Напиши функцию `buy(item)` для таблицы `prices`. Она должна сказать, что такого товара нет, что не хватает денег, или продать товар.
+If you understand every line here, you are ready to write [a game in the chat](lua-practice.html).	Если тебе здесь понятна каждая строка, пора писать [игру в чате](lua-practice.html).
+Lua for programmers	Lua для программистов
+If you know JavaScript, Python, C# or anything similar, this page is enough to start writing.	Если ты знаешь JavaScript, Python, C# или что-то похожее, этой страницы хватит, чтобы начать писать.
+At a glance	Коротко
+Topic	Тема
+In Lua	В Lua
+Blocks	Блоки
+`if x then ... end`, `for ... do ... end`, no braces	`if x then ... end`, `for ... do ... end`, без фигурных скобок
+Semicolons and indents	Точки с запятой и отступы
+Not needed, they mean nothing	Не нужны и ничего не значат
+Comments	Комментарии
+Logic	Логика
+Joining strings	Склеить строки
+Length	Длина
+No value	Нет значения
+None, write `i = i + 1`	Нет, пиши `i = i + 1`
+None, use `goto` or turn the condition around	Нет, используй `goto` или переверни условие
+None, use `elseif` or a table of functions	Нет, используй `elseif` или таблицу функций
+Array, object, map	Массив, объект, словарь
+All of them are a table	Всё это таблица
+What trips people up	На чём спотыкаются
+**Variables are global by default.** Write `local` before each one. Files of one resource share their globals.	**Переменные по умолчанию глобальные.** Пиши `local` перед каждой. Глобальные переменные общие для всех файлов ресурса.
+**Lists start from 1.** `t[0]` works, but `#` and `ipairs` don't see it.	**Списки начинаются с 1.** `t[0]` работает, но `#` и `ipairs` его не видят.
+**`0` and `''` are true.** Only `nil` and `false` are false.	**`0` и `''` это истина.** Ложны только `nil` и `false`.
+**`#` doesn't like gaps.** If a list has a `nil` in the middle, its length is unpredictable. Remove items with `table.remove`.	**`#` не любит дыр.** Если внутри списка есть `nil`, длина непредсказуема. Удаляй через `table.remove`.
+**Division gives a fraction.** `6 / 2` is `3.0`, whole division is `6 // 2`.	**Деление даёт дробь.** `6 / 2` это `3.0`, целочисленное деление это `6 // 2`.
+**Assigning `nil` deletes a key.** There is no separate command for that. The server has [an exception](server-lua.html).	**Присвоить `nil` значит удалить ключ.** Отдельной команды для этого нет. На сервере есть [исключение](server-lua.html).
+**Different types aren't equal.** `'1' == 1` is false, and comparing them with `<` is an error.	**Разные типы не равны.** `'1' == 1` это ложь, а сравнение через `<` вызовет ошибку.
+Tables	Таблицы
+in order	по порядку
+in any order	в любом порядке
+Tables are passed by reference. `==` compares references, not contents.	Таблицы передаются по ссылке. `==` сравнивает ссылки, а не содержимое.
+There can be several answers. Missing arguments become `nil`, extra ones are dropped, and there are no default values: write `count = count or 1`.	Ответов может быть несколько. Недостающие аргументы становятся `nil`, лишние отбрасываются, а значений по умолчанию нет: пиши `count = count or 1`.
+Functions are ordinary values with closures, so callbacks work the way you are used to.	Функции это обычные значения с замыканиями, поэтому колбэки работают привычно.
+The conditional operator	Условный оператор
+It fails if the middle value is `false` or `nil`.	Он не сработает, если среднее значение `false` или `nil`.
+Methods and classes	Методы и классы
+`obj:method(x)` is short for `obj.method(obj, x)`. Classes are made with metatables:	`obj:method(x)` это сокращение от `obj.method(obj, x)`. Классы делают через метатаблицы:
+A plain table with functions is enough for most scripts.	Для большинства скриптов хватает простой таблицы с функциями.
+Strings	Строки
+Instead of regular expressions Lua has simpler patterns: `%d` is a digit, `%a` a letter, `%s` a space, `%w` a letter or a digit. There is no choice with `|`.	Вместо регулярных выражений в Lua шаблоны попроще: `%d` это цифра, `%a` буква, `%s` пробел, `%w` буква или цифра. Выбора через `|` нет.
+`#` and `sub` count bytes, not letters. A letter outside English takes two or more.	`#` и `sub` считают байты, а не буквы. Неанглийская буква занимает два байта или больше.
+Errors	Ошибки
+`pcall` replaces `try` and `catch`.	`pcall` заменяет `try` и `catch`.
+What is special in CitizenIV	Что особенного в CitizenIV
+There is no `require`. Files of a resource are listed in [the manifest](manifest.html) and run in that order.	`require` нет. Файлы ресурса перечислены в [манифесте](manifest.html) и выполняются в том же порядке.
+Instead of `async` and `await` there are [threads](threads.html): `CreateThread` and `Wait`. They are coroutines, not threads of the system.	Вместо `async` и `await` есть [потоки](threads.html): `CreateThread` и `Wait`. Это корутины, а не системные потоки.
+The client runs Lua 5.3, the server runs [NeoLua](server-lua.html).	На клиенте Lua 5.3, на сервере [NeoLua](server-lua.html).
+Client and server talk through [events](events.html).	Клиент и сервер общаются через [события](events.html).
+Errors and how to find them	Ошибки и как их искать
+Everybody makes mistakes in code. An error message says where to look, so learn to read it.	Ошибки в коде бывают у всех. Сообщение об ошибке говорит, где искать, поэтому научись его читать.
+How to read a message	Как читать сообщение
+The file comes first, then the number of the line, then what went wrong. Look at this line and at the one above it.	Сначала идёт файл, потом номер строки, потом что случилось. Посмотри на эту строку и на ту, что над ней.
+Client errors are in the ++F8++ console, server errors in the server window.	Ошибки клиента видны в консоли ++F8++, ошибки сервера в окне сервера.
+Common messages	Частые сообщения
+Message	Сообщение
+What happened	Что случилось
+You take a field from something that doesn't exist: `player.name` while `player` is empty	Ты берёшь поле у того, чего нет: `player.name`, когда `player` пуст
+There is no such function. Check the name, capital letters too	Такой функции нет. Проверь имя, большие буквы тоже
+You count with an empty variable	Ты считаешь с пустой переменной
+You glue text with an empty variable	Ты склеиваешь текст с пустой переменной
+A number and text are compared. Use `tonumber`	Сравниваются число и текст. Используй `tonumber`
+An `end` is missing. The message says which line opened the block	Не хватает `end`. В сообщении сказано, на какой строке открыт блок
+`then` is missing, or there is `=` instead of `==`	Не хватает `then` или стоит `=` вместо `==`
+A typo: an extra bracket, a comma, a quote	Опечатка: лишняя скобка, запятая, кавычка
+The server words some of these differently, but the meaning is the same.	Сервер пишет некоторые из них другими словами, но смысл тот же.
+No error, but it doesn't work	Ошибки нет, а оно не работает
+Show what is in the variables:	Покажи, что лежит в переменных:
+In a client script it is `Citizen.Trace(tostring(money) .. '\n')`. Put such lines before and after the suspicious place. If the first one appears and the second doesn't, the mistake is between them.	В клиентском скрипте это `Citizen.Trace(tostring(money) .. '\n')`. Поставь такие строки до и после подозрительного места. Если первая появилась, а вторая нет, ошибка между ними.
+Is the resource in `AutoStartResources`, and is the file listed in `__resource.lua`?	Есть ли ресурс в `AutoStartResources`, а файл в `__resource.lua`?
+Did you restart the resource after the change?	Перезапущен ли ресурс после правки?
+Are the names the same everywhere? `Money` and `money` are different.	Одинаковы ли имена везде? `Money` и `money` это разное.
+Is there a `RegisterNetEvent` or `RegisterServerEvent` for the event?	Есть ли для события `RegisterNetEvent` или `RegisterServerEvent`?
+Is a value `nil` because it was created inside another block with `local`?	Не потому ли значение `nil`, что оно создано с `local` внутри другого блока?
+If the error has a name of its own, look at [Errors and fixes](trouble.html).	Если у ошибки есть своё название, посмотри в [Ошибках и решениях](trouble.html).
+Practice: a game in the chat	Практика: игра в чате
+The server thinks of a number, the players guess it. It takes one file and everything from the lessons.	Сервер загадывает число, игроки его угадывают. Хватит одного файла и всего, что было в уроках.
+Prepare the resource	Подготовь ресурс
+Create the folder `resources/guess` with two files. The first one, `__resource.lua`, says what the resource consists of:	Создай папку `resources/guess` с двумя файлами. Первый, `__resource.lua`, говорит, из чего состоит ресурс:
+The second one, `server.lua`, stays empty for now. Add `- guess` to `AutoStartResources` in `citmp-server.yml`.	Второй, `server.lua`, пока пустой. Добавь `- guess` в `AutoStartResources` в `citmp-server.yml`.
+Step 1: answer the player	Шаг 1: ответить игроку
+don't show the command in the chat	не показывать команду в чате
+`AddEventHandler` says: when somebody writes in the chat, call this function. It gets the number of the player, his name and the text. `TriggerClientEvent` sends an answer to that player, and the three numbers set the colour.	`AddEventHandler` говорит: когда кто-нибудь пишет в чат, вызови эту функцию. Она получает номер игрока, его имя и текст. `TriggerClientEvent` отправляет ответ этому игроку, а три числа задают цвет.
+Start the server, join it and write `!guess`.	Запусти сервер, зайди на него и напиши `!guess`.
+Step 2: think of a number	Шаг 2: загадать число
+Replace everything in `server.lua`:	Замени всё в `server.lua`:
+some other message	какое-то другое сообщение
+-1 means everybody	-1 значит всем
+`match` takes the number out of the text: `%s+` stands for spaces, `(%d+)` for digits. If the message is different, it returns `nil`.	`match` достаёт число из текста: `%s+` это пробелы, `(%d+)` это цифры. Если сообщение другое, он вернёт `nil`.
+Restart the resource with `restart guess` in [rcon](rcon.html), or restart the server. Now write `!guess 50`.	Перезапусти ресурс командой `restart guess` в [rcon](rcon.html) или весь сервер. Теперь напиши `!guess 50`.
+Step 3: count the attempts	Шаг 3: посчитать попытки
+Every player gets a counter of his own in a table:	У каждого игрока в таблице будет свой счётчик:
+number of the player = how many times he tried	номер игрока = сколько раз он пробовал
+nothing yet counts as 0	если ещё ничего нет, считаем за 0
+the player left	игрок вышел
+Now on your own	Теперь сам
+Say it when the number is above 100.	Скажи, если число больше 100.
+Add the command `!record` with the best result and its owner.	Добавь команду `!record` с лучшим результатом и его автором.
+Give a hint when the player is within 5 of the number.	Дай подсказку, когда до числа осталось не больше 5.
+After that, make [your first resource](first-resource.html) with a client part: a command that spawns a car.	После этого сделай [первый ресурс](first-resource.html) с клиентской частью: команду, которая создаёт машину.
+Learn Lua	Изучаем Lua
+Never programmed? Coming from another language? Start here and write a game in the chat of your own server.	Никогда не программировал? Знаешь другой язык? Начни отсюда и напиши игру в чате своего сервера.
+the server	сервер
+settings	настройки
+log	журнал
+resources	ресурсы
+sessions, spawning, maps	сессии, появление, карты
+chat, basic events, rcon	чат, базовые события, rcon
+game modes	режимы игры
+maps	карты
+packed resources for players	упакованные ресурсы для игроков
+internal scripts, leave them alone	внутренние скрипты, не трогай их
+tells the server that the command was handled	говорит серверу, что команда обработана
+before	было
+after	стало
+the server sees that 500$ were paid	сервер видит, что уплачено 500$
+and lets exactly this sum go	и пропускает ровно эту сумму
+client	клиент
+every frame	каждый кадр
+code	код
+skip this and the game freezes	без этого игра зависнет
+plan the next run first	сначала запланируй следующий запуск
+no such item	такого товара нет
+the server decides the price	цену определяет сервер
+client.lua: the function has to be global, without local	client.lua: функция должна быть глобальной, без local
+the bank resource	ресурс bank
+another resource	другой ресурс
+always answer	всегда отвечай
+he is attacking somebody right now	он сейчас на кого-то нападает
+the first player	первый игрок
+the others	остальные
+on the client, only this player sees it	на клиенте, видит только этот игрок
+on the server, everybody sees it	на сервере, видят все
+files	файлы
+first setup	первая настройка
+an AK-47 with 300 rounds	АК-47 с 300 патронами
+rain at once	дождь сразу
+back to normal changes	обратно к обычной смене погоды
+identifiers, not nicknames: the rcon command "status" shows them	идентификаторы, а не ники: их показывает команда rcon "status"
+player ID -> { blip, ped }	номер игрока -> { метка, персонаж }
+bad: a distance check for every slot in every frame	плохо: расстояние считается для каждого места каждый кадр
+good: calculate four times a second, draw every frame	хорошо: считать четыре раза в секунду, рисовать каждый кадр
+`-- line`, `--[[ several lines ]]`	`-- строка`, `--[[ несколько строк ]]`
+The same side: called on the client it works on this client, called on the server it works on the server	Та же сторона: вызвано на клиенте, сработает на этом клиенте, вызвано на сервере, сработает на сервере
+`target` is the server ID of the player who gets the event. To answer the one who has just sent you an event, use `source`. `-1` sends to everyone.	`target` это серверный номер игрока, который получит событие. Чтобы ответить тому, кто только что прислал событие, укажи `source`. `-1` отправляет всем.
+In a server handler, `source` is the server ID of the player whose client sent the event. You don't declare it and the client doesn't send it: the server sets it by itself, so it can't be faked. It changes with every event, so save it at the very beginning:	В серверном обработчике `source` это серверный номер игрока, чей клиент прислал событие. Его не объявляют, и клиент его не передаёт: сервер подставляет его сам, поэтому подделать его нельзя. Он меняется с каждым событием, поэтому сохрани его в самом начале:
+What source is equal to	Чему равен source
+Event sent by a client with `TriggerServerEvent`	Событие, которое клиент отправил через `TriggerServerEvent`
+Server ID of this player	Серверный номер этого игрока
+`playerConnecting`	`playerConnecting`
+`0`: the player has no number yet	`0`: номера у игрока ещё нет
+Event triggered on the server with `TriggerEvent`, `SetTimeout`, `onResourceStart`, `rconCommand`	Событие, вызванное на сервере через `TriggerEvent`, `SetTimeout`, `onResourceStart`, `rconCommand`
+`-1`: nobody sent it	`-1`: его никто не присылал
+Also `-1`. The number of the player comes as the first argument, that's why it is usually called `source` too	Тоже `-1`. Номер игрока приходит первым аргументом, поэтому его обычно тоже называют `source`
+Value of `source`	Значение `source`
+TriggerEvent changes source	TriggerEvent меняет source
+After `TriggerEvent` inside a handler, `source` is already `-1`. One more reason to write `local id = source` in the first line.	После `TriggerEvent` внутри обработчика `source` уже равен `-1`. Ещё одна причина писать `local id = source` в первой строке.
+Triggers an event on the same side, here on the server. Clients don't get it. Returns `false` if it was cancelled	Вызывает событие на той же стороне, здесь на сервере. Клиенты его не получают. Возвращает `false`, если событие отменено
+Sends to the client of the player with this server ID. `source` answers the one who sent the current event, `-1` is everybody	Отправляет клиенту игрока с этим серверным номером. `source` отвечает тому, кто прислал текущее событие, `-1` это все
+Not a function but a variable: server ID of the player whose client sent the current event. See [who sent it](events.html#who-sent-it)	Не функция, а переменная: серверный номер игрока, чей клиент прислал текущее событие. См. [кто отправил](events.html#who-sent-it)
+`id` everywhere below is the server ID of a player. In an event sent by a client it is `source`.	`id` везде ниже это серверный номер игрока. В событии, которое прислал клиент, это `source`.
+In events that come from a player (`playerActivated`, `playerDropped`, everything from `baseevents`), his server ID is in `source`. In `chatMessage` it is the first argument. All the cases are in [who sent it](events.html#who-sent-it).	В событиях, которые приходят от игрока (`playerActivated`, `playerDropped`, всё из `baseevents`), его серверный номер лежит в `source`. В `chatMessage` это первый аргумент. Все случаи описаны в разделе [кто отправил](events.html#who-sent-it).
+Fewer than the event sends is fine. More than it sends, or `...`: the handler doesn't run, the log says `Number of parameters`	Меньше, чем присылает событие, можно. Больше, чем присылает, или `...`: обработчик не запустится, в логе будет `Number of parameters`
+Declare no more than the event sends	Объявляй не больше, чем присылает событие
+On the server, `GetPlayers()` returns server IDs, and `source` is the server ID of the player who sent the current event.	На сервере `GetPlayers()` возвращает серверные номера, а `source` это серверный номер игрока, который прислал текущее событие.
+What maps are for	Зачем нужны карты
+A map here is not buildings. It is a list of places: where players appear and which cars are parked. It is kept apart from the game mode, so that one mode (a race, a deathmatch) can be played in different places and a map can be changed without touching the scripts.	Карта здесь это не здания. Это список мест: где появляются игроки и какие машины припаркованы. Её держат отдельно от режима, чтобы в один режим (гонка, дезматч) можно было играть в разных местах и менять карту, не трогая скрипты.
+A server with one mode doesn't need it as a feature, but usually has it anyway: the default server starts `freeroam-map`, and its spawn points and the `onClientMapStart` event are what lets the first spawn happen. If you remove the map, spawn the player yourself:	Серверу с одним режимом это как возможность не нужно, но обычно оно в нём всё равно есть: стандартный сервер запускает `freeroam-map`, и именно благодаря её точкам появления и событию `onClientMapStart` происходит первый спавн. Если убираешь карту, вводи игрока в мир сам:
+instead of onClientMapStart and spawn points of a map	вместо onClientMapStart и точек появления из карты
+Natives of our client	Нативы нашего клиента
+The original client and the game itself don't have these functions. They work in CitizenIV: Reborn only, and new ones will be added here.	В оригинальном клиенте и в самой игре этих функций нет. Они работают только в CitizenIV: Reborn, новые будут появляться здесь же.
+In the [list of natives](natives.html) they are in the section "Added in our client".	В [списке нативов](natives.html) они собраны в разделе «Добавлено в нашем клиенте».
+Added in our client	Добавлено в нашем клиенте
+If a player has an older client	Если у игрока старый клиент
+The function doesn't exist there, and calling it stops the script. Check first: `if GetGamePool then`.	Там этой функции нет, и её вызов остановит скрипт. Сначала проверь: `if GetGamePool then`.
+Returns a table with everything of one kind that exists on this computer at the moment. The elements are ordinary handles for other natives.	Возвращает таблицу со всеми сущностями одного вида, которые сейчас существуют на этом компьютере. Её элементы можно передавать в любые другие нативы.
+Name	Имя
+What it gives	Что вернёт
+Characters, players included	Персонажи, включая игроков
+Vehicles: cars, bikes, boats, helicopters	Транспорт: машины, мотоциклы, лодки, вертолёты
+Objects	Объекты
+For example, delete all empty wrecks:	Например, удалить все уничтоженные машины:
+Each computer has its own list: it contains only what is near this player.	У каждого компьютера свой список: в нём только то, что есть рядом с этим игроком.
+The list is a picture of one moment. If there is a `Wait` inside the loop, check that the ped or the car still exists.	Список показывает один момент. Если внутри цикла есть `Wait`, проверяй, что пед или машина ещё существуют.
+Don't call it every frame without need. A few times a second is enough.	Не вызывай его каждый кадр без нужды. Хватит нескольких раз в секунду.
+Turns the left or the right turn signals on and off	Включает и выключает левые или правые поворотники
+Whether a script has turned these signals on	Включены ли эти поворотники скриптом
+The number of the client release	Номер версии клиента
+the left ones blink	моргают левые
+the right ones too, now it is a hazard light	и правые тоже, получилась аварийка
+only the right ones are left	остались только правые
+Signals	Поворотники
+Both left ones, front and rear	Оба левых, передний и задний
+Both right ones, front and rear	Оба правых, передний и задний
+They blink by themselves until they are turned off. Nothing has to be repeated every frame.	Они моргают сами, пока их не выключат. Повторять вызов каждый кадр не нужно.
+A vehicle without turn signals on its model doesn't show anything.	Если у модели нет поворотников, ничего не загорится.
+Tells whether a script has turned these signals on. The `id` is the same as in `SetIndicatorLight`. Signals of cars driven by the game are not counted.	Показывает, включил ли эти поворотники скрипт. `id` тот же, что в `SetIndicatorLight`. Поворотники машин, которыми управляет игра, не учитываются.
+Description and examples	Описание и примеры
+The number of the release the player has. More about it in [Updates](updates.html).	Номер версии, которая стоит у игрока. Подробнее на странице [обновлений](updates.html).
+All peds, vehicles or objects that exist on this computer now	Все педы, машины или объекты, которые сейчас есть на этом компьютере
+To leave players out, check a ped with `IsThisPedAPlayer(ped)`. It works on servers with more than 32 slots too.	Чтобы пропустить игроков, проверяй педа через `IsThisPedAPlayer(ped)`. На серверах больше 32 слотов это тоже работает.
+Players who are far away have no character here, so they aren't in the list.	У далёких игроков здесь нет персонажа, поэтому в списке их не будет.
+All players see the same, also those who come near later. No events are needed for it.	Все игроки видят одно и то же, в том числе те, кто подъедет позже. События для этого не нужны.
+Call it on one computer, for example the driver's. If several do it, nothing breaks.	Вызывай натив на одном компьютере, например у водителя. Если его вызовут несколько, ничего не сломается.
+Turn signals on the arrow keys, for the driver:	Поворотники на стрелках для водителя:
+The server has to be updated too	Сервер тоже нужно обновить
+The signals are passed on by the `sessionmanager` resource. With an old one they are seen only by the player who turned them on.	Поворотники передаёт ресурс `sessionmanager`. Со старым их увидит только тот, кто включил.
+In the original architecture every computer loads all players together with the cars, peds and models around them, so the more people play, the worse it gets for everybody: textures and parts of the map go missing. Here a computer loads only what is near. A distant player is just a point: his name, position and health are known, blips and scripts work.	В оригинальной архитектуре каждый компьютер держит всех игроков вместе с машинами, педами и моделями вокруг них. Чем больше людей, тем хуже всем: пропадают текстуры и части карты. Здесь компьютер загружает только то, что рядом. Далёкий игрок для него просто точка: известны его ник, координаты и здоровье, метки и скрипты работают.
+This doesn't depend on how many people are online: even two players at opposite ends of the city don't load each other.	Это не зависит от числа людей: даже два игрока в разных концах города не загружают друг друга.
+The distances are at the top of `resources/players64/server.lua`: `HIDE_AT` and `SHOW_AT`. To have the same with 32 slots or fewer, set `SMALL = true` there. A new client is then required for everybody.	Расстояния стоят в начале `resources/players64/server.lua`: `HIDE_AT` и `SHOW_AT`. Чтобы так же было при 32 слотах и меньше, поставь там `SMALL = true`. Тогда новый клиент понадобится всем.
+This works with any `MaxPlayers`, from 1 to 150. Everybody needs the new client: the server disconnects old ones and asks them to update.	Это работает с любым `MaxPlayers`, от 1 до 150. Новый клиент нужен всем: старые сервер отключает и просит обновить.
+The distances are at the top of `resources/players64/server.lua`: `HIDE_AT` and `SHOW_AT`.	Расстояния стоят в начале `resources/players64/server.lua`: `HIDE_AT` и `SHOW_AT`.
+Set `MaxPlayers` to the number of slots you need, up to 150.	Укажи в `MaxPlayers` нужное число мест, до 150.
+Without it, the `sessionmanager` from this build waits for an answer, joining takes 6 seconds longer, and everybody loads everybody again.	Без него `sessionmanager` из этой сборки ждёт ответа, вход длится на 6 секунд дольше, и все снова загружают всех.
+Your client is too old for this server. Update it.	Твой клиент слишком старый для этого сервера. Обнови его.
+## Radio	## Радио
+All players hear the same song at the same moment on every station. One player's client tells the others what is playing, and the server passes it on. When he leaves, somebody else takes over.	Все игроки слышат на каждой станции одну и ту же песню в один и тот же момент. Клиент одного игрока сообщает остальным, что играет, а сервер это передаёт. Когда он выходит, его заменяет кто-то другой.
+The client uses only the 20 stations of 1.0.7.0, whatever version the game files are from. Songs can still differ: if a player's files don't have a song, his station plays something else until the next one. Independence FM isn't synchronised, because everybody has his own music there.	Клиент использует только 20 станций версии 1.0.7.0, из какой бы версии ни были файлы игры. Песни всё равно могут различаться: если в файлах игрока какой-то нет, его станция играет что-то другое до следующей. Independence FM не синхронизируется, потому что там у каждого своя музыка.
+Integrity 2.0 is open from the start. A script can close it with `LockLazlowStation()` and open it again with `UnlockLazlowStation()`.	Integrity 2.0 открыта с самого начала. Скрипт может закрыть её через `LockLazlowStation()` и снова открыть через `UnlockLazlowStation()`.
+To turn the synchronisation off, set `RADIO = false` at the top of `resources/players64/server.lua`.	Чтобы выключить синхронизацию, поставь `RADIO = false` в начале `resources/players64/server.lua`.
+Turns the loud speakers of a car on and off: its radio is heard outside	Включает и выключает громкие колонки в авто: его радио слышно снаружи
+Whether the loud speakers of a car are on	Включены ли громкие колонки в авто
+Loud speakers on the ++B++ key, for the driver:	Громкие колонки на клавише ++B++, для водителя:
+Players near the car hear its radio, the closer the louder, up to about 90 metres. The bass is stronger, and with closed windows the sound is muffled.	Игроки рядом с авто слышат его радио, чем ближе, тем громче, примерно до 90 метров. Басы сильнее, а с закрытыми окнами звук приглушён.
+Everybody hears the station the driver has chosen, with the same song at the same moment. The state is passed on to all players, also to those who come near later.	Все слышат станцию, которую выбрал водитель, с той же песней в тот же момент. Состояние передаётся всем игрокам, в том числе тем, кто подъедет позже.
+It is silent while the engine or the radio is off.	Тихо, пока выключен двигатель или радио.
+The game can play 3 different stations at a time, including your own one. A fourth car with another station stays silent until there is room.	Игра может играть 3 разные станции одновременно, вместе с твоей. Четвёртая машина с другой станцией молчит, пока не освободится место.
+Tells whether the speakers of this car are on.	Показывает, включены ли колонки в этой машине.
+In a car only the driver chooses the station, and all passengers hear the same one. They can't change it or switch it off. A taxi with a driver of the game is an exception.	В авто станцию выбирает только водитель, и все пассажиры слышат ту же. Сменить или выключить её они не могут. Исключение: такси, которым управляет игра.
+Up to 150 players	До 150 игроков
+GTA&nbsp;IV online, up&nbsp;to 150&nbsp;players on&nbsp;one server	GTA&nbsp;IV онлайн, до&nbsp;150&nbsp;игроков на&nbsp;одном сервере
+150 players	150 игроков
+CitizenIV: multiplayer for GTA IV with up to 150 players, downloads and a developer wiki	CitizenIV: мультиплеер для GTA IV до 150 игроков, загрузки и вики для разработчиков
+150 players in&nbsp;one city	150 игроков в&nbsp;одном городе
+GTA IV stops at 32. Our client and server let in twice as many, and your computer loads only those who are near.	GTA IV останавливается на 32. Наши клиент и сервер пускают вдвое больше, а твой компьютер загружает только тех, кто рядом.
+32: the limit of the game	32: предел игры
+32 more with CitizenIV	ещё 32 с CitizenIV
+Only near players are loaded	Загружаются только те, кто рядом
+Beyond 400 metres a player is just a point on the map. Friends at the other end of the city cost you nothing.	Дальше 400 метров игрок просто точка на карте. Друзья на другом конце города ничего тебе не стоят.
+Up to 31 players around you	До 31 игрока вокруг тебя
+The nearest ones are chosen automatically and change as you move.	Ближайшие выбираются сами и меняются, пока ты движешься.
+Scripts stay almost the same	Скрипты почти не меняются
+Natives understand player numbers above 31. Only the end of the loop changes.	Нативы понимают номера игроков больше 31. Меняется только конец цикла.
+Turn it on for your server	Включить на своём сервере
+For everyone who wants to play. Supports servers with up to 150 players. Works with GTA IV 1.0.7.0 and newer.	Для всех, кто хочет играть. Поддерживает серверы до 150 игроков. Работает с GTA IV 1.0.7.0 и новее.
+For those who want a server of their own, for up to 150 players. For Windows, with the default resources.	Для тех, кто хочет свой сервер, до 150 игроков. Для Windows, со стандартными ресурсами.
+GTA IV only knows 32 players. CitizenIV: Reborn goes around this limit: up to 150 can be on the server, and each of them sees up to 31 nearest ones.	GTA IV знает только 32 игроков. CitizenIV: Reborn обходит этот предел: на сервере может быть до 150, и каждый видит до 31 ближайшего.
+CitizenIV is a multiplayer client and server for GTA IV, with up to 150 players on one server. Anyone can run a server and write its rules in Lua.	CitizenIV это мультиплеерный клиент и сервер для GTA IV, до 150 игроков на одном сервере. Каждый может запустить сервер и написать его правила на Lua.
+What Reborn has added	Что добавил Reborn
+[Up to 150 players](players64.html) instead of 32. Each computer loads only those who are near.	[До 150 игроков](players64.html) вместо 32. Каждый компьютер загружает только тех, кто рядом.
+[The same radio for everybody](players64.html#radio): one song at one moment, and the driver chooses the station for the whole car.	[Одинаковое радио у всех](players64.html#radio): одна песня в один момент, а станцию для всей машины выбирает водитель.
+[New natives](own-natives.html): turn signals, loud speakers in cars, lists of peds, vehicles and objects.	[Новые нативы](own-natives.html): поворотники, громкие колонки в авто, списки педов, машин и объектов.
+Weapons shoot at the same speed at any frame rate.	Оружие стреляет с одинаковой скоростью при любом FPS.
+[Client updates](updates.html) through a launcher.	[Обновления клиента](updates.html) через лаунчер.
+How many players	Сколько игроков
+Up to 150. Set `MaxPlayers` in `citmp-server.yml` and keep `players64` in the autostart list. More about it in [Up to 150 players](players64.html).	До 150. Укажи `MaxPlayers` в `citmp-server.yml` и оставь `players64` в списке автозапуска. Подробнее на странице [До 150 игроков](players64.html).
+Number of slots, 1 to [150](players64.html)	Количество мест, от 1 до [150](players64.html)
+It was checked in the game with two real players, and on the server with 149 imitated ones. Not yet with dozens of real people.	Проверено в игре с двумя живыми игроками, а на сервере со 149 имитированными. С десятками живых людей ещё нет.
+This works with any `MaxPlayers`: 40, 75, 100, 150. Everybody needs the new client: the server disconnects old ones and asks them to update.	Это работает с любым `MaxPlayers`: 40, 75, 100, 150. Новый клиент нужен всем: старые сервер отключает и просит обновить.
+How many slots to choose	Сколько мест поставить
+Every networked car, ped and object has a number, and the game has 16383 of them for the whole server. The server divides them between the slots:	У каждой сетевой машины, пешехода и предмета есть номер, и на весь сервер у игры их 16383. Сервер делит их между местами:
+Cars, peds and objects per player	Машин, пешеходов и предметов на игрока
+up to 73	до 73
+200, as in the game	200, как в игре
+When a player has less than a third of them free, his game makes fewer passers-by and cars of its own, so scripts can still create vehicles and objects.	Когда у игрока свободно меньше трети, его игра создаёт меньше своих прохожих и машин, поэтому скрипты по-прежнему могут создавать транспорт и предметы.
+The server accepts up to 250, but more than 150 has not been checked.	Сервер принимает до 250, но больше 150 не проверялось.
+GTA IV stops at 32. Our client and server let in more than four times as many, and your computer loads only those who are near.	GTA IV останавливается на 32. Наши клиент и сервер пускают в четыре с лишним раза больше, а твой компьютер загружает только тех, кто рядом.
+118 more with CitizenIV	ещё 118 с CitizenIV
