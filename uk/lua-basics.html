@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="uk" data-base="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Перші кроки | CitizenIV</title>
+<meta name="description" content="Для тих, хто ніколи не програмував. Запускай кожен приклад і змінюй у ньому щось: так краще запам&#x27;ятовується. Комп&#x27;ютер читає команди згори вниз і виконує їх…"><link rel="icon" href="../assets/icon.ico" sizes="any"><link rel="stylesheet" href="../assets/style.css">
+<link rel="canonical" href="https://citizeniv-reborn.github.io/uk/lua-basics.html"><link rel="alternate" hreflang="en" href="https://citizeniv-reborn.github.io/lua-basics.html"><link rel="alternate" hreflang="uk" href="https://citizeniv-reborn.github.io/uk/lua-basics.html"><link rel="alternate" hreflang="ru" href="https://citizeniv-reborn.github.io/ru/lua-basics.html"><link rel="alternate" hreflang="x-default" href="https://citizeniv-reborn.github.io/lua-basics.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Перші кроки | CitizenIV"><meta property="og:description" content="Для тих, хто ніколи не програмував. Запускай кожен приклад і змінюй у ньому щось: так краще запам&#x27;ятовується. Комп&#x27;ютер читає команди згори вниз і виконує їх…"><meta property="og:url" content="https://citizeniv-reborn.github.io/uk/lua-basics.html"><meta property="og:image" content="https://citizeniv-reborn.github.io/assets/logo.png">
+</head><body class="">
+<header class="bar"><div><a class="brand" href="index.html"><img src="../assets/logo.png" alt="CitizenIV" width="127" height="30"></a><a class="hide" href="what.html">Вікі</a><a class="hide" href="players64.html">150 гравців</a><a class="hide" href="natives.html">Нативи</a><a class="down" href="downloads.html">Завантаження</a><a class="hide" data-link="discord">Discord</a><button class="find" type="button">Пошук <kbd>Ctrl K</kbd></button><nav class="lang" aria-label="Мова"><a href="../lua-basics.html" lang="en" hreflang="en" data-lang="en" title="English">EN</a><a href="../uk/lua-basics.html" lang="uk" hreflang="uk" data-lang="uk" title="Українська" aria-current="true">УКР</a><a href="../ru/lua-basics.html" lang="ru" hreflang="ru" data-lang="ru" title="Русский">РУС</a></nav></div></header>
+<div class="sign l1"><div class="wrap head"><span class="bullet" title="Вивчаємо Lua">1</span><h1>Перші кроки</h1></div></div><div class="wrap wiki l1"><nav class="rail" aria-label="Сторінки вікі"><details class="l1" open><summary><span class="bullet">1</span>Вивчаємо Lua</summary><ul class="stops"><li><a href="lua.html">З чого почати</a></li><li><a href="lua-basics.html" aria-current="page">Перші кроки</a></li><li><a href="lua-logic.html">Умови та цикли</a></li><li><a href="lua-functions.html">Функції й таблиці</a></li><li><a href="lua-switch.html">Lua для програмістів</a></li><li><a href="lua-errors.html">Помилки та як їх шукати</a></li><li><a href="lua-practice.html">Практика: гра в чаті</a></li></ul></details><details class="l2"><summary><span class="bullet">2</span>Початок</summary><ul class="stops"><li><a href="what.html">Що таке CitizenIV</a></li><li><a href="install.html">Установлення клієнта</a></li><li><a href="join.html">Як зайти на сервер</a></li><li><a href="trouble.html">Помилки та рішення</a></li></ul></details><details class="l3"><summary><span class="bullet">3</span>Сервер</summary><ul class="stops"><li><a href="server-start.html">Запуск сервера</a></li><li><a href="players64.html">До 150 гравців</a></li><li><a href="config.html">citmp-server.yml</a></li><li><a href="rcon.html">Віддалена консоль (rcon)</a></li><li><a href="updates.html">Випуск оновлень клієнта</a></li><li><a href="red-rp.html">Red RP: рольовий сервер</a></li></ul></details><details class="l4"><summary><span class="bullet">4</span>Скрипти</summary><ul class="stops"><li><a href="first-resource.html">Перший ресурс</a></li><li><a href="manifest.html">Маніфест ресурсу</a></li><li><a href="threads.html">Потоки та Wait</a></li><li><a href="events.html">Події</a></li><li><a href="exports.html">Експорти</a></li><li><a href="nui.html">Інтерфейси на HTML</a></li><li><a href="server-lua.html">Особливості серверного Lua</a></li></ul></details><details class="l5"><summary><span class="bullet">5</span>Ігровий світ</summary><ul class="stops"><li><a href="players.html">Гравці та їхні номери</a></li><li><a href="cars.html">Машини й персонажі</a></li><li><a href="ai.html">ШІ та групи</a></li><li><a href="network.html">Мережеві об&#x27;єкти</a></li><li><a href="spawn.html">Поява і режими гри</a></li><li><a href="draw.html">Текст і мітки</a></li></ul></details><details class="l6"><summary><span class="bullet">6</span>Моделі та карти</summary><ul class="stops"><li><a href="stream-models.html">Заміна моделей машин і людей</a></li><li><a href="add-vehicles.html">Додавання нових машин</a></li><li><a href="game-files.html">Заміна файлів гри</a></li><li><a href="add-map.html">Додавання карти</a></li><li><a href="replace-map.html">Заміна всієї карти</a></li></ul></details><details class="l7"><summary><span class="bullet">7</span>Довідник</summary><ul class="stops"><li><a href="natives.html">Нативи</a></li><li><a href="own-natives.html">Нативи нашого клієнта</a></li><li><a href="natives-how.html">Як читати нативи</a></li><li><a href="server-api.html">Серверні функції</a></li><li><a href="events-ref.html">Готові події</a></li><li><a href="weapons.html">Зброя</a></li><li><a href="vehicles-list.html">Моделі транспорту</a></li><li><a href="weather.html">Погода і час</a></li><li><a href="keys.html">Клавіші</a></li><li><a href="colors.html">Коди кольорів</a></li><li><a href="links.html">Корисні посилання</a></li></ul></details><details class="l8"><summary><span class="bullet">8</span>Рецепти</summary><ul class="stops"><li><a href="commands.html">Команди чату</a></li><li><a href="blips.html">Мітки гравців</a></li><li><a href="teleport.html">Телепорт</a></li><li><a href="saves.html">Збереження і вебзапити</a></li><li><a href="speed.html">Швидкість і пам&#x27;ять</a></li></ul></details></nav><main><article><p>Для тих, хто ніколи не програмував. Запускай кожен приклад і змінюй у ньому щось: так краще запам'ятовується.</p>
+<h2 id="a-program-is-a-list-of-commands"><a href="#a-program-is-a-list-of-commands">Програма це список команд</a></h2>
+<div class="code"><pre><code><span class="nb">print</span><span class="p">(</span><span class="s1">'Hello'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Welcome to Liberty City'</span><span class="p">)</span></code></pre></div>
+<p>Комп'ютер читає команди згори вниз і виконує їх по одній. <code>print</code> показує текст. У дужках стоїть те, що треба показати, а текст завжди беруть у лапки.</p>
+<h2 id="notes-for-yourself"><a href="#notes-for-yourself">Нотатки для себе</a></h2>
+<div class="code"><pre><code><span class="c1">-- цей рядок комп'ютер пропускає</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Hello'</span><span class="p">)</span><span class="w">      </span><span class="c1">-- і все, що після двох дефісів</span></code></pre></div>
+<h2 id="variables"><a href="#variables">Змінні</a></h2>
+<p>Змінна це коробка з назвою. У неї кладуть значення, а потім беруть його за назвою:</p>
+<div class="code"><pre><code><span class="kd">local</span><span class="w"> </span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Niko'</span>
+<span class="kd">local</span><span class="w"> </span><span class="nv">money</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">100</span>
+
+<span class="nv">money</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">money</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">50</span><span class="w">      </span><span class="c1">-- додати 50 до старого значення</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="nv">name</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nv">money</span><span class="p">)</span><span class="w">            </span><span class="c1">-- 150</span></code></pre></div>
+<ul>
+<li><code>local</code> пишуть один раз, коли змінна створюється.</li>
+<li><code>=</code> означає «покласти в коробку». З рівністю це ніяк не пов'язано.</li>
+<li>Назва складається з англійських літер, цифр і <code>_</code> та не починається з цифри.</li>
+<li><code>money</code> і <code>Money</code> це дві різні змінні.</li>
+</ul>
+<h2 id="kinds-of-values"><a href="#kinds-of-values">Види значень</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Значення</th>
+<th>Приклад</th>
+<th>Для чого</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Текст</td>
+<td><code>'Niko'</code> або <code>"Niko"</code></td>
+<td>Імена, повідомлення</td>
+</tr>
+<tr>
+<td>Число</td>
+<td><code>100</code>, <code>2.5</code>, <code>-7</code></td>
+<td>Гроші, здоров'я, координати</td>
+</tr>
+<tr>
+<td>Так або ні</td>
+<td><code>true</code>, <code>false</code></td>
+<td>Чи відчинені двері, чи живий гравець</td>
+</tr>
+<tr>
+<td>Нічого</td>
+<td><code>nil</code></td>
+<td>Коробка порожня або її немає</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>'100'</code> у лапках це текст, <code>100</code> без лапок це число. <code>tonumber('100')</code> перетворює текст на число.</p>
+<h2 id="arithmetic"><a href="#arithmetic">Арифметика</a></h2>
+<div class="code"><pre><code><span class="nb">print</span><span class="p">(</span><span class="mi">10</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w">      </span><span class="c1">-- 20</span>
+<span class="nb">print</span><span class="p">(</span><span class="mi">7</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w">           </span><span class="c1">-- 3.5</span>
+<span class="nb">print</span><span class="p">(</span><span class="mi">7</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w">           </span><span class="c1">-- 1, остача від ділення</span></code></pre></div>
+<h2 id="joining-text"><a href="#joining-text">Склеїти текст</a></h2>
+<p>Дві крапки з'єднують шматки:</p>
+<div class="code"><pre><code><span class="kd">local</span><span class="w"> </span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Niko'</span>
+<span class="kd">local</span><span class="w"> </span><span class="nv">money</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">150</span>
+<span class="nb">print</span><span class="p">(</span><span class="nv">name</span><span class="w"> </span><span class="o">..</span><span class="w"> </span><span class="s1">' has '</span><span class="w"> </span><span class="o">..</span><span class="w"> </span><span class="nv">money</span><span class="w"> </span><span class="o">..</span><span class="w"> </span><span class="s1">' dollars'</span><span class="p">)</span></code></pre></div>
+<h2 id="try-it-yourself"><a href="#try-it-yourself">Спробуй сам</a></h2>
+<p>Поїздка в таксі коштує 5 доларів плюс 2 долари за кожен кілометр. Заведи змінну з відстанню й покажи ціну поїздки. Перевір себе:</p>
+<div class="code"><pre><code><span class="kd">local</span><span class="w"> </span><span class="nv">distance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">12</span>
+<span class="kd">local</span><span class="w"> </span><span class="nv">price</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">distance</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'The ride costs '</span><span class="w"> </span><span class="o">..</span><span class="w"> </span><span class="nv">price</span><span class="w"> </span><span class="o">..</span><span class="w"> </span><span class="s1">' dollars'</span><span class="p">)</span><span class="w">      </span><span class="c1">-- 29</span></code></pre></div>
+<p>Далі: <a href="lua-logic.html">умови та цикли</a>.</p><nav class="next" aria-label="Сусідні сторінки"><a class="l1" href="lua.html"><small>Попередня сторінка</small>З чого почати</a><a class="l1" href="lua-logic.html"><small>Наступна сторінка</small>Умови та цикли</a></nav></article></main><nav class="toc" aria-label="На цій сторінці"><b>На цій сторінці</b><a href="#a-program-is-a-list-of-commands">Програма це список команд</a><a href="#notes-for-yourself">Нотатки для себе</a><a href="#variables">Змінні</a><a href="#kinds-of-values">Види значень</a><a href="#arithmetic">Арифметика</a><a href="#joining-text">Склеїти текст</a><a href="#try-it-yourself">Спробуй сам</a></nav></div>
+<footer><div class="wrap"><p>CitizenIV: Reborn це проєкт спільноти, який живе завдяки гравцям.</p><p>Не пов'язаний із Rockstar Games і Take-Two Interactive. Grand Theft Auto це їхня торгова марка. Щоб грати, потрібна власна копія GTA IV.</p></div></footer>
+<dialog class="dlg" id="search" aria-label="Пошук"><form><input type="search" placeholder="Що шукаєш?" autocomplete="off" aria-label="Що шукаєш?"></form><div class="hits"></div></dialog>
+<script src="../assets/site-config.js"></script><script>window.L={"Copied":"Готово","Failed":"Не вийшло","No link yet. Add it in assets/site-config.js.":"Посилання ще немає. Додай його в assets/site-config.js.","MB":"МБ","Copy":"Копіювати","fractional number, for example 1.0":"дробове число, наприклад 1.0","whole number":"ціле число","true or false":"true або false","text":"текст","ped":"персонаж","car":"машина","object":"предмет","player ID":"ігровий номер гравця","model hash":"хеш моделі","unknown":"невідомо","does nothing":"нічого не робить","hidden parameters":"приховані параметри","doubtful":"сумнівна","This function is empty in GTA IV 1.0.7.0, calling it has no effect.":"У GTA IV 1.0.7.0 ця функція порожня, виклик нічого не дає.","It always returns":"Завжди повертає","Alexander Blade marked it as broken in his list. It has code, but it may do nothing useful or crash the game.":"Alexander Blade позначив її у своєму списку як непрацюючу. Код у ній є, але користі може не бути, або гра вилетить.","The game reads more parameters here than the client passes, so the last ones are lost. To pass them all, call the function directly. Number of parameters:":"Гра читає тут більше параметрів, ніж передає клієнт, тож останні губляться. Щоб передати всі, виклич функцію напряму. Кількість параметрів:","Section":"Розділ","Hash":"Хеш","Original name":"Оригінальна назва","Player ID":"Ігровий номер","Accepts IDs above 31 on servers with more than 32 slots":"Приймає номери понад 31 на серверах, де більше ніж 32 місця","Description and examples":"Опис і приклади","Found":"Знайдено","Nothing found. Try part of a name, for example car or blip.":"Нічого не знайдено. Спробуй частину назви, наприклад car або blip.","Nothing found. Try another word or a function name.":"Нічого не знайдено. Спробуй інше слово або назву функції."}</script><script src="../assets/app.js"></script></body></html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="uk" data-base="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lua для програмістів | CitizenIV</title>
+<meta name="description" content="Якщо ти знаєш JavaScript, Python, C# чи щось схоже, цієї сторінки вистачить, щоб почати писати. Змінні типово глобальні. Пиши local перед кожною. Глобальні…"><link rel="icon" href="../assets/icon.ico" sizes="any"><link rel="stylesheet" href="../assets/style.css">
+<link rel="canonical" href="https://citizeniv-reborn.github.io/uk/lua-switch.html"><link rel="alternate" hreflang="en" href="https://citizeniv-reborn.github.io/lua-switch.html"><link rel="alternate" hreflang="uk" href="https://citizeniv-reborn.github.io/uk/lua-switch.html"><link rel="alternate" hreflang="ru" href="https://citizeniv-reborn.github.io/ru/lua-switch.html"><link rel="alternate" hreflang="x-default" href="https://citizeniv-reborn.github.io/lua-switch.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Lua для програмістів | CitizenIV"><meta property="og:description" content="Якщо ти знаєш JavaScript, Python, C# чи щось схоже, цієї сторінки вистачить, щоб почати писати. Змінні типово глобальні. Пиши local перед кожною. Глобальні…"><meta property="og:url" content="https://citizeniv-reborn.github.io/uk/lua-switch.html"><meta property="og:image" content="https://citizeniv-reborn.github.io/assets/logo.png">
+</head><body class="">
+<header class="bar"><div><a class="brand" href="index.html"><img src="../assets/logo.png" alt="CitizenIV" width="127" height="30"></a><a class="hide" href="what.html">Вікі</a><a class="hide" href="players64.html">150 гравців</a><a class="hide" href="natives.html">Нативи</a><a class="down" href="downloads.html">Завантаження</a><a class="hide" data-link="discord">Discord</a><button class="find" type="button">Пошук <kbd>Ctrl K</kbd></button><nav class="lang" aria-label="Мова"><a href="../lua-switch.html" lang="en" hreflang="en" data-lang="en" title="English">EN</a><a href="../uk/lua-switch.html" lang="uk" hreflang="uk" data-lang="uk" title="Українська" aria-current="true">УКР</a><a href="../ru/lua-switch.html" lang="ru" hreflang="ru" data-lang="ru" title="Русский">РУС</a></nav></div></header>
+<div class="sign l1"><div class="wrap head"><span class="bullet" title="Вивчаємо Lua">1</span><h1>Lua для програмістів</h1></div></div><div class="wrap wiki l1"><nav class="rail" aria-label="Сторінки вікі"><details class="l1" open><summary><span class="bullet">1</span>Вивчаємо Lua</summary><ul class="stops"><li><a href="lua.html">З чого почати</a></li><li><a href="lua-basics.html">Перші кроки</a></li><li><a href="lua-logic.html">Умови та цикли</a></li><li><a href="lua-functions.html">Функції й таблиці</a></li><li><a href="lua-switch.html" aria-current="page">Lua для програмістів</a></li><li><a href="lua-errors.html">Помилки та як їх шукати</a></li><li><a href="lua-practice.html">Практика: гра в чаті</a></li></ul></details><details class="l2"><summary><span class="bullet">2</span>Початок</summary><ul class="stops"><li><a href="what.html">Що таке CitizenIV</a></li><li><a href="install.html">Установлення клієнта</a></li><li><a href="join.html">Як зайти на сервер</a></li><li><a href="trouble.html">Помилки та рішення</a></li></ul></details><details class="l3"><summary><span class="bullet">3</span>Сервер</summary><ul class="stops"><li><a href="server-start.html">Запуск сервера</a></li><li><a href="players64.html">До 150 гравців</a></li><li><a href="config.html">citmp-server.yml</a></li><li><a href="rcon.html">Віддалена консоль (rcon)</a></li><li><a href="updates.html">Випуск оновлень клієнта</a></li><li><a href="red-rp.html">Red RP: рольовий сервер</a></li></ul></details><details class="l4"><summary><span class="bullet">4</span>Скрипти</summary><ul class="stops"><li><a href="first-resource.html">Перший ресурс</a></li><li><a href="manifest.html">Маніфест ресурсу</a></li><li><a href="threads.html">Потоки та Wait</a></li><li><a href="events.html">Події</a></li><li><a href="exports.html">Експорти</a></li><li><a href="nui.html">Інтерфейси на HTML</a></li><li><a href="server-lua.html">Особливості серверного Lua</a></li></ul></details><details class="l5"><summary><span class="bullet">5</span>Ігровий світ</summary><ul class="stops"><li><a href="players.html">Гравці та їхні номери</a></li><li><a href="cars.html">Машини й персонажі</a></li><li><a href="ai.html">ШІ та групи</a></li><li><a href="network.html">Мережеві об&#x27;єкти</a></li><li><a href="spawn.html">Поява і режими гри</a></li><li><a href="draw.html">Текст і мітки</a></li></ul></details><details class="l6"><summary><span class="bullet">6</span>Моделі та карти</summary><ul class="stops"><li><a href="stream-models.html">Заміна моделей машин і людей</a></li><li><a href="add-vehicles.html">Додавання нових машин</a></li><li><a href="game-files.html">Заміна файлів гри</a></li><li><a href="add-map.html">Додавання карти</a></li><li><a href="replace-map.html">Заміна всієї карти</a></li></ul></details><details class="l7"><summary><span class="bullet">7</span>Довідник</summary><ul class="stops"><li><a href="natives.html">Нативи</a></li><li><a href="own-natives.html">Нативи нашого клієнта</a></li><li><a href="natives-how.html">Як читати нативи</a></li><li><a href="server-api.html">Серверні функції</a></li><li><a href="events-ref.html">Готові події</a></li><li><a href="weapons.html">Зброя</a></li><li><a href="vehicles-list.html">Моделі транспорту</a></li><li><a href="weather.html">Погода і час</a></li><li><a href="keys.html">Клавіші</a></li><li><a href="colors.html">Коди кольорів</a></li><li><a href="links.html">Корисні посилання</a></li></ul></details><details class="l8"><summary><span class="bullet">8</span>Рецепти</summary><ul class="stops"><li><a href="commands.html">Команди чату</a></li><li><a href="blips.html">Мітки гравців</a></li><li><a href="teleport.html">Телепорт</a></li><li><a href="saves.html">Збереження і вебзапити</a></li><li><a href="speed.html">Швидкість і пам&#x27;ять</a></li></ul></details></nav><main><article><p>Якщо ти знаєш JavaScript, Python, C# чи щось схоже, цієї сторінки вистачить, щоб почати писати.</p>
+<h2 id="at-a-glance"><a href="#at-a-glance">Коротко</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Тема</th>
+<th>У Lua</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Блоки</td>
+<td><code>if x then ... end</code>, <code>for ... do ... end</code>, без фігурних дужок</td>
+</tr>
+<tr>
+<td>Крапки з комою та відступи</td>
+<td>Не потрібні й нічого не означають</td>
+</tr>
+<tr>
+<td>Коментарі</td>
+<td><code>-- рядок</code>, <code>--[[ кілька рядків ]]</code></td>
+</tr>
+<tr>
+<td>Не дорівнює</td>
+<td><code>~=</code></td>
+</tr>
+<tr>
+<td>Логіка</td>
+<td><code>and</code>, <code>or</code>, <code>not</code></td>
+</tr>
+<tr>
+<td>Склеїти рядки</td>
+<td><code>..</code></td>
+</tr>
+<tr>
+<td>Довжина</td>
+<td><code>#list</code>, <code>#text</code></td>
+</tr>
+<tr>
+<td>Немає значення</td>
+<td><code>nil</code></td>
+</tr>
+<tr>
+<td><code>+=</code>, <code>++</code></td>
+<td>Немає, пиши <code>i = i + 1</code></td>
+</tr>
+<tr>
+<td><code>continue</code></td>
+<td>Немає, використовуй <code>goto</code> або переверни умову</td>
+</tr>
+<tr>
+<td><code>switch</code></td>
+<td>Немає, використовуй <code>elseif</code> або таблицю функцій</td>
+</tr>
+<tr>
+<td>Масив, об'єкт, словник</td>
+<td>Усе це таблиця</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-trips-people-up"><a href="#what-trips-people-up">На чому спотикаються</a></h2>
+<p><strong>Змінні типово глобальні.</strong> Пиши <code>local</code> перед кожною. Глобальні змінні спільні для всіх файлів ресурсу.</p>
+<p><strong>Списки починаються з 1.</strong> <code>t[0]</code> працює, але <code>#</code> та <code>ipairs</code> його не бачать.</p>
+<p><strong><code>0</code> і <code>''</code> це істина.</strong> Хибні лише <code>nil</code> і <code>false</code>.</p>
+<p><strong><code>#</code> не любить дірок.</strong> Якщо всередині списку є <code>nil</code>, довжина непередбачувана. Видаляй через <code>table.remove</code>.</p>
+<p><strong>Ділення дає дріб.</strong> <code>6 / 2</code> це <code>3.0</code>, цілочислове ділення це <code>6 // 2</code>.</p>
+<p><strong>Присвоїти <code>nil</code> означає видалити ключ.</strong> Окремої команди для цього немає. На сервері є <a href="server-lua.html">виняток</a>.</p>
+<p><strong>Різні типи не рівні.</strong> <code>'1' == 1</code> це хиба, а порівняння через <code>&lt;</code> дасть помилку.</p>
+<h2 id="tables"><a href="#tables">Таблиці</a></h2>
+<div class="code"><pre><code><span class="kd">local</span><span class="w"> </span><span class="nv">list</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s1">'a'</span><span class="p">,</span><span class="w"> </span><span class="s1">'b'</span><span class="p">,</span><span class="w"> </span><span class="s1">'c'</span><span class="w"> </span><span class="p">}</span>
+<span class="kd">local</span><span class="w"> </span><span class="nv">map</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Niko'</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="s1">'two words'</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span>
+
+<span class="kr">for</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="nv">v</span><span class="w"> </span><span class="kr">in</span><span class="w"> </span><span class="nb">ipairs</span><span class="p">(</span><span class="nv">list</span><span class="p">)</span><span class="w"> </span><span class="kr">do</span><span class="w"> </span><span class="nb">print</span><span class="p">(</span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="nv">v</span><span class="p">)</span><span class="w"> </span><span class="kr">end</span><span class="w">      </span><span class="c1">-- по порядку</span>
+<span class="kr">for</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="nv">v</span><span class="w"> </span><span class="kr">in</span><span class="w"> </span><span class="nb">pairs</span><span class="p">(</span><span class="nv">map</span><span class="p">)</span><span class="w"> </span><span class="kr">do</span><span class="w"> </span><span class="nb">print</span><span class="p">(</span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="nv">v</span><span class="p">)</span><span class="w"> </span><span class="kr">end</span><span class="w">        </span><span class="c1">-- у будь-якому порядку</span></code></pre></div>
+<p>Таблиці передаються за посиланням. <code>==</code> порівнює посилання, а не вміст.</p>
+<h2 id="functions"><a href="#functions">Функції</a></h2>
+<div class="code"><pre><code><span class="kd">local</span><span class="w"> </span><span class="kr">function</span><span class="w"> </span><span class="nf">divide</span><span class="p">(</span><span class="nv">a</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="p">)</span>
+<span class="w">	</span><span class="kr">if</span><span class="w"> </span><span class="nv">b</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="kr">then</span><span class="w"> </span><span class="kr">return</span><span class="w"> </span><span class="kc">nil</span><span class="p">,</span><span class="w"> </span><span class="s1">'division by zero'</span><span class="w"> </span><span class="kr">end</span>
+<span class="w">	</span><span class="kr">return</span><span class="w"> </span><span class="nv">a</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nv">b</span>
+<span class="kr">end</span>
+
+<span class="kd">local</span><span class="w"> </span><span class="nv">result</span><span class="p">,</span><span class="w"> </span><span class="nv">err</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">divide</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nv">result</span><span class="p">,</span><span class="w"> </span><span class="nv">err</span><span class="p">)</span>
+
+<span class="kd">local</span><span class="w"> </span><span class="kr">function</span><span class="w"> </span><span class="nf">log</span><span class="p">(...)</span>
+<span class="w">	</span><span class="nb">print</span><span class="p">(</span><span class="nb">select</span><span class="p">(</span><span class="s1">'#'</span><span class="p">,</span><span class="w"> </span><span class="p">...),</span><span class="w"> </span><span class="p">...)</span>
+<span class="kr">end</span>
+<span class="nf">log</span><span class="p">(</span><span class="s1">'a'</span><span class="p">,</span><span class="w"> </span><span class="s1">'b'</span><span class="p">)</span></code></pre></div>
+<p>Відповідей може бути кілька. Відсутні аргументи стають <code>nil</code>, зайві відкидаються, а типових значень немає: пиши <code>count = count or 1</code>.</p>
+<p>Функції це звичайні значення із замиканнями, тож колбеки працюють звично.</p>
+<h2 id="the-conditional-operator"><a href="#the-conditional-operator">Умовний оператор</a></h2>
+<div class="code"><pre><code><span class="kd">local</span><span class="w"> </span><span class="nv">alive</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+<span class="kd">local</span><span class="w"> </span><span class="nv">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">alive</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="s1">'alive'</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s1">'dead'</span></code></pre></div>
+<p>Він не спрацює, якщо середнє значення <code>false</code> або <code>nil</code>.</p>
+<h2 id="methods-and-classes"><a href="#methods-and-classes">Методи та класи</a></h2>
+<p><code>obj:method(x)</code> це скорочення від <code>obj.method(obj, x)</code>. Класи роблять через метатаблиці:</p>
+<div class="code"><pre><code><span class="kd">local</span><span class="w"> </span><span class="nv">Account</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{}</span>
+<span class="nv">Account</span><span class="p">.</span><span class="py">__index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Account</span>
+
+<span class="kr">function</span><span class="w"> </span><span class="nc">Account</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="nv">money</span><span class="p">)</span>
+<span class="w">	</span><span class="kr">return</span><span class="w"> </span><span class="nb">setmetatable</span><span class="p">({</span><span class="w"> </span><span class="nv">money</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">money</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="nv">Account</span><span class="p">)</span>
+<span class="kr">end</span>
+
+<span class="kr">function</span><span class="w"> </span><span class="nc">Account</span><span class="p">:</span><span class="nf">pay</span><span class="p">(</span><span class="nv">sum</span><span class="p">)</span>
+<span class="w">	</span><span class="kr">if</span><span class="w"> </span><span class="nv">self</span><span class="p">.</span><span class="py">money</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nv">sum</span><span class="w"> </span><span class="kr">then</span><span class="w"> </span><span class="kr">return</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="kr">end</span>
+<span class="w">	</span><span class="nv">self</span><span class="p">.</span><span class="py">money</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">self</span><span class="p">.</span><span class="py">money</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">sum</span>
+<span class="w">	</span><span class="kr">return</span><span class="w"> </span><span class="kc">true</span>
+<span class="kr">end</span>
+
+<span class="kd">local</span><span class="w"> </span><span class="nv">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Account</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nv">a</span><span class="p">:</span><span class="nf">pay</span><span class="p">(</span><span class="mi">30</span><span class="p">),</span><span class="w"> </span><span class="nv">a</span><span class="p">.</span><span class="py">money</span><span class="p">)</span></code></pre></div>
+<p>Для більшості скриптів вистачає простої таблиці з функціями.</p>
+<h2 id="strings"><a href="#strings">Рядки</a></h2>
+<p>Замість регулярних виразів у Lua простіші шаблони: <code>%d</code> це цифра, <code>%a</code> літера, <code>%s</code> пробіл, <code>%w</code> літера або цифра. Вибору через <code>|</code> немає.</p>
+<div class="code"><pre><code><span class="kd">local</span><span class="w"> </span><span class="nv">id</span><span class="p">,</span><span class="w"> </span><span class="nv">sum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="s1">'/pay 5 200'</span><span class="p">):</span><span class="nf">match</span><span class="p">(</span><span class="s1">'^/pay%s+(%d+)%s+(%d+)$'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nv">id</span><span class="p">,</span><span class="w"> </span><span class="nv">sum</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">string.format</span><span class="p">(</span><span class="s1">'%.2f'</span><span class="p">,</span><span class="w"> </span><span class="mf">3.14159</span><span class="p">))</span></code></pre></div>
+<p><code>#</code> і <code>sub</code> рахують байти, а не літери. Не англійська літера займає два байти або більше.</p>
+<h2 id="errors"><a href="#errors">Помилки</a></h2>
+<div class="code"><pre><code><span class="kd">local</span><span class="w"> </span><span class="nv">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">err</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">pcall</span><span class="p">(</span><span class="kr">function</span><span class="p">()</span>
+<span class="w">	</span><span class="nb">error</span><span class="p">(</span><span class="s1">'something went wrong'</span><span class="p">)</span>
+<span class="kr">end</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nv">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">err</span><span class="p">)</span></code></pre></div>
+<p><code>pcall</code> замінює <code>try</code> і <code>catch</code>.</p>
+<h2 id="what-is-special-in-citizeniv"><a href="#what-is-special-in-citizeniv">Що особливого в CitizenIV</a></h2>
+<ul>
+<li><code>require</code> немає. Файли ресурсу перелічено в <a href="manifest.html">маніфесті</a>, і виконуються вони в тому ж порядку.</li>
+<li>Замість <code>async</code> та <code>await</code> є <a href="threads.html">потоки</a>: <code>CreateThread</code> і <code>Wait</code>. Це корутини, а не системні потоки.</li>
+<li>На клієнті Lua 5.3, на сервері <a href="server-lua.html">NeoLua</a>.</li>
+<li>Клієнт і сервер спілкуються через <a href="events.html">події</a>.</li>
+</ul><nav class="next" aria-label="Сусідні сторінки"><a class="l1" href="lua-functions.html"><small>Попередня сторінка</small>Функції й таблиці</a><a class="l1" href="lua-errors.html"><small>Наступна сторінка</small>Помилки та як їх шукати</a></nav></article></main><nav class="toc" aria-label="На цій сторінці"><b>На цій сторінці</b><a href="#at-a-glance">Коротко</a><a href="#what-trips-people-up">На чому спотикаються</a><a href="#tables">Таблиці</a><a href="#functions">Функції</a><a href="#the-conditional-operator">Умовний оператор</a><a href="#methods-and-classes">Методи та класи</a><a href="#strings">Рядки</a><a href="#errors">Помилки</a><a href="#what-is-special-in-citizeniv">Що особливого в CitizenIV</a></nav></div>
+<footer><div class="wrap"><p>CitizenIV: Reborn це проєкт спільноти, який живе завдяки гравцям.</p><p>Не пов'язаний із Rockstar Games і Take-Two Interactive. Grand Theft Auto це їхня торгова марка. Щоб грати, потрібна власна копія GTA IV.</p></div></footer>
+<dialog class="dlg" id="search" aria-label="Пошук"><form><input type="search" placeholder="Що шукаєш?" autocomplete="off" aria-label="Що шукаєш?"></form><div class="hits"></div></dialog>
+<script src="../assets/site-config.js"></script><script>window.L={"Copied":"Готово","Failed":"Не вийшло","No link yet. Add it in assets/site-config.js.":"Посилання ще немає. Додай його в assets/site-config.js.","MB":"МБ","Copy":"Копіювати","fractional number, for example 1.0":"дробове число, наприклад 1.0","whole number":"ціле число","true or false":"true або false","text":"текст","ped":"персонаж","car":"машина","object":"предмет","player ID":"ігровий номер гравця","model hash":"хеш моделі","unknown":"невідомо","does nothing":"нічого не робить","hidden parameters":"приховані параметри","doubtful":"сумнівна","This function is empty in GTA IV 1.0.7.0, calling it has no effect.":"У GTA IV 1.0.7.0 ця функція порожня, виклик нічого не дає.","It always returns":"Завжди повертає","Alexander Blade marked it as broken in his list. It has code, but it may do nothing useful or crash the game.":"Alexander Blade позначив її у своєму списку як непрацюючу. Код у ній є, але користі може не бути, або гра вилетить.","The game reads more parameters here than the client passes, so the last ones are lost. To pass them all, call the function directly. Number of parameters:":"Гра читає тут більше параметрів, ніж передає клієнт, тож останні губляться. Щоб передати всі, виклич функцію напряму. Кількість параметрів:","Section":"Розділ","Hash":"Хеш","Original name":"Оригінальна назва","Player ID":"Ігровий номер","Accepts IDs above 31 on servers with more than 32 slots":"Приймає номери понад 31 на серверах, де більше ніж 32 місця","Description and examples":"Опис і приклади","Found":"Знайдено","Nothing found. Try part of a name, for example car or blip.":"Нічого не знайдено. Спробуй частину назви, наприклад car або blip.","Nothing found. Try another word or a function name.":"Нічого не знайдено. Спробуй інше слово або назву функції."}</script><script src="../assets/app.js"></script></body></html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="uk" data-base="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Серверні функції | CitizenIV</title>
+<meta name="description" content="Усе, чим можуть користуватися серверні скрипти, крім самого Lua. id усюди нижче це серверний номер гравця. У події, яку надіслав клієнт, це source."><link rel="icon" href="../assets/icon.ico" sizes="any"><link rel="stylesheet" href="../assets/style.css">
+<link rel="canonical" href="https://citizeniv-reborn.github.io/uk/server-api.html"><link rel="alternate" hreflang="en" href="https://citizeniv-reborn.github.io/server-api.html"><link rel="alternate" hreflang="uk" href="https://citizeniv-reborn.github.io/uk/server-api.html"><link rel="alternate" hreflang="ru" href="https://citizeniv-reborn.github.io/ru/server-api.html"><link rel="alternate" hreflang="x-default" href="https://citizeniv-reborn.github.io/server-api.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Серверні функції | CitizenIV"><meta property="og:description" content="Усе, чим можуть користуватися серверні скрипти, крім самого Lua. id усюди нижче це серверний номер гравця. У події, яку надіслав клієнт, це source."><meta property="og:url" content="https://citizeniv-reborn.github.io/uk/server-api.html"><meta property="og:image" content="https://citizeniv-reborn.github.io/assets/logo.png">
+</head><body class="">
+<header class="bar"><div><a class="brand" href="index.html"><img src="../assets/logo.png" alt="CitizenIV" width="127" height="30"></a><a class="hide" href="what.html">Вікі</a><a class="hide" href="players64.html">150 гравців</a><a class="hide" href="natives.html">Нативи</a><a class="down" href="downloads.html">Завантаження</a><a class="hide" data-link="discord">Discord</a><button class="find" type="button">Пошук <kbd>Ctrl K</kbd></button><nav class="lang" aria-label="Мова"><a href="../server-api.html" lang="en" hreflang="en" data-lang="en" title="English">EN</a><a href="../uk/server-api.html" lang="uk" hreflang="uk" data-lang="uk" title="Українська" aria-current="true">УКР</a><a href="../ru/server-api.html" lang="ru" hreflang="ru" data-lang="ru" title="Русский">РУС</a></nav></div></header>
+<div class="sign l7"><div class="wrap head"><span class="bullet" title="Довідник">7</span><h1>Серверні функції</h1></div></div><div class="wrap wiki l7"><nav class="rail" aria-label="Сторінки вікі"><details class="l1"><summary><span class="bullet">1</span>Вивчаємо Lua</summary><ul class="stops"><li><a href="lua.html">З чого почати</a></li><li><a href="lua-basics.html">Перші кроки</a></li><li><a href="lua-logic.html">Умови та цикли</a></li><li><a href="lua-functions.html">Функції й таблиці</a></li><li><a href="lua-switch.html">Lua для програмістів</a></li><li><a href="lua-errors.html">Помилки та як їх шукати</a></li><li><a href="lua-practice.html">Практика: гра в чаті</a></li></ul></details><details class="l2"><summary><span class="bullet">2</span>Початок</summary><ul class="stops"><li><a href="what.html">Що таке CitizenIV</a></li><li><a href="install.html">Установлення клієнта</a></li><li><a href="join.html">Як зайти на сервер</a></li><li><a href="trouble.html">Помилки та рішення</a></li></ul></details><details class="l3"><summary><span class="bullet">3</span>Сервер</summary><ul class="stops"><li><a href="server-start.html">Запуск сервера</a></li><li><a href="players64.html">До 150 гравців</a></li><li><a href="config.html">citmp-server.yml</a></li><li><a href="rcon.html">Віддалена консоль (rcon)</a></li><li><a href="updates.html">Випуск оновлень клієнта</a></li><li><a href="red-rp.html">Red RP: рольовий сервер</a></li></ul></details><details class="l4"><summary><span class="bullet">4</span>Скрипти</summary><ul class="stops"><li><a href="first-resource.html">Перший ресурс</a></li><li><a href="manifest.html">Маніфест ресурсу</a></li><li><a href="threads.html">Потоки та Wait</a></li><li><a href="events.html">Події</a></li><li><a href="exports.html">Експорти</a></li><li><a href="nui.html">Інтерфейси на HTML</a></li><li><a href="server-lua.html">Особливості серверного Lua</a></li></ul></details><details class="l5"><summary><span class="bullet">5</span>Ігровий світ</summary><ul class="stops"><li><a href="players.html">Гравці та їхні номери</a></li><li><a href="cars.html">Машини й персонажі</a></li><li><a href="ai.html">ШІ та групи</a></li><li><a href="network.html">Мережеві об&#x27;єкти</a></li><li><a href="spawn.html">Поява і режими гри</a></li><li><a href="draw.html">Текст і мітки</a></li></ul></details><details class="l6"><summary><span class="bullet">6</span>Моделі та карти</summary><ul class="stops"><li><a href="stream-models.html">Заміна моделей машин і людей</a></li><li><a href="add-vehicles.html">Додавання нових машин</a></li><li><a href="game-files.html">Заміна файлів гри</a></li><li><a href="add-map.html">Додавання карти</a></li><li><a href="replace-map.html">Заміна всієї карти</a></li></ul></details><details class="l7" open><summary><span class="bullet">7</span>Довідник</summary><ul class="stops"><li><a href="natives.html">Нативи</a></li><li><a href="own-natives.html">Нативи нашого клієнта</a></li><li><a href="natives-how.html">Як читати нативи</a></li><li><a href="server-api.html" aria-current="page">Серверні функції</a></li><li><a href="events-ref.html">Готові події</a></li><li><a href="weapons.html">Зброя</a></li><li><a href="vehicles-list.html">Моделі транспорту</a></li><li><a href="weather.html">Погода і час</a></li><li><a href="keys.html">Клавіші</a></li><li><a href="colors.html">Коди кольорів</a></li><li><a href="links.html">Корисні посилання</a></li></ul></details><details class="l8"><summary><span class="bullet">8</span>Рецепти</summary><ul class="stops"><li><a href="commands.html">Команди чату</a></li><li><a href="blips.html">Мітки гравців</a></li><li><a href="teleport.html">Телепорт</a></li><li><a href="saves.html">Збереження і вебзапити</a></li><li><a href="speed.html">Швидкість і пам&#x27;ять</a></li></ul></details></nav><main><article><p>Усе, чим можуть користуватися серверні скрипти, крім самого Lua.</p>
+<h2 id="players"><a href="#players">Гравці</a></h2>
+<p><code>id</code> усюди нижче це серверний номер гравця. У події, яку надіслав клієнт, це <code>source</code>.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Функція</th>
+<th>Що повертає або робить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GetPlayers()</code></td>
+<td>Таблиця серверних номерів</td>
+</tr>
+<tr>
+<td><code>GetPlayerName(id)</code></td>
+<td>Нік або <code>nil</code>, якщо такого гравця немає</td>
+</tr>
+<tr>
+<td><code>SetPlayerName(id, name)</code></td>
+<td>Змінює нік</td>
+</tr>
+<tr>
+<td><code>GetPlayerIdentifiers(id)</code></td>
+<td>Таблиця ідентифікаторів</td>
+</tr>
+<tr>
+<td><code>GetPlayerGuid(id)</code></td>
+<td>GUID гравця</td>
+</tr>
+<tr>
+<td><code>GetPlayerPing(id)</code></td>
+<td>Пінг у мілісекундах</td>
+</tr>
+<tr>
+<td><code>GetPlayerEP(id)</code></td>
+<td>Адреса у вигляді <code>ip:port</code></td>
+</tr>
+<tr>
+<td><code>GetPlayerLastMsg(id)</code></td>
+<td>Мілісекунди від останніх даних від нього</td>
+</tr>
+<tr>
+<td><code>GetHostId()</code></td>
+<td>Номер гравця, який тримає сесію</td>
+</tr>
+<tr>
+<td><code>GetMaxPlayers()</code></td>
+<td>Кількість місць. Лише у збірці з підтримкою 150 гравців</td>
+</tr>
+<tr>
+<td><code>DropPlayer(id, reason)</code></td>
+<td>Відключає</td>
+</tr>
+<tr>
+<td><code>TempBanPlayer(id, reason)</code></td>
+<td>Відключає і блокує на певний час</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="events"><a href="#events">Події</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Функція</th>
+<th>Що робить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>source</code></td>
+<td>Не функція, а змінна: серверний номер гравця, чий клієнт надіслав поточну подію. Див. <a href="events.html#who-sent-it">хто надіслав</a></td>
+</tr>
+<tr>
+<td><code>AddEventHandler(name, f)</code></td>
+<td>Обробляє подію</td>
+</tr>
+<tr>
+<td><code>RegisterServerEvent(name)</code></td>
+<td>Дозволяє клієнтам надсилати цю подію</td>
+</tr>
+<tr>
+<td><code>TriggerEvent(name, ...)</code></td>
+<td>Викликає подію на тому самому боці, тут на сервері. Клієнти її не отримують. Повертає <code>false</code>, якщо подію скасовано</td>
+</tr>
+<tr>
+<td><code>TriggerClientEvent(name, id, ...)</code></td>
+<td>Надсилає клієнту гравця з цим серверним номером. <code>source</code> відповідає тому, хто надіслав поточну подію, <code>-1</code> це всі</td>
+</tr>
+<tr>
+<td><code>CancelEvent()</code></td>
+<td>Скасовує поточну подію</td>
+</tr>
+<tr>
+<td><code>WasEventCanceled()</code></td>
+<td>Чи скасовано останню подію</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="resources-and-the-server"><a href="#resources-and-the-server">Ресурси й сервер</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Функція</th>
+<th>Що робить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>StartResource(name)</code>, <code>StopResource(name)</code></td>
+<td>Запускає або зупиняє ресурс</td>
+</tr>
+<tr>
+<td><code>GetInvokingResource()</code></td>
+<td>Який ресурс зробив виклик</td>
+</tr>
+<tr>
+<td><code>SetGameType(text)</code></td>
+<td>Назва режиму у списку серверів</td>
+</tr>
+<tr>
+<td><code>GetInstanceId()</code></td>
+<td>Випадкове число цього запуску</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="everything-else"><a href="#everything-else">Усе інше</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Функція</th>
+<th>Що робить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SetTimeout(ms, f)</code></td>
+<td>Викликає функцію пізніше</td>
+</tr>
+<tr>
+<td><code>PerformHttpRequest(url, f, method, data, headers)</code></td>
+<td><a href="saves.html#web-requests">Вебзапит</a></td>
+</tr>
+<tr>
+<td><code>print(...)</code></td>
+<td>Пише в журнал сервера</td>
+</tr>
+<tr>
+<td><code>RconPrint(text)</code></td>
+<td>Відповідає в rcon</td>
+</tr>
+<tr>
+<td><code>RconLog(table)</code></td>
+<td>Запис для сторонніх програм, що читають журнал</td>
+</tr>
+</tbody>
+</table></div><nav class="next" aria-label="Сусідні сторінки"><a class="l7" href="natives-how.html"><small>Попередня сторінка</small>Як читати нативи</a><a class="l7" href="events-ref.html"><small>Наступна сторінка</small>Готові події</a></nav></article></main><nav class="toc" aria-label="На цій сторінці"><b>На цій сторінці</b><a href="#players">Гравці</a><a href="#events">Події</a><a href="#resources-and-the-server">Ресурси й сервер</a><a href="#everything-else">Усе інше</a></nav></div>
+<footer><div class="wrap"><p>CitizenIV: Reborn це проєкт спільноти, який живе завдяки гравцям.</p><p>Не пов'язаний із Rockstar Games і Take-Two Interactive. Grand Theft Auto це їхня торгова марка. Щоб грати, потрібна власна копія GTA IV.</p></div></footer>
+<dialog class="dlg" id="search" aria-label="Пошук"><form><input type="search" placeholder="Що шукаєш?" autocomplete="off" aria-label="Що шукаєш?"></form><div class="hits"></div></dialog>
+<script src="../assets/site-config.js"></script><script>window.L={"Copied":"Готово","Failed":"Не вийшло","No link yet. Add it in assets/site-config.js.":"Посилання ще немає. Додай його в assets/site-config.js.","MB":"МБ","Copy":"Копіювати","fractional number, for example 1.0":"дробове число, наприклад 1.0","whole number":"ціле число","true or false":"true або false","text":"текст","ped":"персонаж","car":"машина","object":"предмет","player ID":"ігровий номер гравця","model hash":"хеш моделі","unknown":"невідомо","does nothing":"нічого не робить","hidden parameters":"приховані параметри","doubtful":"сумнівна","This function is empty in GTA IV 1.0.7.0, calling it has no effect.":"У GTA IV 1.0.7.0 ця функція порожня, виклик нічого не дає.","It always returns":"Завжди повертає","Alexander Blade marked it as broken in his list. It has code, but it may do nothing useful or crash the game.":"Alexander Blade позначив її у своєму списку як непрацюючу. Код у ній є, але користі може не бути, або гра вилетить.","The game reads more parameters here than the client passes, so the last ones are lost. To pass them all, call the function directly. Number of parameters:":"Гра читає тут більше параметрів, ніж передає клієнт, тож останні губляться. Щоб передати всі, виклич функцію напряму. Кількість параметрів:","Section":"Розділ","Hash":"Хеш","Original name":"Оригінальна назва","Player ID":"Ігровий номер","Accepts IDs above 31 on servers with more than 32 slots":"Приймає номери понад 31 на серверах, де більше ніж 32 місця","Description and examples":"Опис і приклади","Found":"Знайдено","Nothing found. Try part of a name, for example car or blip.":"Нічого не знайдено. Спробуй частину назви, наприклад car або blip.","Nothing found. Try another word or a function name.":"Нічого не знайдено. Спробуй інше слово або назву функції."}</script><script src="../assets/app.js"></script></body></html>

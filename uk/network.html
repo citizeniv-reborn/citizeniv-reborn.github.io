@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="uk" data-base="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Мережеві об&#x27;єкти | CitizenIV</title>
+<meta name="description" content="Машину бачать усі, але керує нею комп&#x27;ютер лише одного гравця. Усе, що ти створюєш, отримує два номери. Локальний, який повертає CreateCar, має сенс лише на…"><link rel="icon" href="../assets/icon.ico" sizes="any"><link rel="stylesheet" href="../assets/style.css">
+<link rel="canonical" href="https://citizeniv-reborn.github.io/uk/network.html"><link rel="alternate" hreflang="en" href="https://citizeniv-reborn.github.io/network.html"><link rel="alternate" hreflang="uk" href="https://citizeniv-reborn.github.io/uk/network.html"><link rel="alternate" hreflang="ru" href="https://citizeniv-reborn.github.io/ru/network.html"><link rel="alternate" hreflang="x-default" href="https://citizeniv-reborn.github.io/network.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Мережеві об&#x27;єкти | CitizenIV"><meta property="og:description" content="Машину бачать усі, але керує нею комп&#x27;ютер лише одного гравця. Усе, що ти створюєш, отримує два номери. Локальний, який повертає CreateCar, має сенс лише на…"><meta property="og:url" content="https://citizeniv-reborn.github.io/uk/network.html"><meta property="og:image" content="https://citizeniv-reborn.github.io/assets/logo.png">
+</head><body class="">
+<header class="bar"><div><a class="brand" href="index.html"><img src="../assets/logo.png" alt="CitizenIV" width="127" height="30"></a><a class="hide" href="what.html">Вікі</a><a class="hide" href="players64.html">150 гравців</a><a class="hide" href="natives.html">Нативи</a><a class="down" href="downloads.html">Завантаження</a><a class="hide" data-link="discord">Discord</a><button class="find" type="button">Пошук <kbd>Ctrl K</kbd></button><nav class="lang" aria-label="Мова"><a href="../network.html" lang="en" hreflang="en" data-lang="en" title="English">EN</a><a href="../uk/network.html" lang="uk" hreflang="uk" data-lang="uk" title="Українська" aria-current="true">УКР</a><a href="../ru/network.html" lang="ru" hreflang="ru" data-lang="ru" title="Русский">РУС</a></nav></div></header>
+<div class="sign l5"><div class="wrap head"><span class="bullet" title="Ігровий світ">5</span><h1>Мережеві об&#x27;єкти</h1></div></div><div class="wrap wiki l5"><nav class="rail" aria-label="Сторінки вікі"><details class="l1"><summary><span class="bullet">1</span>Вивчаємо Lua</summary><ul class="stops"><li><a href="lua.html">З чого почати</a></li><li><a href="lua-basics.html">Перші кроки</a></li><li><a href="lua-logic.html">Умови та цикли</a></li><li><a href="lua-functions.html">Функції й таблиці</a></li><li><a href="lua-switch.html">Lua для програмістів</a></li><li><a href="lua-errors.html">Помилки та як їх шукати</a></li><li><a href="lua-practice.html">Практика: гра в чаті</a></li></ul></details><details class="l2"><summary><span class="bullet">2</span>Початок</summary><ul class="stops"><li><a href="what.html">Що таке CitizenIV</a></li><li><a href="install.html">Установлення клієнта</a></li><li><a href="join.html">Як зайти на сервер</a></li><li><a href="trouble.html">Помилки та рішення</a></li></ul></details><details class="l3"><summary><span class="bullet">3</span>Сервер</summary><ul class="stops"><li><a href="server-start.html">Запуск сервера</a></li><li><a href="players64.html">До 150 гравців</a></li><li><a href="config.html">citmp-server.yml</a></li><li><a href="rcon.html">Віддалена консоль (rcon)</a></li><li><a href="updates.html">Випуск оновлень клієнта</a></li><li><a href="red-rp.html">Red RP: рольовий сервер</a></li></ul></details><details class="l4"><summary><span class="bullet">4</span>Скрипти</summary><ul class="stops"><li><a href="first-resource.html">Перший ресурс</a></li><li><a href="manifest.html">Маніфест ресурсу</a></li><li><a href="threads.html">Потоки та Wait</a></li><li><a href="events.html">Події</a></li><li><a href="exports.html">Експорти</a></li><li><a href="nui.html">Інтерфейси на HTML</a></li><li><a href="server-lua.html">Особливості серверного Lua</a></li></ul></details><details class="l5" open><summary><span class="bullet">5</span>Ігровий світ</summary><ul class="stops"><li><a href="players.html">Гравці та їхні номери</a></li><li><a href="cars.html">Машини й персонажі</a></li><li><a href="ai.html">ШІ та групи</a></li><li><a href="network.html" aria-current="page">Мережеві об&#x27;єкти</a></li><li><a href="spawn.html">Поява і режими гри</a></li><li><a href="draw.html">Текст і мітки</a></li></ul></details><details class="l6"><summary><span class="bullet">6</span>Моделі та карти</summary><ul class="stops"><li><a href="stream-models.html">Заміна моделей машин і людей</a></li><li><a href="add-vehicles.html">Додавання нових машин</a></li><li><a href="game-files.html">Заміна файлів гри</a></li><li><a href="add-map.html">Додавання карти</a></li><li><a href="replace-map.html">Заміна всієї карти</a></li></ul></details><details class="l7"><summary><span class="bullet">7</span>Довідник</summary><ul class="stops"><li><a href="natives.html">Нативи</a></li><li><a href="own-natives.html">Нативи нашого клієнта</a></li><li><a href="natives-how.html">Як читати нативи</a></li><li><a href="server-api.html">Серверні функції</a></li><li><a href="events-ref.html">Готові події</a></li><li><a href="weapons.html">Зброя</a></li><li><a href="vehicles-list.html">Моделі транспорту</a></li><li><a href="weather.html">Погода і час</a></li><li><a href="keys.html">Клавіші</a></li><li><a href="colors.html">Коди кольорів</a></li><li><a href="links.html">Корисні посилання</a></li></ul></details><details class="l8"><summary><span class="bullet">8</span>Рецепти</summary><ul class="stops"><li><a href="commands.html">Команди чату</a></li><li><a href="blips.html">Мітки гравців</a></li><li><a href="teleport.html">Телепорт</a></li><li><a href="saves.html">Збереження і вебзапити</a></li><li><a href="speed.html">Швидкість і пам&#x27;ять</a></li></ul></details></nav><main><article><p>Машину бачать усі, але керує нею комп'ютер лише одного гравця.</p>
+<h2 id="local-and-network-ids"><a href="#local-and-network-ids">Локальні й мережеві номери</a></h2>
+<p>Усе, що ти створюєш, отримує два номери. Локальний, який повертає <code>CreateCar</code>, має сенс лише на твоєму комп'ютері. Мережевий однаковий для всіх. У подіях надсилай мережевий:</p>
+<div class="code"><pre><code><span class="c1">-- перший гравець</span>
+<span class="kd">local</span><span class="w"> </span><span class="nv">net</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">GetNetworkIdFromVehicle</span><span class="p">(</span><span class="nv">car</span><span class="p">)</span>
+<span class="nf">TriggerServerEvent</span><span class="p">(</span><span class="s1">'garage:lock'</span><span class="p">,</span><span class="w"> </span><span class="nv">net</span><span class="p">)</span>
+
+<span class="c1">-- решта</span>
+<span class="nf">RegisterNetEvent</span><span class="p">(</span><span class="s1">'garage:lock'</span><span class="p">)</span>
+<span class="nf">AddEventHandler</span><span class="p">(</span><span class="s1">'garage:lock'</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">net</span><span class="p">)</span>
+<span class="w">	</span><span class="kr">if</span><span class="w"> </span><span class="nf">DoesVehicleExistWithNetworkId</span><span class="p">(</span><span class="nv">net</span><span class="p">)</span><span class="w"> </span><span class="kr">then</span>
+<span class="w">		</span><span class="nf">LockCarDoors</span><span class="p">(</span><span class="nf">GetVehicleFromNetworkId</span><span class="p">(</span><span class="nv">net</span><span class="p">),</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span>
+<span class="w">	</span><span class="kr">end</span>
+<span class="kr">end</span><span class="p">)</span></code></pre></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Що</th>
+<th>У мережевий номер</th>
+<th>Назад</th>
+<th>Чи існує тут</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Машина</td>
+<td><code>GetNetworkIdFromVehicle</code></td>
+<td><code>GetVehicleFromNetworkId</code></td>
+<td><code>DoesVehicleExistWithNetworkId</code></td>
+</tr>
+<tr>
+<td>Персонаж</td>
+<td><code>GetNetworkIdFromPed</code></td>
+<td><code>GetPedFromNetworkId</code></td>
+<td><code>DoesPedExistWithNetworkId</code></td>
+</tr>
+<tr>
+<td>Предмет</td>
+<td><code>GetNetworkIdFromObject</code></td>
+<td><code>GetObjectFromNetworkId</code></td>
+<td><code>DoesObjectExistWithNetworkId</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="control"><a href="#control">Керування</a></h2>
+<p>Змінювати об'єкт може лише той гравець, який керує його мережевим номером. Спершу це той, хто його створив. Якщо змінити чужу машину, зміна не подіє або відкотиться. Попроси керування:</p>
+<div class="code"><pre><code><span class="kd">local</span><span class="w"> </span><span class="kr">function</span><span class="w"> </span><span class="nf">takeControl</span><span class="p">(</span><span class="nv">net</span><span class="p">)</span>
+<span class="w">	</span><span class="kr">for</span><span class="w"> </span><span class="nv">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">50</span><span class="w"> </span><span class="kr">do</span>
+<span class="w">		</span><span class="kr">if</span><span class="w"> </span><span class="nf">HasControlOfNetworkId</span><span class="p">(</span><span class="nv">net</span><span class="p">)</span><span class="w"> </span><span class="kr">then</span><span class="w"> </span><span class="kr">return</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="kr">end</span>
+<span class="w">		</span><span class="nf">RequestControlOfNetworkId</span><span class="p">(</span><span class="nv">net</span><span class="p">)</span>
+<span class="w">		</span><span class="nf">Wait</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span>
+<span class="w">	</span><span class="kr">end</span>
+<span class="w">	</span><span class="kr">return</span><span class="w"> </span><span class="kc">false</span>
+<span class="kr">end</span></code></pre></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Функція</th>
+<th>Що робить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RequestControlOfNetworkId(net)</code></td>
+<td>Намагається отримати керування, повертає, чи вдалося</td>
+</tr>
+<tr>
+<td><code>HasControlOfNetworkId(net)</code></td>
+<td>Чи керуєш ним ти</td>
+</tr>
+<tr>
+<td><code>DoesPlayerHaveControlOfNetworkId(player, net)</code></td>
+<td>Чи керує ним цей гравець</td>
+</tr>
+<tr>
+<td><code>SetNetworkIdCanMigrate(net, set)</code></td>
+<td>Чи може керування перейти до іншого гравця</td>
+</tr>
+<tr>
+<td><code>SetNetworkIdExistsOnAllMachines(net, set)</code></td>
+<td>Чи існує він для всіх гравців</td>
+</tr>
+<tr>
+<td><code>SetNetworkIdStopCloning(net, true)</code></td>
+<td>Припиняє синхронізацію. Об'єкт лишається тільки в того, хто керував ним останнім, і мережеві функції для нього більше не працюють</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition warning">
+<p class="admonition-title">SetNetworkIdCanMigrate(net, false)</p>
+<p>Керування назавжди лишається в останнього власника, і <code>RequestControlOfNetworkId</code> перестає діяти. Інший гравець за кермом не зможе вести таку машину.</p>
+</div>
+<h2 id="limits-of-the-game"><a href="#limits-of-the-game">Межі гри</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Що</th>
+<th>Скільки</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Машин у світі одночасно</td>
+<td>140</td>
+</tr>
+<tr>
+<td>Предметів у світі одночасно</td>
+<td>1300, разом із тими, що на карті</td>
+</tr>
+<tr>
+<td>Мережевих об'єктів одного гравця</td>
+<td>200, разом із трафіком, яким він керує</td>
+</tr>
+<tr>
+<td>Створених речей, за якими може стежити один ресурс</td>
+<td>256</td>
+</tr>
+</tbody>
+</table></div>
+<p>Остання межа спричиняє відомий баг. Нова машина чи людина заморожена, поки під нею не завантажиться земля, а розморожує гра лише те, що є у списку ресурсу. Коли список повний, усе нове <strong>висить у повітрі</strong>. Речі, що зникли самі, можуть лишатися у списку, тож за довгу гру він заповнюється, навіть якщо одночасно їх небагато.</p>
+<p>Що допомагає:</p>
+<ul>
+<li>створювати через <code>exports.fix:SpawnCar</code>, <code>SpawnPed</code> і <code>SpawnObject</code>. Робота ділиться між ресурсами <code>entity1</code>, <code>entity2</code>..., і в кожного свій список;</li>
+<li>видаляти непотрібне через <code>DeleteCar</code>, <code>DeleteChar</code> і <code>DeleteObject</code>;</li>
+<li>перезапуск ресурсу очищує його список.</li>
+</ul>
+<h2 id="damage"><a href="#damage">Шкода</a></h2>
+<p>GTA IV губить частину шкоди між гравцями. Ресурс <code>fix</code> помічає влучання в того, хто стріляв, і повідомляє про нього через сервер.</p><nav class="next" aria-label="Сусідні сторінки"><a class="l5" href="ai.html"><small>Попередня сторінка</small>ШІ та групи</a><a class="l5" href="spawn.html"><small>Наступна сторінка</small>Поява і режими гри</a></nav></article></main><nav class="toc" aria-label="На цій сторінці"><b>На цій сторінці</b><a href="#local-and-network-ids">Локальні й мережеві номери</a><a href="#control">Керування</a><a href="#limits-of-the-game">Межі гри</a><a href="#damage">Шкода</a></nav></div>
+<footer><div class="wrap"><p>CitizenIV: Reborn це проєкт спільноти, який живе завдяки гравцям.</p><p>Не пов'язаний із Rockstar Games і Take-Two Interactive. Grand Theft Auto це їхня торгова марка. Щоб грати, потрібна власна копія GTA IV.</p></div></footer>
+<dialog class="dlg" id="search" aria-label="Пошук"><form><input type="search" placeholder="Що шукаєш?" autocomplete="off" aria-label="Що шукаєш?"></form><div class="hits"></div></dialog>
+<script src="../assets/site-config.js"></script><script>window.L={"Copied":"Готово","Failed":"Не вийшло","No link yet. Add it in assets/site-config.js.":"Посилання ще немає. Додай його в assets/site-config.js.","MB":"МБ","Copy":"Копіювати","fractional number, for example 1.0":"дробове число, наприклад 1.0","whole number":"ціле число","true or false":"true або false","text":"текст","ped":"персонаж","car":"машина","object":"предмет","player ID":"ігровий номер гравця","model hash":"хеш моделі","unknown":"невідомо","does nothing":"нічого не робить","hidden parameters":"приховані параметри","doubtful":"сумнівна","This function is empty in GTA IV 1.0.7.0, calling it has no effect.":"У GTA IV 1.0.7.0 ця функція порожня, виклик нічого не дає.","It always returns":"Завжди повертає","Alexander Blade marked it as broken in his list. It has code, but it may do nothing useful or crash the game.":"Alexander Blade позначив її у своєму списку як непрацюючу. Код у ній є, але користі може не бути, або гра вилетить.","The game reads more parameters here than the client passes, so the last ones are lost. To pass them all, call the function directly. Number of parameters:":"Гра читає тут більше параметрів, ніж передає клієнт, тож останні губляться. Щоб передати всі, виклич функцію напряму. Кількість параметрів:","Section":"Розділ","Hash":"Хеш","Original name":"Оригінальна назва","Player ID":"Ігровий номер","Accepts IDs above 31 on servers with more than 32 slots":"Приймає номери понад 31 на серверах, де більше ніж 32 місця","Description and examples":"Опис і приклади","Found":"Знайдено","Nothing found. Try part of a name, for example car or blip.":"Нічого не знайдено. Спробуй частину назви, наприклад car або blip.","Nothing found. Try another word or a function name.":"Нічого не знайдено. Спробуй інше слово або назву функції."}</script><script src="../assets/app.js"></script></body></html>
