@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru" data-base="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lua для программистов | CitizenIV</title>
+<meta name="description" content="Если ты знаешь JavaScript, Python, C# или что-то похожее, этой страницы хватит, чтобы начать писать. Переменные по умолчанию глобальные. Пиши local перед…"><link rel="icon" href="../assets/icon.ico" sizes="any"><link rel="stylesheet" href="../assets/style.css">
+<link rel="canonical" href="https://citizeniv-reborn.github.io/ru/lua-switch.html"><link rel="alternate" hreflang="en" href="https://citizeniv-reborn.github.io/lua-switch.html"><link rel="alternate" hreflang="uk" href="https://citizeniv-reborn.github.io/uk/lua-switch.html"><link rel="alternate" hreflang="ru" href="https://citizeniv-reborn.github.io/ru/lua-switch.html"><link rel="alternate" hreflang="x-default" href="https://citizeniv-reborn.github.io/lua-switch.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Lua для программистов | CitizenIV"><meta property="og:description" content="Если ты знаешь JavaScript, Python, C# или что-то похожее, этой страницы хватит, чтобы начать писать. Переменные по умолчанию глобальные. Пиши local перед…"><meta property="og:url" content="https://citizeniv-reborn.github.io/ru/lua-switch.html"><meta property="og:image" content="https://citizeniv-reborn.github.io/assets/logo.png">
+</head><body class="">
+<header class="bar"><div><a class="brand" href="index.html"><img src="../assets/logo.png" alt="CitizenIV" width="127" height="30"></a><a class="hide" href="what.html">Вики</a><a class="hide" href="players64.html">150 игроков</a><a class="hide" href="natives.html">Нативы</a><a class="down" href="downloads.html">Загрузки</a><a class="hide" data-link="discord">Discord</a><button class="find" type="button">Поиск <kbd>Ctrl K</kbd></button><nav class="lang" aria-label="Язык"><a href="../lua-switch.html" lang="en" hreflang="en" data-lang="en" title="English">EN</a><a href="../uk/lua-switch.html" lang="uk" hreflang="uk" data-lang="uk" title="Українська">УКР</a><a href="../ru/lua-switch.html" lang="ru" hreflang="ru" data-lang="ru" title="Русский" aria-current="true">РУС</a></nav></div></header>
+<div class="sign l1"><div class="wrap head"><span class="bullet" title="Изучаем Lua">1</span><h1>Lua для программистов</h1></div></div><div class="wrap wiki l1"><nav class="rail" aria-label="Страницы вики"><details class="l1" open><summary><span class="bullet">1</span>Изучаем Lua</summary><ul class="stops"><li><a href="lua.html">С чего начать</a></li><li><a href="lua-basics.html">Первые шаги</a></li><li><a href="lua-logic.html">Условия и циклы</a></li><li><a href="lua-functions.html">Функции и таблицы</a></li><li><a href="lua-switch.html" aria-current="page">Lua для программистов</a></li><li><a href="lua-errors.html">Ошибки и как их искать</a></li><li><a href="lua-practice.html">Практика: игра в чате</a></li></ul></details><details class="l2"><summary><span class="bullet">2</span>Начало</summary><ul class="stops"><li><a href="what.html">Что такое CitizenIV</a></li><li><a href="install.html">Установка клиента</a></li><li><a href="join.html">Как зайти на сервер</a></li><li><a href="trouble.html">Ошибки и решения</a></li></ul></details><details class="l3"><summary><span class="bullet">3</span>Сервер</summary><ul class="stops"><li><a href="server-start.html">Запуск сервера</a></li><li><a href="players64.html">До 150 игроков</a></li><li><a href="config.html">citmp-server.yml</a></li><li><a href="rcon.html">Удалённая консоль (rcon)</a></li><li><a href="updates.html">Выпуск обновлений клиента</a></li><li><a href="red-rp.html">Red RP: ролевой сервер</a></li></ul></details><details class="l4"><summary><span class="bullet">4</span>Скрипты</summary><ul class="stops"><li><a href="first-resource.html">Первый ресурс</a></li><li><a href="manifest.html">Манифест ресурса</a></li><li><a href="threads.html">Потоки и Wait</a></li><li><a href="events.html">События</a></li><li><a href="exports.html">Экспорты</a></li><li><a href="nui.html">Интерфейсы на HTML</a></li><li><a href="server-lua.html">Особенности серверного Lua</a></li></ul></details><details class="l5"><summary><span class="bullet">5</span>Игровой мир</summary><ul class="stops"><li><a href="players.html">Игроки и их номера</a></li><li><a href="cars.html">Машины и персонажи</a></li><li><a href="ai.html">ИИ и группы</a></li><li><a href="network.html">Сетевые объекты</a></li><li><a href="spawn.html">Появление и режимы игры</a></li><li><a href="draw.html">Текст и метки</a></li></ul></details><details class="l6"><summary><span class="bullet">6</span>Модели и карты</summary><ul class="stops"><li><a href="stream-models.html">Замена моделей машин и людей</a></li><li><a href="add-vehicles.html">Добавление новых машин</a></li><li><a href="game-files.html">Замена файлов игры</a></li><li><a href="add-map.html">Добавление карты</a></li><li><a href="replace-map.html">Замена всей карты</a></li></ul></details><details class="l7"><summary><span class="bullet">7</span>Справочник</summary><ul class="stops"><li><a href="natives.html">Нативы</a></li><li><a href="own-natives.html">Нативы нашего клиента</a></li><li><a href="natives-how.html">Как читать нативы</a></li><li><a href="server-api.html">Серверные функции</a></li><li><a href="events-ref.html">Готовые события</a></li><li><a href="weapons.html">Оружие</a></li><li><a href="vehicles-list.html">Модели транспорта</a></li><li><a href="weather.html">Погода и время</a></li><li><a href="keys.html">Клавиши</a></li><li><a href="colors.html">Коды цветов</a></li><li><a href="links.html">Полезные ссылки</a></li></ul></details><details class="l8"><summary><span class="bullet">8</span>Рецепты</summary><ul class="stops"><li><a href="commands.html">Команды чата</a></li><li><a href="blips.html">Метки игроков</a></li><li><a href="teleport.html">Телепорт</a></li><li><a href="saves.html">Сохранения и веб-запросы</a></li><li><a href="speed.html">Скорость и память</a></li></ul></details></nav><main><article><p>Если ты знаешь JavaScript, Python, C# или что-то похожее, этой страницы хватит, чтобы начать писать.</p>
+<h2 id="at-a-glance"><a href="#at-a-glance">Коротко</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Тема</th>
+<th>В Lua</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Блоки</td>
+<td><code>if x then ... end</code>, <code>for ... do ... end</code>, без фигурных скобок</td>
+</tr>
+<tr>
+<td>Точки с запятой и отступы</td>
+<td>Не нужны и ничего не значат</td>
+</tr>
+<tr>
+<td>Комментарии</td>
+<td><code>-- строка</code>, <code>--[[ несколько строк ]]</code></td>
+</tr>
+<tr>
+<td>Не равно</td>
+<td><code>~=</code></td>
+</tr>
+<tr>
+<td>Логика</td>
+<td><code>and</code>, <code>or</code>, <code>not</code></td>
+</tr>
+<tr>
+<td>Склеить строки</td>
+<td><code>..</code></td>
+</tr>
+<tr>
+<td>Длина</td>
+<td><code>#list</code>, <code>#text</code></td>
+</tr>
+<tr>
+<td>Нет значения</td>
+<td><code>nil</code></td>
+</tr>
+<tr>
+<td><code>+=</code>, <code>++</code></td>
+<td>Нет, пиши <code>i = i + 1</code></td>
+</tr>
+<tr>
+<td><code>continue</code></td>
+<td>Нет, используй <code>goto</code> или переверни условие</td>
+</tr>
+<tr>
+<td><code>switch</code></td>
+<td>Нет, используй <code>elseif</code> или таблицу функций</td>
+</tr>
+<tr>
+<td>Массив, объект, словарь</td>
+<td>Всё это таблица</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-trips-people-up"><a href="#what-trips-people-up">На чём спотыкаются</a></h2>
+<p><strong>Переменные по умолчанию глобальные.</strong> Пиши <code>local</code> перед каждой. Глобальные переменные общие для всех файлов ресурса.</p>
+<p><strong>Списки начинаются с 1.</strong> <code>t[0]</code> работает, но <code>#</code> и <code>ipairs</code> его не видят.</p>
+<p><strong><code>0</code> и <code>''</code> это истина.</strong> Ложны только <code>nil</code> и <code>false</code>.</p>
+<p><strong><code>#</code> не любит дыр.</strong> Если внутри списка есть <code>nil</code>, длина непредсказуема. Удаляй через <code>table.remove</code>.</p>
+<p><strong>Деление даёт дробь.</strong> <code>6 / 2</code> это <code>3.0</code>, целочисленное деление это <code>6 // 2</code>.</p>
+<p><strong>Присвоить <code>nil</code> значит удалить ключ.</strong> Отдельной команды для этого нет. На сервере есть <a href="server-lua.html">исключение</a>.</p>
+<p><strong>Разные типы не равны.</strong> <code>'1' == 1</code> это ложь, а сравнение через <code>&lt;</code> вызовет ошибку.</p>
+<h2 id="tables"><a href="#tables">Таблицы</a></h2>
+<div class="code"><pre><code><span class="kd">local</span><span class="w"> </span><span class="nv">list</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s1">'a'</span><span class="p">,</span><span class="w"> </span><span class="s1">'b'</span><span class="p">,</span><span class="w"> </span><span class="s1">'c'</span><span class="w"> </span><span class="p">}</span>
+<span class="kd">local</span><span class="w"> </span><span class="nv">map</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Niko'</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="s1">'two words'</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span>
+
+<span class="kr">for</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="nv">v</span><span class="w"> </span><span class="kr">in</span><span class="w"> </span><span class="nb">ipairs</span><span class="p">(</span><span class="nv">list</span><span class="p">)</span><span class="w"> </span><span class="kr">do</span><span class="w"> </span><span class="nb">print</span><span class="p">(</span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="nv">v</span><span class="p">)</span><span class="w"> </span><span class="kr">end</span><span class="w">      </span><span class="c1">-- по порядку</span>
+<span class="kr">for</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="nv">v</span><span class="w"> </span><span class="kr">in</span><span class="w"> </span><span class="nb">pairs</span><span class="p">(</span><span class="nv">map</span><span class="p">)</span><span class="w"> </span><span class="kr">do</span><span class="w"> </span><span class="nb">print</span><span class="p">(</span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="nv">v</span><span class="p">)</span><span class="w"> </span><span class="kr">end</span><span class="w">        </span><span class="c1">-- в любом порядке</span></code></pre></div>
+<p>Таблицы передаются по ссылке. <code>==</code> сравнивает ссылки, а не содержимое.</p>
+<h2 id="functions"><a href="#functions">Функции</a></h2>
+<div class="code"><pre><code><span class="kd">local</span><span class="w"> </span><span class="kr">function</span><span class="w"> </span><span class="nf">divide</span><span class="p">(</span><span class="nv">a</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="p">)</span>
+<span class="w">	</span><span class="kr">if</span><span class="w"> </span><span class="nv">b</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="kr">then</span><span class="w"> </span><span class="kr">return</span><span class="w"> </span><span class="kc">nil</span><span class="p">,</span><span class="w"> </span><span class="s1">'division by zero'</span><span class="w"> </span><span class="kr">end</span>
+<span class="w">	</span><span class="kr">return</span><span class="w"> </span><span class="nv">a</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nv">b</span>
+<span class="kr">end</span>
+
+<span class="kd">local</span><span class="w"> </span><span class="nv">result</span><span class="p">,</span><span class="w"> </span><span class="nv">err</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">divide</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nv">result</span><span class="p">,</span><span class="w"> </span><span class="nv">err</span><span class="p">)</span>
+
+<span class="kd">local</span><span class="w"> </span><span class="kr">function</span><span class="w"> </span><span class="nf">log</span><span class="p">(...)</span>
+<span class="w">	</span><span class="nb">print</span><span class="p">(</span><span class="nb">select</span><span class="p">(</span><span class="s1">'#'</span><span class="p">,</span><span class="w"> </span><span class="p">...),</span><span class="w"> </span><span class="p">...)</span>
+<span class="kr">end</span>
+<span class="nf">log</span><span class="p">(</span><span class="s1">'a'</span><span class="p">,</span><span class="w"> </span><span class="s1">'b'</span><span class="p">)</span></code></pre></div>
+<p>Ответов может быть несколько. Недостающие аргументы становятся <code>nil</code>, лишние отбрасываются, а значений по умолчанию нет: пиши <code>count = count or 1</code>.</p>
+<p>Функции это обычные значения с замыканиями, поэтому колбэки работают привычно.</p>
+<h2 id="the-conditional-operator"><a href="#the-conditional-operator">Условный оператор</a></h2>
+<div class="code"><pre><code><span class="kd">local</span><span class="w"> </span><span class="nv">alive</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+<span class="kd">local</span><span class="w"> </span><span class="nv">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">alive</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="s1">'alive'</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s1">'dead'</span></code></pre></div>
+<p>Он не сработает, если среднее значение <code>false</code> или <code>nil</code>.</p>
+<h2 id="methods-and-classes"><a href="#methods-and-classes">Методы и классы</a></h2>
+<p><code>obj:method(x)</code> это сокращение от <code>obj.method(obj, x)</code>. Классы делают через метатаблицы:</p>
+<div class="code"><pre><code><span class="kd">local</span><span class="w"> </span><span class="nv">Account</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{}</span>
+<span class="nv">Account</span><span class="p">.</span><span class="py">__index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Account</span>
+
+<span class="kr">function</span><span class="w"> </span><span class="nc">Account</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="nv">money</span><span class="p">)</span>
+<span class="w">	</span><span class="kr">return</span><span class="w"> </span><span class="nb">setmetatable</span><span class="p">({</span><span class="w"> </span><span class="nv">money</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">money</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="nv">Account</span><span class="p">)</span>
+<span class="kr">end</span>
+
+<span class="kr">function</span><span class="w"> </span><span class="nc">Account</span><span class="p">:</span><span class="nf">pay</span><span class="p">(</span><span class="nv">sum</span><span class="p">)</span>
+<span class="w">	</span><span class="kr">if</span><span class="w"> </span><span class="nv">self</span><span class="p">.</span><span class="py">money</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nv">sum</span><span class="w"> </span><span class="kr">then</span><span class="w"> </span><span class="kr">return</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="kr">end</span>
+<span class="w">	</span><span class="nv">self</span><span class="p">.</span><span class="py">money</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">self</span><span class="p">.</span><span class="py">money</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">sum</span>
+<span class="w">	</span><span class="kr">return</span><span class="w"> </span><span class="kc">true</span>
+<span class="kr">end</span>
+
+<span class="kd">local</span><span class="w"> </span><span class="nv">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Account</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nv">a</span><span class="p">:</span><span class="nf">pay</span><span class="p">(</span><span class="mi">30</span><span class="p">),</span><span class="w"> </span><span class="nv">a</span><span class="p">.</span><span class="py">money</span><span class="p">)</span></code></pre></div>
+<p>Для большинства скриптов хватает простой таблицы с функциями.</p>
+<h2 id="strings"><a href="#strings">Строки</a></h2>
+<p>Вместо регулярных выражений в Lua шаблоны попроще: <code>%d</code> это цифра, <code>%a</code> буква, <code>%s</code> пробел, <code>%w</code> буква или цифра. Выбора через <code>|</code> нет.</p>
+<div class="code"><pre><code><span class="kd">local</span><span class="w"> </span><span class="nv">id</span><span class="p">,</span><span class="w"> </span><span class="nv">sum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="s1">'/pay 5 200'</span><span class="p">):</span><span class="nf">match</span><span class="p">(</span><span class="s1">'^/pay%s+(%d+)%s+(%d+)$'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nv">id</span><span class="p">,</span><span class="w"> </span><span class="nv">sum</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">string.format</span><span class="p">(</span><span class="s1">'%.2f'</span><span class="p">,</span><span class="w"> </span><span class="mf">3.14159</span><span class="p">))</span></code></pre></div>
+<p><code>#</code> и <code>sub</code> считают байты, а не буквы. Неанглийская буква занимает два байта или больше.</p>
+<h2 id="errors"><a href="#errors">Ошибки</a></h2>
+<div class="code"><pre><code><span class="kd">local</span><span class="w"> </span><span class="nv">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">err</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">pcall</span><span class="p">(</span><span class="kr">function</span><span class="p">()</span>
+<span class="w">	</span><span class="nb">error</span><span class="p">(</span><span class="s1">'something went wrong'</span><span class="p">)</span>
+<span class="kr">end</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nv">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">err</span><span class="p">)</span></code></pre></div>
+<p><code>pcall</code> заменяет <code>try</code> и <code>catch</code>.</p>
+<h2 id="what-is-special-in-citizeniv"><a href="#what-is-special-in-citizeniv">Что особенного в CitizenIV</a></h2>
+<ul>
+<li><code>require</code> нет. Файлы ресурса перечислены в <a href="manifest.html">манифесте</a> и выполняются в том же порядке.</li>
+<li>Вместо <code>async</code> и <code>await</code> есть <a href="threads.html">потоки</a>: <code>CreateThread</code> и <code>Wait</code>. Это корутины, а не системные потоки.</li>
+<li>На клиенте Lua 5.3, на сервере <a href="server-lua.html">NeoLua</a>.</li>
+<li>Клиент и сервер общаются через <a href="events.html">события</a>.</li>
+</ul><nav class="next" aria-label="Соседние страницы"><a class="l1" href="lua-functions.html"><small>Предыдущая страница</small>Функции и таблицы</a><a class="l1" href="lua-errors.html"><small>Следующая страница</small>Ошибки и как их искать</a></nav></article></main><nav class="toc" aria-label="На этой странице"><b>На этой странице</b><a href="#at-a-glance">Коротко</a><a href="#what-trips-people-up">На чём спотыкаются</a><a href="#tables">Таблицы</a><a href="#functions">Функции</a><a href="#the-conditional-operator">Условный оператор</a><a href="#methods-and-classes">Методы и классы</a><a href="#strings">Строки</a><a href="#errors">Ошибки</a><a href="#what-is-special-in-citizeniv">Что особенного в CitizenIV</a></nav></div>
+<footer><div class="wrap"><p>CitizenIV: Reborn это проект сообщества, который живёт благодаря игрокам.</p><p>Не связан с Rockstar Games и Take-Two Interactive. Grand Theft Auto это их торговая марка. Чтобы играть, нужна своя копия GTA IV.</p></div></footer>
+<dialog class="dlg" id="search" aria-label="Поиск"><form><input type="search" placeholder="Что ищешь?" autocomplete="off" aria-label="Что ищешь?"></form><div class="hits"></div></dialog>
+<script src="../assets/site-config.js"></script><script>window.L={"Copied":"Готово","Failed":"Не вышло","No link yet. Add it in assets/site-config.js.":"Ссылки пока нет. Добавь её в assets/site-config.js.","MB":"МБ","Copy":"Копировать","fractional number, for example 1.0":"дробное число, например 1.0","whole number":"целое число","true or false":"true или false","text":"текст","ped":"персонаж","car":"машина","object":"предмет","player ID":"игровой номер игрока","model hash":"хеш модели","unknown":"неизвестно","does nothing":"ничего не делает","hidden parameters":"скрытые параметры","doubtful":"сомнительная","This function is empty in GTA IV 1.0.7.0, calling it has no effect.":"В GTA IV 1.0.7.0 эта функция пустая, вызов ничего не даёт.","It always returns":"Всегда возвращает","Alexander Blade marked it as broken in his list. It has code, but it may do nothing useful or crash the game.":"Alexander Blade отметил её в своём списке как нерабочую. Код в ней есть, но толку может не быть, или игра вылетит.","The game reads more parameters here than the client passes, so the last ones are lost. To pass them all, call the function directly. Number of parameters:":"Игра читает здесь больше параметров, чем передаёт клиент, поэтому последние теряются. Чтобы передать все, вызови функцию напрямую. Число параметров:","Section":"Раздел","Hash":"Хеш","Original name":"Оригинальное имя","Player ID":"Игровой номер","Accepts IDs above 31 on servers with more than 32 slots":"Принимает номера выше 31 на серверах, где больше 32 мест","Description and examples":"Описание и примеры","Found":"Найдено","Nothing found. Try part of a name, for example car or blip.":"Ничего не найдено. Попробуй часть имени, например car или blip.","Nothing found. Try another word or a function name.":"Ничего не найдено. Попробуй другое слово или имя функции."}</script><script src="../assets/app.js"></script></body></html>

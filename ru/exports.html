@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru" data-base="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Экспорты | CitizenIV</title>
+<meta name="description" content="Экспорт позволяет другим ресурсам вызвать твою клиентскую функцию и получить ответ. Если в имени ресурса есть дефис: exports[&#x27;my-bank&#x27;]:getMoney()."><link rel="icon" href="../assets/icon.ico" sizes="any"><link rel="stylesheet" href="../assets/style.css">
+<link rel="canonical" href="https://citizeniv-reborn.github.io/ru/exports.html"><link rel="alternate" hreflang="en" href="https://citizeniv-reborn.github.io/exports.html"><link rel="alternate" hreflang="uk" href="https://citizeniv-reborn.github.io/uk/exports.html"><link rel="alternate" hreflang="ru" href="https://citizeniv-reborn.github.io/ru/exports.html"><link rel="alternate" hreflang="x-default" href="https://citizeniv-reborn.github.io/exports.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Экспорты | CitizenIV"><meta property="og:description" content="Экспорт позволяет другим ресурсам вызвать твою клиентскую функцию и получить ответ. Если в имени ресурса есть дефис: exports[&#x27;my-bank&#x27;]:getMoney()."><meta property="og:url" content="https://citizeniv-reborn.github.io/ru/exports.html"><meta property="og:image" content="https://citizeniv-reborn.github.io/assets/logo.png">
+</head><body class="">
+<header class="bar"><div><a class="brand" href="index.html"><img src="../assets/logo.png" alt="CitizenIV" width="127" height="30"></a><a class="hide" href="what.html">Вики</a><a class="hide" href="players64.html">150 игроков</a><a class="hide" href="natives.html">Нативы</a><a class="down" href="downloads.html">Загрузки</a><a class="hide" data-link="discord">Discord</a><button class="find" type="button">Поиск <kbd>Ctrl K</kbd></button><nav class="lang" aria-label="Язык"><a href="../exports.html" lang="en" hreflang="en" data-lang="en" title="English">EN</a><a href="../uk/exports.html" lang="uk" hreflang="uk" data-lang="uk" title="Українська">УКР</a><a href="../ru/exports.html" lang="ru" hreflang="ru" data-lang="ru" title="Русский" aria-current="true">РУС</a></nav></div></header>
+<div class="sign l4"><div class="wrap head"><span class="bullet" title="Скрипты">4</span><h1>Экспорты</h1></div></div><div class="wrap wiki l4"><nav class="rail" aria-label="Страницы вики"><details class="l1"><summary><span class="bullet">1</span>Изучаем Lua</summary><ul class="stops"><li><a href="lua.html">С чего начать</a></li><li><a href="lua-basics.html">Первые шаги</a></li><li><a href="lua-logic.html">Условия и циклы</a></li><li><a href="lua-functions.html">Функции и таблицы</a></li><li><a href="lua-switch.html">Lua для программистов</a></li><li><a href="lua-errors.html">Ошибки и как их искать</a></li><li><a href="lua-practice.html">Практика: игра в чате</a></li></ul></details><details class="l2"><summary><span class="bullet">2</span>Начало</summary><ul class="stops"><li><a href="what.html">Что такое CitizenIV</a></li><li><a href="install.html">Установка клиента</a></li><li><a href="join.html">Как зайти на сервер</a></li><li><a href="trouble.html">Ошибки и решения</a></li></ul></details><details class="l3"><summary><span class="bullet">3</span>Сервер</summary><ul class="stops"><li><a href="server-start.html">Запуск сервера</a></li><li><a href="players64.html">До 150 игроков</a></li><li><a href="config.html">citmp-server.yml</a></li><li><a href="rcon.html">Удалённая консоль (rcon)</a></li><li><a href="updates.html">Выпуск обновлений клиента</a></li><li><a href="red-rp.html">Red RP: ролевой сервер</a></li></ul></details><details class="l4" open><summary><span class="bullet">4</span>Скрипты</summary><ul class="stops"><li><a href="first-resource.html">Первый ресурс</a></li><li><a href="manifest.html">Манифест ресурса</a></li><li><a href="threads.html">Потоки и Wait</a></li><li><a href="events.html">События</a></li><li><a href="exports.html" aria-current="page">Экспорты</a></li><li><a href="nui.html">Интерфейсы на HTML</a></li><li><a href="server-lua.html">Особенности серверного Lua</a></li></ul></details><details class="l5"><summary><span class="bullet">5</span>Игровой мир</summary><ul class="stops"><li><a href="players.html">Игроки и их номера</a></li><li><a href="cars.html">Машины и персонажи</a></li><li><a href="ai.html">ИИ и группы</a></li><li><a href="network.html">Сетевые объекты</a></li><li><a href="spawn.html">Появление и режимы игры</a></li><li><a href="draw.html">Текст и метки</a></li></ul></details><details class="l6"><summary><span class="bullet">6</span>Модели и карты</summary><ul class="stops"><li><a href="stream-models.html">Замена моделей машин и людей</a></li><li><a href="add-vehicles.html">Добавление новых машин</a></li><li><a href="game-files.html">Замена файлов игры</a></li><li><a href="add-map.html">Добавление карты</a></li><li><a href="replace-map.html">Замена всей карты</a></li></ul></details><details class="l7"><summary><span class="bullet">7</span>Справочник</summary><ul class="stops"><li><a href="natives.html">Нативы</a></li><li><a href="own-natives.html">Нативы нашего клиента</a></li><li><a href="natives-how.html">Как читать нативы</a></li><li><a href="server-api.html">Серверные функции</a></li><li><a href="events-ref.html">Готовые события</a></li><li><a href="weapons.html">Оружие</a></li><li><a href="vehicles-list.html">Модели транспорта</a></li><li><a href="weather.html">Погода и время</a></li><li><a href="keys.html">Клавиши</a></li><li><a href="colors.html">Коды цветов</a></li><li><a href="links.html">Полезные ссылки</a></li></ul></details><details class="l8"><summary><span class="bullet">8</span>Рецепты</summary><ul class="stops"><li><a href="commands.html">Команды чата</a></li><li><a href="blips.html">Метки игроков</a></li><li><a href="teleport.html">Телепорт</a></li><li><a href="saves.html">Сохранения и веб-запросы</a></li><li><a href="speed.html">Скорость и память</a></li></ul></details></nav><main><article><p>Экспорт позволяет другим ресурсам вызвать твою клиентскую функцию и получить ответ.</p>
+<h2 id="offer-a-function"><a href="#offer-a-function">Предложить функцию</a></h2>
+<div class="code"><pre><code><span class="c1">-- __resource.lua</span>
+<span class="nv">export</span><span class="w"> </span><span class="s1">'getMoney'</span></code></pre></div>
+<div class="code"><pre><code><span class="c1">-- client.lua: функция должна быть глобальной, без local</span>
+<span class="kr">function</span><span class="w"> </span><span class="nf">getMoney</span><span class="p">()</span>
+<span class="w">	</span><span class="kr">return</span><span class="w"> </span><span class="nv">money</span>
+<span class="kr">end</span></code></pre></div>
+<h2 id="call-it"><a href="#call-it">Вызвать её</a></h2>
+<div class="code"><pre><code><span class="nv">exports</span><span class="p">.</span><span class="py">bank</span><span class="p">:</span><span class="nf">openMenu</span><span class="p">()</span>
+<span class="nv">exports</span><span class="p">.</span><span class="py">bank</span><span class="p">:</span><span class="nf">pay</span><span class="p">(</span><span class="mi">250</span><span class="p">)</span>
+<span class="kd">local</span><span class="w"> </span><span class="nv">money</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">exports</span><span class="p">.</span><span class="py">bank</span><span class="p">:</span><span class="nf">getMoney</span><span class="p">()</span></code></pre></div>
+<p>Если в имени ресурса есть дефис: <code>exports['my-bank']:getMoney()</code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Ставь двоеточие</p>
+<p>Пиши <code>exports.bank:pay(5)</code>. С точкой первый аргумент теряется.</p>
+</div>
+<h2 id="if-the-resource-is-missing"><a href="#if-the-resource-is-missing">Если ресурса нет</a></h2>
+<p>Вызов отсутствующего экспорта даёт ошибку <code>No such export</code>. Добавь ресурс в <code>dependencies</code> или оберни вызов:</p>
+<div class="code"><pre><code><span class="kd">local</span><span class="w"> </span><span class="nv">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">money</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">pcall</span><span class="p">(</span><span class="kr">function</span><span class="p">()</span><span class="w"> </span><span class="kr">return</span><span class="w"> </span><span class="nv">exports</span><span class="p">.</span><span class="py">bank</span><span class="p">:</span><span class="nf">getMoney</span><span class="p">()</span><span class="w"> </span><span class="kr">end</span><span class="p">)</span></code></pre></div>
+<h2 id="on-the-server"><a href="#on-the-server">На сервере</a></h2>
+<p>В стандартной сборке экспорты работают только на клиенте. Серверные ресурсы используют <a href="events.html">события</a>, а ответ может прийти через функцию:</p>
+<div class="code"><pre><code><span class="c1">-- ресурс bank</span>
+<span class="nf">AddEventHandler</span><span class="p">(</span><span class="s1">'bank:get'</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">id</span><span class="p">,</span><span class="w"> </span><span class="nv">reply</span><span class="p">)</span>
+<span class="w">	</span><span class="nf">reply</span><span class="p">(</span><span class="nv">balance</span><span class="p">[</span><span class="nv">id</span><span class="p">]</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="kr">end</span><span class="p">)</span>
+
+<span class="c1">-- другой ресурс</span>
+<span class="nf">TriggerEvent</span><span class="p">(</span><span class="s1">'bank:get'</span><span class="p">,</span><span class="w"> </span><span class="nv">source</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">money</span><span class="p">)</span>
+<span class="w">	</span><span class="nv">Citizen</span><span class="p">.</span><span class="nf">Trace</span><span class="p">(</span><span class="s1">'Money: '</span><span class="w"> </span><span class="o">..</span><span class="w"> </span><span class="nv">money</span><span class="w"> </span><span class="o">..</span><span class="w"> </span><span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+<span class="kr">end</span><span class="p">)</span></code></pre></div>
+<h2 id="useful-exports-you-already-have"><a href="#useful-exports-you-already-have">Полезные экспорты, которые уже есть</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Вызов</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>exports.spawnmanager:setAutoSpawn(true)</code></td>
+<td>Возрождать игрока автоматически</td>
+</tr>
+<tr>
+<td><code>exports.spawnmanager:forceRespawn()</code></td>
+<td>Возродить сейчас</td>
+</tr>
+<tr>
+<td><code>exports.spawnmanager:addSpawnPoint{...}</code></td>
+<td>Добавить точку появления</td>
+</tr>
+<tr>
+<td><code>exports.spawnmanager:setAutoSpawnCallback(f)</code></td>
+<td>Возрождать своей функцией</td>
+</tr>
+<tr>
+<td><code>exports.fix:SpawnCar(model, x, y, z, heading)</code></td>
+<td>Создать машину, которая не застынет в воздухе</td>
+</tr>
+</tbody>
+</table></div><nav class="next" aria-label="Соседние страницы"><a class="l4" href="events.html"><small>Предыдущая страница</small>События</a><a class="l4" href="nui.html"><small>Следующая страница</small>Интерфейсы на HTML</a></nav></article></main><nav class="toc" aria-label="На этой странице"><b>На этой странице</b><a href="#offer-a-function">Предложить функцию</a><a href="#call-it">Вызвать её</a><a href="#if-the-resource-is-missing">Если ресурса нет</a><a href="#on-the-server">На сервере</a><a href="#useful-exports-you-already-have">Полезные экспорты, которые уже есть</a></nav></div>
+<footer><div class="wrap"><p>CitizenIV: Reborn это проект сообщества, который живёт благодаря игрокам.</p><p>Не связан с Rockstar Games и Take-Two Interactive. Grand Theft Auto это их торговая марка. Чтобы играть, нужна своя копия GTA IV.</p></div></footer>
+<dialog class="dlg" id="search" aria-label="Поиск"><form><input type="search" placeholder="Что ищешь?" autocomplete="off" aria-label="Что ищешь?"></form><div class="hits"></div></dialog>
+<script src="../assets/site-config.js"></script><script>window.L={"Copied":"Готово","Failed":"Не вышло","No link yet. Add it in assets/site-config.js.":"Ссылки пока нет. Добавь её в assets/site-config.js.","MB":"МБ","Copy":"Копировать","fractional number, for example 1.0":"дробное число, например 1.0","whole number":"целое число","true or false":"true или false","text":"текст","ped":"персонаж","car":"машина","object":"предмет","player ID":"игровой номер игрока","model hash":"хеш модели","unknown":"неизвестно","does nothing":"ничего не делает","hidden parameters":"скрытые параметры","doubtful":"сомнительная","This function is empty in GTA IV 1.0.7.0, calling it has no effect.":"В GTA IV 1.0.7.0 эта функция пустая, вызов ничего не даёт.","It always returns":"Всегда возвращает","Alexander Blade marked it as broken in his list. It has code, but it may do nothing useful or crash the game.":"Alexander Blade отметил её в своём списке как нерабочую. Код в ней есть, но толку может не быть, или игра вылетит.","The game reads more parameters here than the client passes, so the last ones are lost. To pass them all, call the function directly. Number of parameters:":"Игра читает здесь больше параметров, чем передаёт клиент, поэтому последние теряются. Чтобы передать все, вызови функцию напрямую. Число параметров:","Section":"Раздел","Hash":"Хеш","Original name":"Оригинальное имя","Player ID":"Игровой номер","Accepts IDs above 31 on servers with more than 32 slots":"Принимает номера выше 31 на серверах, где больше 32 мест","Description and examples":"Описание и примеры","Found":"Найдено","Nothing found. Try part of a name, for example car or blip.":"Ничего не найдено. Попробуй часть имени, например car или blip.","Nothing found. Try another word or a function name.":"Ничего не найдено. Попробуй другое слово или имя функции."}</script><script src="../assets/app.js"></script></body></html>

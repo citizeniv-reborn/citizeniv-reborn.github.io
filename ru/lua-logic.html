@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru" data-base="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Условия и циклы | CitizenIV</title>
+<meta name="description" content="До сих пор программа каждый раз делала одно и то же. Теперь она научится решать и повторять. Читай как предложение: если денег 100 или больше, то сделай…"><link rel="icon" href="../assets/icon.ico" sizes="any"><link rel="stylesheet" href="../assets/style.css">
+<link rel="canonical" href="https://citizeniv-reborn.github.io/ru/lua-logic.html"><link rel="alternate" hreflang="en" href="https://citizeniv-reborn.github.io/lua-logic.html"><link rel="alternate" hreflang="uk" href="https://citizeniv-reborn.github.io/uk/lua-logic.html"><link rel="alternate" hreflang="ru" href="https://citizeniv-reborn.github.io/ru/lua-logic.html"><link rel="alternate" hreflang="x-default" href="https://citizeniv-reborn.github.io/lua-logic.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Условия и циклы | CitizenIV"><meta property="og:description" content="До сих пор программа каждый раз делала одно и то же. Теперь она научится решать и повторять. Читай как предложение: если денег 100 или больше, то сделай…"><meta property="og:url" content="https://citizeniv-reborn.github.io/ru/lua-logic.html"><meta property="og:image" content="https://citizeniv-reborn.github.io/assets/logo.png">
+</head><body class="">
+<header class="bar"><div><a class="brand" href="index.html"><img src="../assets/logo.png" alt="CitizenIV" width="127" height="30"></a><a class="hide" href="what.html">Вики</a><a class="hide" href="players64.html">150 игроков</a><a class="hide" href="natives.html">Нативы</a><a class="down" href="downloads.html">Загрузки</a><a class="hide" data-link="discord">Discord</a><button class="find" type="button">Поиск <kbd>Ctrl K</kbd></button><nav class="lang" aria-label="Язык"><a href="../lua-logic.html" lang="en" hreflang="en" data-lang="en" title="English">EN</a><a href="../uk/lua-logic.html" lang="uk" hreflang="uk" data-lang="uk" title="Українська">УКР</a><a href="../ru/lua-logic.html" lang="ru" hreflang="ru" data-lang="ru" title="Русский" aria-current="true">РУС</a></nav></div></header>
+<div class="sign l1"><div class="wrap head"><span class="bullet" title="Изучаем Lua">1</span><h1>Условия и циклы</h1></div></div><div class="wrap wiki l1"><nav class="rail" aria-label="Страницы вики"><details class="l1" open><summary><span class="bullet">1</span>Изучаем Lua</summary><ul class="stops"><li><a href="lua.html">С чего начать</a></li><li><a href="lua-basics.html">Первые шаги</a></li><li><a href="lua-logic.html" aria-current="page">Условия и циклы</a></li><li><a href="lua-functions.html">Функции и таблицы</a></li><li><a href="lua-switch.html">Lua для программистов</a></li><li><a href="lua-errors.html">Ошибки и как их искать</a></li><li><a href="lua-practice.html">Практика: игра в чате</a></li></ul></details><details class="l2"><summary><span class="bullet">2</span>Начало</summary><ul class="stops"><li><a href="what.html">Что такое CitizenIV</a></li><li><a href="install.html">Установка клиента</a></li><li><a href="join.html">Как зайти на сервер</a></li><li><a href="trouble.html">Ошибки и решения</a></li></ul></details><details class="l3"><summary><span class="bullet">3</span>Сервер</summary><ul class="stops"><li><a href="server-start.html">Запуск сервера</a></li><li><a href="players64.html">До 150 игроков</a></li><li><a href="config.html">citmp-server.yml</a></li><li><a href="rcon.html">Удалённая консоль (rcon)</a></li><li><a href="updates.html">Выпуск обновлений клиента</a></li><li><a href="red-rp.html">Red RP: ролевой сервер</a></li></ul></details><details class="l4"><summary><span class="bullet">4</span>Скрипты</summary><ul class="stops"><li><a href="first-resource.html">Первый ресурс</a></li><li><a href="manifest.html">Манифест ресурса</a></li><li><a href="threads.html">Потоки и Wait</a></li><li><a href="events.html">События</a></li><li><a href="exports.html">Экспорты</a></li><li><a href="nui.html">Интерфейсы на HTML</a></li><li><a href="server-lua.html">Особенности серверного Lua</a></li></ul></details><details class="l5"><summary><span class="bullet">5</span>Игровой мир</summary><ul class="stops"><li><a href="players.html">Игроки и их номера</a></li><li><a href="cars.html">Машины и персонажи</a></li><li><a href="ai.html">ИИ и группы</a></li><li><a href="network.html">Сетевые объекты</a></li><li><a href="spawn.html">Появление и режимы игры</a></li><li><a href="draw.html">Текст и метки</a></li></ul></details><details class="l6"><summary><span class="bullet">6</span>Модели и карты</summary><ul class="stops"><li><a href="stream-models.html">Замена моделей машин и людей</a></li><li><a href="add-vehicles.html">Добавление новых машин</a></li><li><a href="game-files.html">Замена файлов игры</a></li><li><a href="add-map.html">Добавление карты</a></li><li><a href="replace-map.html">Замена всей карты</a></li></ul></details><details class="l7"><summary><span class="bullet">7</span>Справочник</summary><ul class="stops"><li><a href="natives.html">Нативы</a></li><li><a href="own-natives.html">Нативы нашего клиента</a></li><li><a href="natives-how.html">Как читать нативы</a></li><li><a href="server-api.html">Серверные функции</a></li><li><a href="events-ref.html">Готовые события</a></li><li><a href="weapons.html">Оружие</a></li><li><a href="vehicles-list.html">Модели транспорта</a></li><li><a href="weather.html">Погода и время</a></li><li><a href="keys.html">Клавиши</a></li><li><a href="colors.html">Коды цветов</a></li><li><a href="links.html">Полезные ссылки</a></li></ul></details><details class="l8"><summary><span class="bullet">8</span>Рецепты</summary><ul class="stops"><li><a href="commands.html">Команды чата</a></li><li><a href="blips.html">Метки игроков</a></li><li><a href="teleport.html">Телепорт</a></li><li><a href="saves.html">Сохранения и веб-запросы</a></li><li><a href="speed.html">Скорость и память</a></li></ul></details></nav><main><article><p>До сих пор программа каждый раз делала одно и то же. Теперь она научится решать и повторять.</p>
+<h2 id="if"><a href="#if">Если</a></h2>
+<div class="code"><pre><code><span class="kd">local</span><span class="w"> </span><span class="nv">money</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">80</span>
+
+<span class="kr">if</span><span class="w"> </span><span class="nv">money</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">100</span><span class="w"> </span><span class="kr">then</span>
+<span class="w">	</span><span class="nb">print</span><span class="p">(</span><span class="s1">'You buy a pistol'</span><span class="p">)</span>
+<span class="kr">else</span>
+<span class="w">	</span><span class="nb">print</span><span class="p">(</span><span class="s1">'Not enough money'</span><span class="p">)</span>
+<span class="kr">end</span></code></pre></div>
+<p>Читай как предложение: если денег 100 или больше, то сделай первое, иначе второе. <code>end</code> закрывает условие. Часть с <code>else</code> можно не писать.</p>
+<p>Когда случаев несколько:</p>
+<div class="code"><pre><code><span class="kd">local</span><span class="w"> </span><span class="nv">health</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">45</span>
+
+<span class="kr">if</span><span class="w"> </span><span class="nv">health</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">70</span><span class="w"> </span><span class="kr">then</span>
+<span class="w">	</span><span class="nb">print</span><span class="p">(</span><span class="s1">'Fine'</span><span class="p">)</span>
+<span class="kr">elseif</span><span class="w"> </span><span class="nv">health</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">30</span><span class="w"> </span><span class="kr">then</span>
+<span class="w">	</span><span class="nb">print</span><span class="p">(</span><span class="s1">'Wounded'</span><span class="p">)</span>
+<span class="kr">else</span>
+<span class="w">	</span><span class="nb">print</span><span class="p">(</span><span class="s1">'Call a doctor'</span><span class="p">)</span>
+<span class="kr">end</span></code></pre></div>
+<h2 id="how-to-compare"><a href="#how-to-compare">Как сравнивать</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Знак</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>==</code></td>
+<td>Равно. Знаков два, потому что один кладёт значение в переменную</td>
+</tr>
+<tr>
+<td><code>~=</code></td>
+<td>Не равно</td>
+</tr>
+<tr>
+<td><code>&lt;</code> и <code>&gt;</code></td>
+<td>Меньше, больше</td>
+</tr>
+<tr>
+<td><code>&lt;=</code> и <code>&gt;=</code></td>
+<td>Меньше или равно, больше или равно</td>
+</tr>
+</tbody>
+</table></div>
+<p>Условия можно соединять словами <code>and</code> (и), <code>or</code> (или) и <code>not</code> (не):</p>
+<div class="code"><pre><code><span class="kd">local</span><span class="w"> </span><span class="nv">money</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">500</span>
+<span class="kd">local</span><span class="w"> </span><span class="nv">hasLicence</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
+
+<span class="kr">if</span><span class="w"> </span><span class="nv">money</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">100</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="nv">hasLicence</span><span class="w"> </span><span class="kr">then</span>
+<span class="w">	</span><span class="nb">print</span><span class="p">(</span><span class="s1">'Sold'</span><span class="p">)</span>
+<span class="kr">end</span>
+
+<span class="kr">if</span><span class="w"> </span><span class="ow">not</span><span class="w"> </span><span class="nv">hasLicence</span><span class="w"> </span><span class="kr">then</span>
+<span class="w">	</span><span class="nb">print</span><span class="p">(</span><span class="s1">'Get a licence first'</span><span class="p">)</span>
+<span class="kr">end</span></code></pre></div>
+<p>«Нет» это только <code>false</code> и <code>nil</code>. Всё остальное «да», даже <code>0</code> и пустой текст.</p>
+<h2 id="repeat-a-number-of-times"><a href="#repeat-a-number-of-times">Повторить несколько раз</a></h2>
+<div class="code"><pre><code><span class="kr">for</span><span class="w"> </span><span class="nv">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="kr">do</span>
+<span class="w">	</span><span class="nb">print</span><span class="p">(</span><span class="s1">'Lap '</span><span class="w"> </span><span class="o">..</span><span class="w"> </span><span class="nv">i</span><span class="p">)</span>
+<span class="kr">end</span></code></pre></div>
+<p>Код между <code>do</code> и <code>end</code> выполнится пять раз, а <code>i</code> по очереди будет равно 1, 2, 3, 4, 5. Третье число задаёт шаг:</p>
+<div class="code"><pre><code><span class="kr">for</span><span class="w"> </span><span class="nv">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">2</span><span class="w"> </span><span class="kr">do</span>
+<span class="w">	</span><span class="nb">print</span><span class="p">(</span><span class="nv">i</span><span class="p">)</span><span class="w">      </span><span class="c1">-- 10, 8, 6, 4, 2, 0</span>
+<span class="kr">end</span></code></pre></div>
+<h2 id="repeat-while-something-is-true"><a href="#repeat-while-something-is-true">Повторять, пока условие верно</a></h2>
+<div class="code"><pre><code><span class="kd">local</span><span class="w"> </span><span class="nv">fuel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span>
+
+<span class="kr">while</span><span class="w"> </span><span class="nv">fuel</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="kr">do</span>
+<span class="w">	</span><span class="nv">fuel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">fuel</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">	</span><span class="nb">print</span><span class="p">(</span><span class="s1">'Fuel left: '</span><span class="w"> </span><span class="o">..</span><span class="w"> </span><span class="nv">fuel</span><span class="p">)</span>
+<span class="kr">end</span></code></pre></div>
+<p><code>break</code> выходит из цикла раньше.</p>
+<div class="admonition danger">
+<p class="admonition-title">Цикл должен закончиться</p>
+<p>Если условие никогда не станет ложным, программа зависнет. В клиентском скрипте вместе с ней зависнет вся игра, поэтому циклы там используют <a href="threads.html">Wait</a>.</p>
+</div>
+<h2 id="try-it-yourself"><a href="#try-it-yourself">Попробуй сам</a></h2>
+<p>Покажи числа от 1 до 20, но вместо тех, что делятся на 5, пиши «bang». Подсказка: остаток от такого деления равен нулю.</p>
+<div class="code"><pre><code><span class="kr">for</span><span class="w"> </span><span class="nv">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="w"> </span><span class="kr">do</span>
+<span class="w">	</span><span class="kr">if</span><span class="w"> </span><span class="nv">i</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="kr">then</span>
+<span class="w">		</span><span class="nb">print</span><span class="p">(</span><span class="s1">'bang'</span><span class="p">)</span>
+<span class="w">	</span><span class="kr">else</span>
+<span class="w">		</span><span class="nb">print</span><span class="p">(</span><span class="nv">i</span><span class="p">)</span>
+<span class="w">	</span><span class="kr">end</span>
+<span class="kr">end</span></code></pre></div>
+<p>Дальше: <a href="lua-functions.html">функции и таблицы</a>.</p><nav class="next" aria-label="Соседние страницы"><a class="l1" href="lua-basics.html"><small>Предыдущая страница</small>Первые шаги</a><a class="l1" href="lua-functions.html"><small>Следующая страница</small>Функции и таблицы</a></nav></article></main><nav class="toc" aria-label="На этой странице"><b>На этой странице</b><a href="#if">Если</a><a href="#how-to-compare">Как сравнивать</a><a href="#repeat-a-number-of-times">Повторить несколько раз</a><a href="#repeat-while-something-is-true">Повторять, пока условие верно</a><a href="#try-it-yourself">Попробуй сам</a></nav></div>
+<footer><div class="wrap"><p>CitizenIV: Reborn это проект сообщества, который живёт благодаря игрокам.</p><p>Не связан с Rockstar Games и Take-Two Interactive. Grand Theft Auto это их торговая марка. Чтобы играть, нужна своя копия GTA IV.</p></div></footer>
+<dialog class="dlg" id="search" aria-label="Поиск"><form><input type="search" placeholder="Что ищешь?" autocomplete="off" aria-label="Что ищешь?"></form><div class="hits"></div></dialog>
+<script src="../assets/site-config.js"></script><script>window.L={"Copied":"Готово","Failed":"Не вышло","No link yet. Add it in assets/site-config.js.":"Ссылки пока нет. Добавь её в assets/site-config.js.","MB":"МБ","Copy":"Копировать","fractional number, for example 1.0":"дробное число, например 1.0","whole number":"целое число","true or false":"true или false","text":"текст","ped":"персонаж","car":"машина","object":"предмет","player ID":"игровой номер игрока","model hash":"хеш модели","unknown":"неизвестно","does nothing":"ничего не делает","hidden parameters":"скрытые параметры","doubtful":"сомнительная","This function is empty in GTA IV 1.0.7.0, calling it has no effect.":"В GTA IV 1.0.7.0 эта функция пустая, вызов ничего не даёт.","It always returns":"Всегда возвращает","Alexander Blade marked it as broken in his list. It has code, but it may do nothing useful or crash the game.":"Alexander Blade отметил её в своём списке как нерабочую. Код в ней есть, но толку может не быть, или игра вылетит.","The game reads more parameters here than the client passes, so the last ones are lost. To pass them all, call the function directly. Number of parameters:":"Игра читает здесь больше параметров, чем передаёт клиент, поэтому последние теряются. Чтобы передать все, вызови функцию напрямую. Число параметров:","Section":"Раздел","Hash":"Хеш","Original name":"Оригинальное имя","Player ID":"Игровой номер","Accepts IDs above 31 on servers with more than 32 slots":"Принимает номера выше 31 на серверах, где больше 32 мест","Description and examples":"Описание и примеры","Found":"Найдено","Nothing found. Try part of a name, for example car or blip.":"Ничего не найдено. Попробуй часть имени, например car или blip.","Nothing found. Try another word or a function name.":"Ничего не найдено. Попробуй другое слово или имя функции."}</script><script src="../assets/app.js"></script></body></html>

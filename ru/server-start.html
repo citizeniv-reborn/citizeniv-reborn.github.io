@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru" data-base="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Запуск сервера | CitizenIV</title>
+<meta name="description" content="Сервер это обычная программа для Windows. Ей нужен .NET Framework, в Windows 10 и 11 он уже есть. До 150. Укажи MaxPlayers в citmp-server.yml и оставь…"><link rel="icon" href="../assets/icon.ico" sizes="any"><link rel="stylesheet" href="../assets/style.css">
+<link rel="canonical" href="https://citizeniv-reborn.github.io/ru/server-start.html"><link rel="alternate" hreflang="en" href="https://citizeniv-reborn.github.io/server-start.html"><link rel="alternate" hreflang="uk" href="https://citizeniv-reborn.github.io/uk/server-start.html"><link rel="alternate" hreflang="ru" href="https://citizeniv-reborn.github.io/ru/server-start.html"><link rel="alternate" hreflang="x-default" href="https://citizeniv-reborn.github.io/server-start.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Запуск сервера | CitizenIV"><meta property="og:description" content="Сервер это обычная программа для Windows. Ей нужен .NET Framework, в Windows 10 и 11 он уже есть. До 150. Укажи MaxPlayers в citmp-server.yml и оставь…"><meta property="og:url" content="https://citizeniv-reborn.github.io/ru/server-start.html"><meta property="og:image" content="https://citizeniv-reborn.github.io/assets/logo.png">
+</head><body class="">
+<header class="bar"><div><a class="brand" href="index.html"><img src="../assets/logo.png" alt="CitizenIV" width="127" height="30"></a><a class="hide" href="what.html">Вики</a><a class="hide" href="players64.html">150 игроков</a><a class="hide" href="natives.html">Нативы</a><a class="down" href="downloads.html">Загрузки</a><a class="hide" data-link="discord">Discord</a><button class="find" type="button">Поиск <kbd>Ctrl K</kbd></button><nav class="lang" aria-label="Язык"><a href="../server-start.html" lang="en" hreflang="en" data-lang="en" title="English">EN</a><a href="../uk/server-start.html" lang="uk" hreflang="uk" data-lang="uk" title="Українська">УКР</a><a href="../ru/server-start.html" lang="ru" hreflang="ru" data-lang="ru" title="Русский" aria-current="true">РУС</a></nav></div></header>
+<div class="sign l3"><div class="wrap head"><span class="bullet" title="Сервер">3</span><h1>Запуск сервера</h1></div></div><div class="wrap wiki l3"><nav class="rail" aria-label="Страницы вики"><details class="l1"><summary><span class="bullet">1</span>Изучаем Lua</summary><ul class="stops"><li><a href="lua.html">С чего начать</a></li><li><a href="lua-basics.html">Первые шаги</a></li><li><a href="lua-logic.html">Условия и циклы</a></li><li><a href="lua-functions.html">Функции и таблицы</a></li><li><a href="lua-switch.html">Lua для программистов</a></li><li><a href="lua-errors.html">Ошибки и как их искать</a></li><li><a href="lua-practice.html">Практика: игра в чате</a></li></ul></details><details class="l2"><summary><span class="bullet">2</span>Начало</summary><ul class="stops"><li><a href="what.html">Что такое CitizenIV</a></li><li><a href="install.html">Установка клиента</a></li><li><a href="join.html">Как зайти на сервер</a></li><li><a href="trouble.html">Ошибки и решения</a></li></ul></details><details class="l3" open><summary><span class="bullet">3</span>Сервер</summary><ul class="stops"><li><a href="server-start.html" aria-current="page">Запуск сервера</a></li><li><a href="players64.html">До 150 игроков</a></li><li><a href="config.html">citmp-server.yml</a></li><li><a href="rcon.html">Удалённая консоль (rcon)</a></li><li><a href="updates.html">Выпуск обновлений клиента</a></li><li><a href="red-rp.html">Red RP: ролевой сервер</a></li></ul></details><details class="l4"><summary><span class="bullet">4</span>Скрипты</summary><ul class="stops"><li><a href="first-resource.html">Первый ресурс</a></li><li><a href="manifest.html">Манифест ресурса</a></li><li><a href="threads.html">Потоки и Wait</a></li><li><a href="events.html">События</a></li><li><a href="exports.html">Экспорты</a></li><li><a href="nui.html">Интерфейсы на HTML</a></li><li><a href="server-lua.html">Особенности серверного Lua</a></li></ul></details><details class="l5"><summary><span class="bullet">5</span>Игровой мир</summary><ul class="stops"><li><a href="players.html">Игроки и их номера</a></li><li><a href="cars.html">Машины и персонажи</a></li><li><a href="ai.html">ИИ и группы</a></li><li><a href="network.html">Сетевые объекты</a></li><li><a href="spawn.html">Появление и режимы игры</a></li><li><a href="draw.html">Текст и метки</a></li></ul></details><details class="l6"><summary><span class="bullet">6</span>Модели и карты</summary><ul class="stops"><li><a href="stream-models.html">Замена моделей машин и людей</a></li><li><a href="add-vehicles.html">Добавление новых машин</a></li><li><a href="game-files.html">Замена файлов игры</a></li><li><a href="add-map.html">Добавление карты</a></li><li><a href="replace-map.html">Замена всей карты</a></li></ul></details><details class="l7"><summary><span class="bullet">7</span>Справочник</summary><ul class="stops"><li><a href="natives.html">Нативы</a></li><li><a href="own-natives.html">Нативы нашего клиента</a></li><li><a href="natives-how.html">Как читать нативы</a></li><li><a href="server-api.html">Серверные функции</a></li><li><a href="events-ref.html">Готовые события</a></li><li><a href="weapons.html">Оружие</a></li><li><a href="vehicles-list.html">Модели транспорта</a></li><li><a href="weather.html">Погода и время</a></li><li><a href="keys.html">Клавиши</a></li><li><a href="colors.html">Коды цветов</a></li><li><a href="links.html">Полезные ссылки</a></li></ul></details><details class="l8"><summary><span class="bullet">8</span>Рецепты</summary><ul class="stops"><li><a href="commands.html">Команды чата</a></li><li><a href="blips.html">Метки игроков</a></li><li><a href="teleport.html">Телепорт</a></li><li><a href="saves.html">Сохранения и веб-запросы</a></li><li><a href="speed.html">Скорость и память</a></li></ul></details></nav><main><article><p>Сервер это обычная программа для Windows. Ей нужен .NET Framework, в Windows 10 и 11 он уже есть.</p>
+<h2 id="first-start"><a href="#first-start">Первый запуск</a></h2>
+<ol>
+<li>Скачай сервер со <a href="downloads.html">страницы загрузок</a> и распакуй.</li>
+<li>Открой <code>citmp-server.yml</code> и измени хотя бы <code>Hostname</code> и <code>RconPassword</code>. <a href="config.html">Все параметры</a>.</li>
+<li>Открой порт из этого файла, обычно 30120, для <strong>TCP и UDP</strong>.</li>
+<li>Запусти <code>CitizenMP.Server.exe</code>.</li>
+<li>Запусти клиент и выбери свой сервер из списка или добавь по адресу.</li>
+</ol>
+<h2 id="how-many-players"><a href="#how-many-players">Сколько игроков</a></h2>
+<p>До 150. Укажи <code>MaxPlayers</code> в <code>citmp-server.yml</code> и оставь <code>players64</code> в списке автозапуска. Подробнее на странице <a href="players64.html">До 150 игроков</a>.</p>
+<h2 id="the-folder"><a href="#the-folder">Что в папке</a></h2>
+<div class="code"><pre><code>CitizenMP.Server.exe     сервер
+citmp-server.yml         настройки
+CitizenMP.Server.log     журнал
+resources/               ресурсы
+  [managers]/            сессии, появление, карты
+  [system]/              чат, базовые события, rcon
+  [gamemodes]/           режимы игры
+  [maps]/                карты
+cache/http-files/        упакованные ресурсы для игроков
+system/                  внутренние скрипты, не трогай их</code></pre></div>
+<p>Папка в квадратных скобках это не ресурс, а просто полка для порядка. Сервер ищет ресурсы и в ней.</p>
+<h2 id="let-others-in"><a href="#let-others-in">Как пустить других</a></h2>
+<p>В сети Radmin VPN достаточно разрешить порт в брандмауэре Windows. Чтобы играть через интернет, пробрось этот порт на роутере, TCP и UDP.</p>
+<h2 id="what-the-default-server-contains"><a href="#what-the-default-server-contains">Что есть в стандартном сервере</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Ресурс</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>freeroam</code></td>
+<td>Режим игры и его команды чата. <code>gameclient.lua</code> ещё и рисует метки игроков</td>
+</tr>
+<tr>
+<td><code>playerlist</code></td>
+<td>Список игроков на <kbd>Tab</kbd></td>
+</tr>
+<tr>
+<td><code>betaguns</code></td>
+<td>Оружие на земле с метками. Убери ресурс, чтобы убрать метки</td>
+</tr>
+<tr>
+<td><code>fix</code></td>
+<td>Обходит ошибки игры, об этом ниже</td>
+</tr>
+<tr>
+<td><code>cleanup</code> и <code>entity1</code>, <code>entity2</code>...</td>
+<td>Создают вещи для <code>fix</code>. Должны работать вместе с ним</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-the-fix-resource-repairs"><a href="#what-the-fix-resource-repairs">Что чинит ресурс fix</a></h2>
+<ul>
+<li>анимации смены оружия, стрельбы, прыжков и посадки в машину;</li>
+<li>бесконечное возрождение;</li>
+<li>урон между игроками, который теряет игра;</li>
+<li>машины и людей, застывающих в воздухе после появления.</li>
+</ul>
+<p>Чтобы не было последнего, создавай вещи через его функции:</p>
+<div class="code"><pre><code><span class="kd">local</span><span class="w"> </span><span class="nv">car</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">exports</span><span class="p">.</span><span class="py">fix</span><span class="p">:</span><span class="nf">SpawnCar</span><span class="p">(</span><span class="nv">model</span><span class="p">,</span><span class="w"> </span><span class="nv">x</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="p">,</span><span class="w"> </span><span class="nv">z</span><span class="p">,</span><span class="w"> </span><span class="nv">heading</span><span class="p">)</span>
+<span class="kd">local</span><span class="w"> </span><span class="nv">ped</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">exports</span><span class="p">.</span><span class="py">fix</span><span class="p">:</span><span class="nf">SpawnPed</span><span class="p">(</span><span class="nv">model</span><span class="p">,</span><span class="w"> </span><span class="nv">x</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="p">,</span><span class="w"> </span><span class="nv">z</span><span class="p">,</span><span class="w"> </span><span class="nv">heading</span><span class="p">,</span><span class="w"> </span><span class="nv">roomkey</span><span class="p">)</span>
+<span class="kd">local</span><span class="w"> </span><span class="nv">obj</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">exports</span><span class="p">.</span><span class="py">fix</span><span class="p">:</span><span class="nf">SpawnObject</span><span class="p">(</span><span class="nv">model</span><span class="p">,</span><span class="w"> </span><span class="nv">x</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="p">,</span><span class="w"> </span><span class="nv">z</span><span class="p">,</span><span class="w"> </span><span class="nv">heading</span><span class="p">,</span><span class="w"> </span><span class="nv">roomkey</span><span class="p">)</span>
+<span class="kd">local</span><span class="w"> </span><span class="nv">someone</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">exports</span><span class="p">.</span><span class="py">fix</span><span class="p">:</span><span class="nf">SpawnRandomPed</span><span class="p">(</span><span class="nv">x</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="p">,</span><span class="w"> </span><span class="nv">z</span><span class="p">,</span><span class="w"> </span><span class="nv">heading</span><span class="p">,</span><span class="w"> </span><span class="nv">roomkey</span><span class="p">)</span></code></pre></div>
+<p><code>roomkey</code> нужен только в помещениях. Перед вызовом <a href="cars.html">загрузи модель</a>.</p>
+<h2 id="after-changing-files"><a href="#after-changing-files">После изменения файлов</a></h2>
+<p>Перезапусти ресурс командой <a href="rcon.html">rcon</a> <code>restart name</code> или весь сервер.</p>
+<div class="admonition note">
+<p class="admonition-title">Игроки получают старые файлы?</p>
+<p>Останови сервер, удали всё из <code>cache/http-files</code> и запусти снова. Файлы упакуются заново.</p>
+</div><nav class="next" aria-label="Соседние страницы"><a class="l2" href="trouble.html"><small>Предыдущая страница</small>Ошибки и решения</a><a class="l3" href="players64.html"><small>Следующая страница</small>До 150 игроков</a></nav></article></main><nav class="toc" aria-label="На этой странице"><b>На этой странице</b><a href="#first-start">Первый запуск</a><a href="#how-many-players">Сколько игроков</a><a href="#the-folder">Что в папке</a><a href="#let-others-in">Как пустить других</a><a href="#what-the-default-server-contains">Что есть в стандартном сервере</a><a href="#what-the-fix-resource-repairs">Что чинит ресурс fix</a><a href="#after-changing-files">После изменения файлов</a></nav></div>
+<footer><div class="wrap"><p>CitizenIV: Reborn это проект сообщества, который живёт благодаря игрокам.</p><p>Не связан с Rockstar Games и Take-Two Interactive. Grand Theft Auto это их торговая марка. Чтобы играть, нужна своя копия GTA IV.</p></div></footer>
+<dialog class="dlg" id="search" aria-label="Поиск"><form><input type="search" placeholder="Что ищешь?" autocomplete="off" aria-label="Что ищешь?"></form><div class="hits"></div></dialog>
+<script src="../assets/site-config.js"></script><script>window.L={"Copied":"Готово","Failed":"Не вышло","No link yet. Add it in assets/site-config.js.":"Ссылки пока нет. Добавь её в assets/site-config.js.","MB":"МБ","Copy":"Копировать","fractional number, for example 1.0":"дробное число, например 1.0","whole number":"целое число","true or false":"true или false","text":"текст","ped":"персонаж","car":"машина","object":"предмет","player ID":"игровой номер игрока","model hash":"хеш модели","unknown":"неизвестно","does nothing":"ничего не делает","hidden parameters":"скрытые параметры","doubtful":"сомнительная","This function is empty in GTA IV 1.0.7.0, calling it has no effect.":"В GTA IV 1.0.7.0 эта функция пустая, вызов ничего не даёт.","It always returns":"Всегда возвращает","Alexander Blade marked it as broken in his list. It has code, but it may do nothing useful or crash the game.":"Alexander Blade отметил её в своём списке как нерабочую. Код в ней есть, но толку может не быть, или игра вылетит.","The game reads more parameters here than the client passes, so the last ones are lost. To pass them all, call the function directly. Number of parameters:":"Игра читает здесь больше параметров, чем передаёт клиент, поэтому последние теряются. Чтобы передать все, вызови функцию напрямую. Число параметров:","Section":"Раздел","Hash":"Хеш","Original name":"Оригинальное имя","Player ID":"Игровой номер","Accepts IDs above 31 on servers with more than 32 slots":"Принимает номера выше 31 на серверах, где больше 32 мест","Description and examples":"Описание и примеры","Found":"Найдено","Nothing found. Try part of a name, for example car or blip.":"Ничего не найдено. Попробуй часть имени, например car или blip.","Nothing found. Try another word or a function name.":"Ничего не найдено. Попробуй другое слово или имя функции."}</script><script src="../assets/app.js"></script></body></html>
