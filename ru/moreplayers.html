@@ -11,16 +11,18 @@
 <p>В оригинальной архитектуре каждый компьютер держит всех игроков вместе с машинами, педами и моделями вокруг них. Чем больше людей, тем хуже всем: пропадают текстуры и части карты. Здесь компьютер загружает только то, что рядом. Далёкий игрок для него просто точка: известны его ник, координаты и здоровье, метки и скрипты работают.</p>
 <p>Это не зависит от числа людей: даже два игрока в разных концах города не загружают друг друга.</p>
 <h2 id="turn-it-on"><a href="#turn-it-on">Как включить</a></h2>
+<p>В сервере со <a href="downloads.html">страницы загрузок</a> это уже включено. Число мест по умолчанию 32: укажи в <code>MaxPlayers</code> в <code>citmp-server.yml</code> сколько нужно, до 150.</p>
+<p>Чтобы добавить это на уже готовый сервер:</p>
 <ol>
-<li>Возьми сервер и клиент с поддержкой 150 игроков.</li>
+<li>Скопируй из него в свой <code>CitizenMP.Server.exe</code>, <code>ScopeRelay.dll</code>, <code>resources/moreplayers</code> и <code>resources/[managers]/sessionmanager</code>.</li>
 <li>Добавь <code>moreplayers</code> в <code>AutoStartResources</code> сразу после <code>sessionmanager</code>.</li>
-<li>Укажи в <code>MaxPlayers</code> нужное число мест, до 150.</li>
+<li>Удали <code>cache/http-files</code> и запусти сервер.</li>
 </ol>
-<p>Это работает с любым <code>MaxPlayers</code>: 40, 75, 100, 150. Новый клиент нужен всем: старые сервер отключает и просит обновить.</p>
+<p>Это работает с любым <code>MaxPlayers</code>: 40, 75, 100, 150.</p>
 <p>Расстояния стоят в начале <code>resources/moreplayers/server.lua</code>: <code>HIDE_AT</code> и <code>SHOW_AT</code>.</p>
 <div class="admonition note">
 <p class="admonition-title">Всегда держи moreplayers в автозапуске</p>
-<p>Без него <code>sessionmanager</code> из этой сборки ждёт ответа, вход длится на 6 секунд дольше, и все снова загружают всех.</p>
+<p>Без него <code>sessionmanager</code> ждёт ответа, вход длится на 6 секунд дольше, и все снова загружают всех.</p>
 </div>
 <h2 id="how-many-slots-to-choose"><a href="#how-many-slots-to-choose">Сколько мест поставить</a></h2>
 <p>У каждой сетевой машины, пешехода и предмета есть номер, и на весь сервер у игры их 16383. Сервер делит их между местами:</p>

@@ -11,16 +11,18 @@
 <p>In the original architecture every computer loads all players together with the cars, peds and models around them, so the more people play, the worse it gets for everybody: textures and parts of the map go missing. Here a computer loads only what is near. A distant player is just a point: his name, position and health are known, blips and scripts work.</p>
 <p>This doesn't depend on how many people are online: even two players at opposite ends of the city don't load each other.</p>
 <h2 id="turn-it-on"><a href="#turn-it-on">Turn it on</a></h2>
+<p>In the server from the <a href="downloads.html">downloads page</a> it is already on. The number of slots is 32 by default: set <code>MaxPlayers</code> in <code>citmp-server.yml</code> to what you need, up to 150.</p>
+<p>To add it to a server you already have:</p>
 <ol>
-<li>Use a server and a client with 150-player support.</li>
+<li>Copy <code>CitizenMP.Server.exe</code>, <code>ScopeRelay.dll</code>, <code>resources/moreplayers</code> and <code>resources/[managers]/sessionmanager</code> from that server into yours.</li>
 <li>Add <code>moreplayers</code> to <code>AutoStartResources</code> right after <code>sessionmanager</code>.</li>
-<li>Set <code>MaxPlayers</code> to the number of slots you need, up to 150.</li>
+<li>Delete <code>cache/http-files</code> and start the server.</li>
 </ol>
-<p>This works with any <code>MaxPlayers</code>: 40, 75, 100, 150. Everybody needs the new client: the server disconnects old ones and asks them to update.</p>
+<p>This works with any <code>MaxPlayers</code>: 40, 75, 100, 150.</p>
 <p>The distances are at the top of <code>resources/moreplayers/server.lua</code>: <code>HIDE_AT</code> and <code>SHOW_AT</code>.</p>
 <div class="admonition note">
 <p class="admonition-title">Always keep moreplayers in the autostart list</p>
-<p>Without it, the <code>sessionmanager</code> from this build waits for an answer, joining takes 6 seconds longer, and everybody loads everybody again.</p>
+<p>Without it, <code>sessionmanager</code> waits for an answer, joining takes 6 seconds longer, and everybody loads everybody again.</p>
 </div>
 <h2 id="how-many-slots-to-choose"><a href="#how-many-slots-to-choose">How many slots to choose</a></h2>
 <p>Every networked car, ped and object has a number, and the game has 16383 of them for the whole server. The server divides them between the slots:</p>

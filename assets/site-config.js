@@ -5,8 +5,8 @@ window.SITE = {
 	// repository with client releases, for example 'nick/citizeniv-client'.
 	// When it is set, the site offers the latest release instead of clientUrl
 	clientRepo: '',
-	// direct link to the server
-	serverUrl: 'https://www.mediafire.com/file/exzb1pxl2y8274f/default_server.zip/file',
+	// the server, lies on the site itself
+	serverUrl: 'files/CitizenIV-Server.zip',
 	// the roleplay server. It is too big for the site itself, so it lies in a release of the same repository
 	redrpUrl: 'https://github.com/citizeniv-reborn/citizeniv-reborn.github.io/releases/download/red-rp/Red-RP-Server.zip',
 	discord: 'https://discord.gg/eFFVJAKP6w',

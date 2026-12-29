@@ -11,16 +11,18 @@
 <p>В оригінальній архітектурі кожен комп'ютер тримає всіх гравців разом із машинами, педами й моделями навколо них. Що більше людей, то гірше всім: зникають текстури та частини мапи. Тут комп'ютер завантажує лише те, що поруч. Далекий гравець для нього просто точка: відомі його нік, координати та здоров'я, мітки й скрипти працюють.</p>
 <p>Це не залежить від кількості людей: навіть два гравці в різних кінцях міста не завантажують одне одного.</p>
 <h2 id="turn-it-on"><a href="#turn-it-on">Як увімкнути</a></h2>
+<p>У сервері зі <a href="downloads.html">сторінки завантажень</a> це вже ввімкнено. Кількість місць за замовчуванням 32: вкажи в <code>MaxPlayers</code> у <code>citmp-server.yml</code> скільки потрібно, до 150.</p>
+<p>Щоб додати це на вже готовий сервер:</p>
 <ol>
-<li>Візьми сервер і клієнт із підтримкою 150 гравців.</li>
+<li>Скопіюй із нього до свого <code>CitizenMP.Server.exe</code>, <code>ScopeRelay.dll</code>, <code>resources/moreplayers</code> і <code>resources/[managers]/sessionmanager</code>.</li>
 <li>Додай <code>moreplayers</code> до <code>AutoStartResources</code> одразу після <code>sessionmanager</code>.</li>
-<li>Вкажи в <code>MaxPlayers</code> потрібну кількість місць, до 150.</li>
+<li>Видали <code>cache/http-files</code> і запусти сервер.</li>
 </ol>
-<p>Це працює з будь-яким <code>MaxPlayers</code>: 40, 75, 100, 150. Новий клієнт потрібен усім: старі сервер відключає і просить оновити.</p>
+<p>Це працює з будь-яким <code>MaxPlayers</code>: 40, 75, 100, 150.</p>
 <p>Відстані стоять на початку <code>resources/moreplayers/server.lua</code>: <code>HIDE_AT</code> і <code>SHOW_AT</code>.</p>
 <div class="admonition note">
 <p class="admonition-title">Завжди тримай moreplayers в автозапуску</p>
-<p>Без нього <code>sessionmanager</code> із цієї збірки чекає на відповідь, вхід триває на 6 секунд довше, і всі знову завантажують усіх.</p>
+<p>Без нього <code>sessionmanager</code> чекає на відповідь, вхід триває на 6 секунд довше, і всі знову завантажують усіх.</p>
 </div>
 <h2 id="how-many-slots-to-choose"><a href="#how-many-slots-to-choose">Скільки місць поставити</a></h2>
 <p>Кожне мережеве авто, пішохід і предмет має номер, і на весь сервер у гри їх 16383. Сервер ділить їх між місцями:</p>
