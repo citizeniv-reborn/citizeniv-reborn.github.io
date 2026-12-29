@@ -21,19 +21,7 @@
 	$$('a[href]').forEach(function (a) { if (!a.dataset.lang) carry(a); });
 
 	// links from site-config.js
-	$$('[data-link]').forEach(function (a) { var u = S[a.dataset.link]; if (u && /^https?:\/\//.test(u)) a.href = u; else a.remove(); });
-	var repo = /^[\w.-]+\/[\w.-]+$/.test(S.clientRepo || '') ? S.clientRepo : '';
-	function web(u) { return /^files\//.test(u || '') ? BASE + u : /^https?:\/\//.test(u || '') ? u : ''; }
-	var boxes = { client: repo ? 'https://github.com/' + repo + '/releases/latest' : web(S.clientUrl), update: web(S.updateUrl), server: web(S.serverUrl), redrp: web(S.redrpUrl) };
-	$$('[data-get]').forEach(function (box) {
-		var url = boxes[box.dataset.get];
-		if (!url) { box.appendChild(el('p', 'none', T('No link yet. Add it in assets/site-config.js.'))); return; }
-		var a = el('a', 'get', box.dataset.label); a.href = url; box.appendChild(a); var info = el('p'); box.appendChild(info);
-		if (box.dataset.get === 'client' && repo && window.fetch) fetch('https://api.github.com/repos/' + repo + '/releases/latest').then(function (r) { return r.ok ? r.json() : null; }).then(function (r) {
-			if (!r) return; var z = (r.assets || []).filter(function (x) { return /^client-\d+\.zip$/.test(x.name); })[0];
-			if (z) { a.href = z.browser_download_url; info.textContent = (r.name || r.tag_name) + ', ' + Math.round(z.size / 1048576) + ' ' + T('MB') + ', ' + new Date(r.published_at).toLocaleDateString(LANG === 'en' ? 'en-GB' : LANG, { day: 'numeric', month: 'long', year: 'numeric' }); }
-		}).catch(function () {});
-	});
+	$$('[data-link]').forEach(function (a) { var u = S[a.dataset.link] || (/^(client|server|redrp)$/.test(a.dataset.link) ? S.discord : ''); if (u && /^https?:\/\//.test(u)) a.href = u; else a.remove(); });
 
 	// code: copy buttons
 	$$('.code').forEach(function (c) { var b = el('button', 'copy', T('Copy')); b.type = 'button'; b.onclick = function () { copy($('code', c).textContent.replace(/\n$/, ''), b); }; c.appendChild(b); });
