@@ -2,6 +2,8 @@
 window.SITE = {
 	// direct link to the client
 	clientUrl: 'https://www.mediafire.com/file/58b0g3p6sg9bbjj/CitizenIV.zip/file',
+	// the client's own files without bin and cache, for those who already have it. Lies on the site itself
+	updateUrl: 'files/CitizenIV-Client-Update.zip',
 	// repository with client releases, for example 'nick/citizeniv-client'.
 	// When it is set, the site offers the latest release instead of clientUrl
 	clientRepo: '',

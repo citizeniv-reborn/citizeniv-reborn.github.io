@@ -24,7 +24,7 @@
 	$$('[data-link]').forEach(function (a) { var u = S[a.dataset.link]; if (u && /^https?:\/\//.test(u)) a.href = u; else a.remove(); });
 	var repo = /^[\w.-]+\/[\w.-]+$/.test(S.clientRepo || '') ? S.clientRepo : '';
 	function web(u) { return /^files\//.test(u || '') ? BASE + u : /^https?:\/\//.test(u || '') ? u : ''; }
-	var boxes = { client: repo ? 'https://github.com/' + repo + '/releases/latest' : web(S.clientUrl), server: web(S.serverUrl), redrp: web(S.redrpUrl) };
+	var boxes = { client: repo ? 'https://github.com/' + repo + '/releases/latest' : web(S.clientUrl), update: web(S.updateUrl), server: web(S.serverUrl), redrp: web(S.redrpUrl) };
 	$$('[data-get]').forEach(function (box) {
 		var url = boxes[box.dataset.get];
 		if (!url) { box.appendChild(el('p', 'none', T('No link yet. Add it in assets/site-config.js.'))); return; }
