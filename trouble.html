@@ -25,7 +25,7 @@
 </tr>
 <tr>
 <td><code>scope.log</code> in the client folder</td>
-<td>Work with players on servers with more than 32 slots</td>
+<td>Work with players, meetings and partings</td>
 </tr>
 <tr>
 <td><code>crashes</code> folder</td>
@@ -55,8 +55,8 @@
 <p>The client doesn't allow changed vehicle models in the game itself. Restore the original file or use a clean copy of the game. A server can still <a href="stream-models.html">stream its own models</a>.</p>
 <h3 id="the-client-wants-to-update-and-can-t"><a href="#the-client-wants-to-update-and-can-t">The client wants to update and can't</a></h3>
 <p>The old project website is gone, so the client shouldn't ask it for updates. Check that an empty file called <code>CitizenIV.exe.dev</code> lies next to <code>CitizenIV.exe</code>: it switches that check off.</p>
-<h3 id="the-server-asks-to-update-the-client"><a href="#the-server-asks-to-update-the-client">The server asks to update the client</a></h3>
-<p>Download the client from our <a href="downloads.html#client">Discord</a> and unpack it over yours.</p>
+<h3 id="your-citizeniv-client-does-not-match-the-version-used-by-this-server"><a href="#your-citizeniv-client-does-not-match-the-version-used-by-this-server">Your CitizenIV client does not match the version used by this server</a></h3>
+<p>The client and the server have different versions. Download the client from our <a href="downloads.html#client">Discord</a> and unpack it over yours. If yours is already the latest, the server has not been updated yet: tell its owner.</p>
 <h2 id="script-errors"><a href="#script-errors">Script errors</a></h2>
 <h3 id="error-resuming-coroutine"><a href="#error-resuming-coroutine">Error resuming coroutine</a></h3>
 <p>There is a mistake in one of the threads. That thread stops, the others keep working. The message names the file and the line: start there.</p>
@@ -66,7 +66,7 @@
 <p>The resource isn't running, or its manifest has no <code>export</code> line for this function.</p>
 <h2 id="in-the-game"><a href="#in-the-game">In the game</a></h2>
 <h3 id="cars-and-people-hang-in-the-air"><a href="#cars-and-people-hang-in-the-air">Cars and people hang in the air</a></h3>
-<p>A resource has used up its list of spawned things. <a href="network.html#limits-of-the-game">Why it happens and what to do</a>.</p><nav class="next" aria-label="Neighbouring pages"><a class="l2" href="join.html"><small>Previous page</small>Join a server</a><a class="l3" href="server-start.html"><small>Next page</small>Set up a server</a></nav></article></main><nav class="toc" aria-label="On this page"><b>On this page</b><a href="#where-to-look">Where to look</a><a href="#client-errors">Client errors</a><a href="#script-errors">Script errors</a><a href="#in-the-game">In the game</a></nav></div>
+<p>An older client could do this after a long session: update it. If it still happens, a resource has too many things at once. <a href="network.html#limits-of-the-game">Why it happens and what to do</a>.</p><nav class="next" aria-label="Neighbouring pages"><a class="l2" href="join.html"><small>Previous page</small>Join a server</a><a class="l3" href="server-start.html"><small>Next page</small>Set up a server</a></nav></article></main><nav class="toc" aria-label="On this page"><b>On this page</b><a href="#where-to-look">Where to look</a><a href="#client-errors">Client errors</a><a href="#script-errors">Script errors</a><a href="#in-the-game">In the game</a></nav></div>
 <footer><div class="wrap"><p>CitizenIV: Reborn is a community project, kept alive by its players.</p><p>Not affiliated with Rockstar Games or Take-Two Interactive. Grand Theft Auto is their trademark. You need your own copy of GTA IV to play.</p></div></footer>
 <dialog class="dlg" id="search" aria-label="Search"><form><input type="search" placeholder="What are you looking for?" autocomplete="off" aria-label="What are you looking for?"></form><div class="hits"></div></dialog>
 <script src="assets/site-config.js"></script><script src="assets/app.js"></script></body></html>

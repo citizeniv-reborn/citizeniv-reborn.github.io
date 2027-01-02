@@ -47,8 +47,7 @@
 <p>Without it, players can't get new versions. Anyone who has it can release updates in your name.</p>
 </div>
 <h2 id="check-versions-on-a-server"><a href="#check-versions-on-a-server">Check versions on a server</a></h2>
-<p>The <code>clientversion</code> resource writes every player's version to the log. Set the version you need in its <code>server.lua</code>, and those with a lower number get a message:</p>
-<div class="code"><pre><code><span class="kd">local</span><span class="w"> </span><span class="nv">NEED</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span></code></pre></div>
+<p>You don't need to do anything: a server doesn't let in a client that doesn't match it, and the player gets a message.</p>
 <p>Your own scripts can ask <code>GetClientVersion()</code>:</p>
 <div class="code"><pre><code><span class="kd">local</span><span class="w"> </span><span class="nv">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">GetClientVersion</span><span class="p">()</span></code></pre></div><nav class="next" aria-label="Neighbouring pages"><a class="l3" href="rcon.html"><small>Previous page</small>Remote console (rcon)</a><a class="l3" href="red-rp.html"><small>Next page</small>Red RP: a roleplay server</a></nav></article></main><nav class="toc" aria-label="On this page"><b>On this page</b><a href="#once">Once</a><a href="#for-every-version">For every version</a><a href="#the-secret-key">The secret key</a><a href="#check-versions-on-a-server">Check versions on a server</a></nav></div>
 <footer><div class="wrap"><p>CitizenIV: Reborn is a community project, kept alive by its players.</p><p>Not affiliated with Rockstar Games or Take-Two Interactive. Grand Theft Auto is their trademark. You need your own copy of GTA IV to play.</p></div></footer>

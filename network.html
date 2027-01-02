@@ -116,7 +116,7 @@
 </tr>
 <tr>
 <td>Networked things of one player</td>
-<td>200, including the traffic he controls</td>
+<td>200, including the traffic he controls. <a href="moreplayers.html#how-many-slots-to-choose">Fewer</a> on servers with more than 73 slots</td>
 </tr>
 <tr>
 <td>Spawned things one resource can keep track of</td>
@@ -124,15 +124,10 @@
 </tr>
 </tbody>
 </table></div>
-<p>The last limit causes a well-known bug. A new car or ped is frozen until the ground under it has loaded, and the game unfreezes only what is on the list of its resource. When the list is full, everything new <strong>hangs in the air</strong>. Things that vanished on their own can stay on the list, so on a long session it fills up even if few things exist at a time.</p>
-<p>What helps:</p>
-<ul>
-<li>spawn through <code>exports.fix:SpawnCar</code>, <code>SpawnPed</code> and <code>SpawnObject</code>. The work is spread over the <code>entity1</code>, <code>entity2</code>... resources, and each has a list of its own;</li>
-<li>delete what you don't need with <code>DeleteCar</code>, <code>DeleteChar</code> and <code>DeleteObject</code>;</li>
-<li>restarting a resource empties its list.</li>
-</ul>
+<p>The last one is the number of things that exist at the same time. What has been deleted or has vanished doesn't count. A new car or ped is frozen until the ground under it has loaded, and the game unfreezes only what is on the list of its resource. If more than 256 exist at once, the next ones <strong>hang in the air</strong>.</p>
+<p>Delete what you don't need with <code>DeleteCar</code>, <code>DeleteChar</code> and <code>DeleteObject</code>, or split the work between two resources.</p>
 <h2 id="damage"><a href="#damage">Damage</a></h2>
-<p>GTA IV loses part of the damage between players. The <code>fix</code> resource notices a hit on the shooter's side and reports it through the server.</p><nav class="next" aria-label="Neighbouring pages"><a class="l5" href="ai.html"><small>Previous page</small>AI and groups</a><a class="l5" href="spawn.html"><small>Next page</small>Spawning and game modes</a></nav></article></main><nav class="toc" aria-label="On this page"><b>On this page</b><a href="#local-and-network-ids">Local and network IDs</a><a href="#control">Control</a><a href="#limits-of-the-game">Limits of the game</a><a href="#damage">Damage</a></nav></div>
+<p>The shooter's game decides whether a bullet hit, and the victim's game takes the health away. GTA IV used to check the shot once more on the victim's side and lose part of the hits. Our client counts every hit that arrives, once.</p><nav class="next" aria-label="Neighbouring pages"><a class="l5" href="ai.html"><small>Previous page</small>AI and groups</a><a class="l5" href="spawn.html"><small>Next page</small>Spawning and game modes</a></nav></article></main><nav class="toc" aria-label="On this page"><b>On this page</b><a href="#local-and-network-ids">Local and network IDs</a><a href="#control">Control</a><a href="#limits-of-the-game">Limits of the game</a><a href="#damage">Damage</a></nav></div>
 <footer><div class="wrap"><p>CitizenIV: Reborn is a community project, kept alive by its players.</p><p>Not affiliated with Rockstar Games or Take-Two Interactive. Grand Theft Auto is their trademark. You need your own copy of GTA IV to play.</p></div></footer>
 <dialog class="dlg" id="search" aria-label="Search"><form><input type="search" placeholder="What are you looking for?" autocomplete="off" aria-label="What are you looking for?"></form><div class="hits"></div></dialog>
 <script src="assets/site-config.js"></script><script src="assets/app.js"></script></body></html>
