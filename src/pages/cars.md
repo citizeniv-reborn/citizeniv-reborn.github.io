@@ -44,7 +44,7 @@ What to do with him next is in [AI and groups](ai.html).
 
 ## If a game mode spawns a lot
 
-Use `exports.fix:SpawnCar`, `SpawnPed` and `SpawnObject` instead of the natives. They protect from cars and people that [hang in the air](network.html#limits-of-the-game).
+Delete everything that is no longer needed: one resource can have up to [256 things](network.html#limits-of-the-game) at the same time.
 
 ## Let go or delete
 

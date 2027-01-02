@@ -85,7 +85,6 @@ Modified vehicles.img detected	Modified vehicles.img detected
 The client doesn't allow changed vehicle models in the game itself. Restore the original file or use a clean copy of the game. A server can still [stream its own models](stream-models.html).	Клиент не разрешает изменённые модели транспорта в самой игре. Верни оригинальный файл или возьми чистую копию игры. Сервер при этом может [раздавать свои модели](stream-models.html).
 The client wants to update and can't	Клиент хочет обновиться и не может
 The old project website is gone, so the client shouldn't ask it for updates. Check that an empty file called `CitizenIV.exe.dev` lies next to `CitizenIV.exe`: it switches that check off.	Старого сайта проекта больше нет, поэтому клиент не должен искать там обновления. Проверь, что рядом с `CitizenIV.exe` лежит пустой файл `CitizenIV.exe.dev`: он отключает эту проверку.
-The server asks for a newer client	Сервер просит более новый клиент
 It has more than 32 slots and your client is too old. Update it.	На нём больше 32 мест, а твой клиент слишком старый. Обнови его.
 Script errors	Ошибки скриптов
 Error resuming coroutine	Error resuming coroutine
@@ -118,7 +117,7 @@ Spawn things for `fix`. They have to run together with it	Создают вещ�
 What the fix resource repairs	Что чинит ресурс fix
 weapon switching, shooting, jumping and car entering animations;	анимации смены оружия, стрельбы, прыжков и посадки в машину;
 endless respawn;	бесконечное возрождение;
-damage between players that the game loses;	урон между игроками, который теряет игра;
+damage between players that the game loses;	урон между игроками, который игра теряет;
 cars and people that freeze in the air after spawning.	машины и людей, застывающих в воздухе после появления.
 For the last one, spawn things through its functions:	Чтобы не было последнего, создавай вещи через его функции:
 `roomkey` is only needed inside interiors. [Load the model](cars.html) before the call.	`roomkey` нужен только в помещениях. Перед вызовом [загрузи модель](cars.html).
@@ -136,7 +135,7 @@ What starts with the server, in this order	Что запускается вме�
 Name in the server list. [Colour codes](colors.html) work here	Название в списке серверов. Здесь работают [коды цветов](colors.html)
 Link to a website or Discord	Ссылка на сайт или Discord
 Server language, only shown in the list	Язык сервера, только показывается в списке
-Number of slots, 1 to 150. More than 32 needs [some preparation](players64.html)	Число мест, от 1 до 150. Больше 32 требует [подготовки](players64.html)
+Number of slots, 1 to 150. More than 32 needs [some preparation](moreplayers.html)	Число мест, от 1 до 150. Больше 32 требует [подготовки](moreplayers.html)
 Password to join	Пароль для входа
 Password for the [remote console](rcon.html)	Пароль для [удалённой консоли](rcon.html)
 Whether client-side mods such as trainers are allowed	Разрешены ли клиентские моды, например трейнеры
@@ -150,7 +149,6 @@ Serve resources from another address if the server's connection is slow	Разд
 Change RconPassword	Смени RconPassword
 The default password is known to everybody, and it gives control over your server. Never publish your `citmp-server.yml`.	Стандартный пароль известен всем, а он даёт власть над сервером. Никогда не выкладывай свой `citmp-server.yml`.
 Encryption and non-English text	Шифрование и неанглийский текст
-In older builds, `Encryption: true` turned Cyrillic and other non-English letters in client scripts into garbage: the server read the file in one encoding and the client decoded it in another. The Reborn build with 150-player support fixes it. Save scripts as UTF-8 and write normally.	В старых сборках `Encryption: true` превращал кириллицу и другие неанглийские буквы в клиентских скриптах в мусор: сервер читал файл в одной кодировке, а клиент расшифровывал в другой. В сборке Reborn с поддержкой 150 игроков это исправлено. Сохраняй скрипты в UTF-8 и пиши как обычно.
 Remote console (rcon)	Удалённая консоль (rcon)
 The server window only shows the log. Commands are sent through rcon, also while you are in the game.	Окно сервера показывает только журнал. Команды отправляются через rcon, даже когда ты в игре.
 Connect	Подключение
@@ -173,21 +171,17 @@ Change the map	Сменить карту
 Your own command	Своя команда
 `RconPrint` answers whoever sent the command. A plain `print` only writes to the server log.	`RconPrint` отвечает тому, кто отправил команду. Обычный `print` пишет только в журнал сервера.
 More than 32 players	Больше 32 игроков
-GTA IV only knows 32 players. A new Reborn build works around it: up to 150 can be on the server, and each of them sees up to 31 nearest ones.	GTA IV знает только 32 игроков. Новая сборка Reborn это обходит: на сервере может быть до 150, и каждый видит до 31 ближайшего.
 New and still being tested	Новое, ещё проверяется
 It was checked in the game with two real players and 60 imitated ones, not yet with dozens of real people.	В игре проверено с двумя настоящими игроками и 60 имитированными, но ещё не с десятками живых людей.
 How it works	Как это работает
 Every player has a game session of his own. The server watches where everybody is and connects those who are close. When people move more than 400 metres apart, they disappear for each other. Closer than 350 metres they are back.	У каждого игрока своя игровая сессия. Сервер следит, кто где находится, и соединяет тех, кто рядом. Когда люди расходятся дальше 400 метров, они исчезают друг для друга. Ближе 350 метров появляются снова.
 Turn it on	Как включить
-Use a server and a client with 150-player support.	Возьми сервер и клиент с поддержкой 150 игроков.
-Add `players64` to `AutoStartResources` right after `sessionmanager`.	Добавь `players64` в `AutoStartResources` сразу после `sessionmanager`.
+Add `moreplayers` to `AutoStartResources` right after `sessionmanager`.	Добавь `moreplayers` в `AutoStartResources` сразу после `sessionmanager`.
 Set `MaxPlayers: 150`.	Поставь `MaxPlayers: 150`.
 What happens	Что происходит
 32 or less	32 или меньше
-Everything works as before, old clients can join	Всё работает как раньше, старые клиенты тоже заходят
 More than 32	Больше 32
-A new client is required. The server disconnects old ones and asks them to update	Нужен новый клиент. Старые сервер отключает и просит обновить
-Always keep players64 in the autostart list	Всегда держи players64 в автозапуске
+Always keep moreplayers in the autostart list	Всегда держи moreplayers в автозапуске
 Even with 32 slots. Without it, the `sessionmanager` from this build waits for an answer and joining takes 6 seconds longer.	Даже с 32 местами. Без него `sessionmanager` из этой сборки ждёт ответа, и вход длится на 6 секунд дольше.
 What to change in scripts	Что изменить в скриптах
 Only the upper limit of the loop:	Только верхнюю границу цикла:
@@ -205,7 +199,6 @@ No more than 31 others around one player. This is the limit of the game itself.	
 Things created by one player's script are only visible to those near him.	То, что создал скрипт одного игрока, видят только те, кто рядом с ним.
 A big crowd needs a fast connection. In our test with imitated players, 62 people in one spot meant about 50 Mbit/s for the server.	Большой толпе нужен быстрый канал. В нашей проверке с имитированными игроками 62 человека в одном месте давали серверу около 50 Мбит/с.
 Release client updates	Выпуск обновлений клиента
-New client versions can be handed out through GitHub Releases, without paid hosting. This page is for whoever publishes the client.	Новые версии клиента можно раздавать через GitHub Releases, без платного хостинга. Эта страница для того, кто выпускает клиент.
 Once	Один раз
 Create a public GitHub repository with the **Add a README file** box ticked.	Создай публичный репозиторий GitHub с отметкой **Add a README file**.
 Turn on two-factor authentication for the account.	Включи двухфакторную защиту аккаунта.
@@ -223,8 +216,6 @@ Every release is signed with a key stored on the publisher's computer. The launc
 Back up the key	Сделай копию ключа
 Without it, players can't get new versions. Anyone who has it can release updates in your name.	Без него игроки не получат новых версий. А тот, у кого он есть, может выпускать обновления от твоего имени.
 Check versions on a server	Проверка версий на сервере
-The `clientversion` resource writes every player's version to the log. Set the version you need in its `server.lua`, and players with an older client get a message:	Ресурс `clientversion` записывает версию каждого игрока в журнал. Укажи нужную версию в его `server.lua`, и игроки с более старым клиентом получат сообщение:
-Your own scripts can ask `GetClientVersion()`. Old clients don't have this function, so check first:	Твои скрипты могут вызвать `GetClientVersion()`. В старых клиентах этой функции нет, поэтому сначала проверь:
 Red RP: a roleplay server	Red RP: ролевой сервер
 A complete roleplay gamemode to run as it is or to learn from: jobs, factions, houses, businesses, a phone, races and gang wars.	Готовый ролевой режим, чтобы запустить как есть или учиться на нём: работы, фракции, дома, бизнесы, телефон, гонки и войны банд.
 What is inside	Что внутри
@@ -680,7 +671,6 @@ Ping in milliseconds	Пинг в миллисекундах
 Address in the form `ip:port`	Адрес в виде `ip:port`
 Milliseconds since the last data from him	Миллисекунды с последних данных от него
 ID of the player who hosts the session	Номер игрока, который держит сессию
-Number of slots. Only in the build with 150-player support	Число мест. Только в сборке с поддержкой 150 игроков
 Disconnects	Отключает
 Disconnects and blocks for a while	Отключает и блокирует на время
 Handles an event	Обрабатывает событие
@@ -763,7 +753,7 @@ Sunny and windy, second version	Солнечно и ветрено, второй
 The numbers come from commonly known GTA IV lists. Check the ones you need in the game before you rely on them.	Номера взяты из общеизвестных списков GTA IV. Проверь нужные в игре, прежде чем на них полагаться.
 Time	Время
 The same for everybody	Одинаково для всех
-The default `sessionmanager` already does this. On servers with more than 32 slots everyone has a session of his own, so `players64` passes the weather and the time on. It takes them from the first player.	Стандартный `sessionmanager` уже это делает. На серверах, где больше 32 мест, у каждого своя сессия, поэтому погоду и время передаёт `players64`. Он берёт их у первого игрока.
+The default `sessionmanager` already does this. On servers with more than 32 slots everyone has a session of his own, so `moreplayers` passes the weather and the time on. It takes them from the first player.	Стандартный `sessionmanager` уже это делает. На серверах, где больше 32 мест, у каждого своя сессия, поэтому погоду и время передаёт `moreplayers`. Он берёт их у первого игрока.
 There are two ways to notice a press: by key and by action.	Нажатие можно заметить двумя способами: по клавише и по действию.
 By key	По клавише
 When it returns `true`	Когда возвращает `true`
@@ -2323,7 +2313,6 @@ Natives of our client	Нативы нашего клиента
 The original client and the game itself don't have these functions. They work in CitizenIV: Reborn only, and new ones will be added here.	В оригинальном клиенте и в самой игре этих функций нет. Они работают только в CitizenIV: Reborn, новые будут появляться здесь же.
 In the [list of natives](natives.html) they are in the section "Added in our client".	В [списке нативов](natives.html) они собраны в разделе «Добавлено в нашем клиенте».
 Added in our client	Добавлено в нашем клиенте
-If a player has an older client	Если у игрока старый клиент
 The function doesn't exist there, and calling it stops the script. Check first: `if GetGamePool then`.	Там этой функции нет, и её вызов остановит скрипт. Сначала проверь: `if GetGamePool then`.
 Returns a table with everything of one kind that exists on this computer at the moment. The elements are ordinary handles for other natives.	Возвращает таблицу со всеми сущностями одного вида, которые сейчас существуют на этом компьютере. Её элементы можно передавать в любые другие нативы.
 Name	Имя
@@ -2359,9 +2348,7 @@ The server has to be updated too	Сервер тоже нужно обновит
 The signals are passed on by the `sessionmanager` resource. With an old one they are seen only by the player who turned them on.	Поворотники передаёт ресурс `sessionmanager`. Со старым их увидит только тот, кто включил.
 In the original architecture every computer loads all players together with the cars, peds and models around them, so the more people play, the worse it gets for everybody: textures and parts of the map go missing. Here a computer loads only what is near. A distant player is just a point: his name, position and health are known, blips and scripts work.	В оригинальной архитектуре каждый компьютер держит всех игроков вместе с машинами, педами и моделями вокруг них. Чем больше людей, тем хуже всем: пропадают текстуры и части карты. Здесь компьютер загружает только то, что рядом. Далёкий игрок для него просто точка: известны его ник, координаты и здоровье, метки и скрипты работают.
 This doesn't depend on how many people are online: even two players at opposite ends of the city don't load each other.	Это не зависит от числа людей: даже два игрока в разных концах города не загружают друг друга.
-The distances are at the top of `resources/players64/server.lua`: `HIDE_AT` and `SHOW_AT`. To have the same with 32 slots or fewer, set `SMALL = true` there. A new client is then required for everybody.	Расстояния стоят в начале `resources/players64/server.lua`: `HIDE_AT` и `SHOW_AT`. Чтобы так же было при 32 слотах и меньше, поставь там `SMALL = true`. Тогда новый клиент понадобится всем.
-This works with any `MaxPlayers`, from 1 to 150. Everybody needs the new client: the server disconnects old ones and asks them to update.	Это работает с любым `MaxPlayers`, от 1 до 150. Новый клиент нужен всем: старые сервер отключает и просит обновить.
-The distances are at the top of `resources/players64/server.lua`: `HIDE_AT` and `SHOW_AT`.	Расстояния стоят в начале `resources/players64/server.lua`: `HIDE_AT` и `SHOW_AT`.
+The distances are at the top of `resources/moreplayers/server.lua`: `HIDE_AT` and `SHOW_AT`.	Расстояния стоят в начале `resources/moreplayers/server.lua`: `HIDE_AT` и `SHOW_AT`.
 Set `MaxPlayers` to the number of slots you need, up to 150.	Укажи в `MaxPlayers` нужное число мест, до 150.
 Without it, the `sessionmanager` from this build waits for an answer, joining takes 6 seconds longer, and everybody loads everybody again.	Без него `sessionmanager` из этой сборки ждёт ответа, вход длится на 6 секунд дольше, и все снова загружают всех.
 Your client is too old for this server. Update it.	Твой клиент слишком старый для этого сервера. Обнови его.
@@ -2369,7 +2356,7 @@ Your client is too old for this server. Update it.	Твой клиент сли�
 All players hear the same song at the same moment on every station. One player's client tells the others what is playing, and the server passes it on. When he leaves, somebody else takes over.	Все игроки слышат на каждой станции одну и ту же песню в один и тот же момент. Клиент одного игрока сообщает остальным, что играет, а сервер это передаёт. Когда он выходит, его заменяет кто-то другой.
 The client uses only the 20 stations of 1.0.7.0, whatever version the game files are from. Songs can still differ: if a player's files don't have a song, his station plays something else until the next one. Independence FM isn't synchronised, because everybody has his own music there.	Клиент использует только 20 станций версии 1.0.7.0, из какой бы версии ни были файлы игры. Песни всё равно могут различаться: если в файлах игрока какой-то нет, его станция играет что-то другое до следующей. Independence FM не синхронизируется, потому что там у каждого своя музыка.
 Integrity 2.0 is open from the start. A script can close it with `LockLazlowStation()` and open it again with `UnlockLazlowStation()`.	Integrity 2.0 открыта с самого начала. Скрипт может закрыть её через `LockLazlowStation()` и снова открыть через `UnlockLazlowStation()`.
-To turn the synchronisation off, set `RADIO = false` at the top of `resources/players64/server.lua`.	Чтобы выключить синхронизацию, поставь `RADIO = false` в начале `resources/players64/server.lua`.
+To turn the synchronisation off, set `RADIO = false` at the top of `resources/moreplayers/server.lua`.	Чтобы выключить синхронизацию, поставь `RADIO = false` в начале `resources/moreplayers/server.lua`.
 Turns the loud speakers of a car on and off: its radio is heard outside	Включает и выключает громкие колонки в авто: его радио слышно снаружи
 Whether the loud speakers of a car are on	Включены ли громкие колонки в авто
 Loud speakers on the ++B++ key, for the driver:	Громкие колонки на клавише ++B++, для водителя:
@@ -2399,16 +2386,15 @@ For those who want a server of their own, for up to 150 players. For Windows, wi
 GTA IV only knows 32 players. CitizenIV: Reborn goes around this limit: up to 150 can be on the server, and each of them sees up to 31 nearest ones.	GTA IV знает только 32 игроков. CitizenIV: Reborn обходит этот предел: на сервере может быть до 150, и каждый видит до 31 ближайшего.
 CitizenIV is a multiplayer client and server for GTA IV, with up to 150 players on one server. Anyone can run a server and write its rules in Lua.	CitizenIV это мультиплеерный клиент и сервер для GTA IV, до 150 игроков на одном сервере. Каждый может запустить сервер и написать его правила на Lua.
 What Reborn has added	Что добавил Reborn
-[Up to 150 players](players64.html) instead of 32. Each computer loads only those who are near.	[До 150 игроков](players64.html) вместо 32. Каждый компьютер загружает только тех, кто рядом.
-[The same radio for everybody](players64.html#radio): one song at one moment, and the driver chooses the station for the whole car.	[Одинаковое радио у всех](players64.html#radio): одна песня в один момент, а станцию для всей машины выбирает водитель.
+[Up to 150 players](moreplayers.html) instead of 32. Each computer loads only those who are near.	[До 150 игроков](moreplayers.html) вместо 32. Каждый компьютер загружает только тех, кто рядом.
+[The same radio for everybody](moreplayers.html#radio): one song at one moment, and the driver chooses the station for the whole car.	[Одинаковое радио у всех](moreplayers.html#radio): одна песня в один момент, а станцию для всей машины выбирает водитель.
 [New natives](own-natives.html): turn signals, loud speakers in cars, lists of peds, vehicles and objects.	[Новые нативы](own-natives.html): поворотники, громкие колонки в авто, списки педов, машин и объектов.
 Weapons shoot at the same speed at any frame rate.	Оружие стреляет с одинаковой скоростью при любом FPS.
 [Client updates](updates.html) through a launcher.	[Обновления клиента](updates.html) через лаунчер.
 How many players	Сколько игроков
-Up to 150. Set `MaxPlayers` in `citmp-server.yml` and keep `players64` in the autostart list. More about it in [Up to 150 players](players64.html).	До 150. Укажи `MaxPlayers` в `citmp-server.yml` и оставь `players64` в списке автозапуска. Подробнее на странице [До 150 игроков](players64.html).
-Number of slots, 1 to [150](players64.html)	Количество мест, от 1 до [150](players64.html)
+Up to 150. Set `MaxPlayers` in `citmp-server.yml` and keep `moreplayers` in the autostart list. More about it in [Up to 150 players](moreplayers.html).	До 150. Укажи `MaxPlayers` в `citmp-server.yml` и оставь `moreplayers` в списке автозапуска. Подробнее на странице [До 150 игроков](moreplayers.html).
+Number of slots, 1 to [150](moreplayers.html)	Количество мест, от 1 до [150](moreplayers.html)
 It was checked in the game with two real players, and on the server with 149 imitated ones. Not yet with dozens of real people.	Проверено в игре с двумя живыми игроками, а на сервере со 149 имитированными. С десятками живых людей ещё нет.
-This works with any `MaxPlayers`: 40, 75, 100, 150. Everybody needs the new client: the server disconnects old ones and asks them to update.	Это работает с любым `MaxPlayers`: 40, 75, 100, 150. Новый клиент нужен всем: старые сервер отключает и просит обновить.
 How many slots to choose	Сколько мест поставить
 Every networked car, ped and object has a number, and the game has 16383 of them for the whole server. The server divides them between the slots:	У каждой сетевой машины, пешехода и предмета есть номер, и на весь сервер у игры их 16383. Сервер делит их между местами:
 Cars, peds and objects per player	Машин, пешеходов и предметов на игрока
@@ -2418,3 +2404,72 @@ When a player has less than a third of them free, his game makes fewer passers-b
 The server accepts up to 250, but more than 150 has not been checked.	Сервер принимает до 250, но больше 150 не проверялось.
 GTA IV stops at 32. Our client and server let in more than four times as many, and your computer loads only those who are near.	GTA IV останавливается на 32. Наши клиент и сервер пускают в четыре с лишним раза больше, а твой компьютер загружает только тех, кто рядом.
 118 more with CitizenIV	ещё 118 с CitizenIV
+In the server from the [downloads page](downloads.html) it is already on. The number of slots is 32 by default: set `MaxPlayers` in `citmp-server.yml` to what you need, up to 150.	В сервере со [страницы загрузок](downloads.html) это уже включено. Число мест по умолчанию 32: укажи в `MaxPlayers` в `citmp-server.yml` сколько нужно, до 150.
+If you have an older server:	Если у тебя сервер постарше:
+Copy `CitizenMP.Server.exe`, `ScopeRelay.dll`, `resources/moreplayers` and `resources/[managers]/sessionmanager` from the new one over it.	Скопируй поверх него из нового `CitizenMP.Server.exe`, `ScopeRelay.dll`, `resources/moreplayers` и `resources/[managers]/sessionmanager`.
+Delete `cache/http-files` and start the server.	Удали `cache/http-files` и запусти сервер.
+32 by default, up to 150 if you want. Only change `MaxPlayers` in `citmp-server.yml`: the `moreplayers` resource is already on. More about it in [Up to 150 players](moreplayers.html).	По умолчанию 32, при желании до 150. Поменяй только `MaxPlayers` в `citmp-server.yml`: ресурс `moreplayers` уже включён. Подробнее: [До 150 игроков](moreplayers.html).
+Lets in more than 32 players and keeps the radio the same for everybody. Leave it on	Пускает больше 32 игроков и держит радио одинаковым у всех. Не выключай его
+To add it to a server you already have:	Чтобы добавить это на уже готовый сервер:
+Copy `CitizenMP.Server.exe`, `ScopeRelay.dll`, `resources/moreplayers` and `resources/[managers]/sessionmanager` from that server into yours.	Скопируй из него в свой `CitizenMP.Server.exe`, `ScopeRelay.dll`, `resources/moreplayers` и `resources/[managers]/sessionmanager`.
+This works with any `MaxPlayers`: 40, 75, 100, 150.	Это работает с любым `MaxPlayers`: 40, 75, 100, 150.
+Without it, `sessionmanager` waits for an answer, joining takes 6 seconds longer, and everybody loads everybody again.	Без него `sessionmanager` ждёт ответа, вход длится на 6 секунд дольше, и все снова загружают всех.
+The server asks to update the client	Сервер просит обновить клиент
+Download the client from the [downloads page](downloads.html) and unpack it over yours.	Скачай клиент со [страницы загрузок](downloads.html) и распакуй поверх своего.
+The `clientversion` resource writes every player's version to the log. Set the version you need in its `server.lua`, and those with a lower number get a message:	Ресурс `clientversion` записывает версию каждого игрока в журнал. Укажи нужную версию в его `server.lua`, и тем, у кого номер меньше, придёт сообщение:
+Your own scripts can ask `GetClientVersion()`:	Твои скрипты могут вызвать `GetClientVersion()`:
+Number of slots	Число мест
+Save scripts as UTF-8 and write in any language. `Encryption: true` does not spoil the letters.	Сохраняй скрипты в UTF-8 и пиши на любом языке. `Encryption: true` буквы не портит.
+New client versions can be handed out through GitHub Releases, without paid hosting. This page is for whoever publishes the client.	Новые версии клиента можно раздавать через GitHub Releases, без платного хостинга. Эта страница для того, кто выпускает клиент.
+Then unpack this update over it, replacing the files. If you already have CitizenIV, the update alone is enough.	Затем распакуй поверх него это обновление с заменой файлов. Если CitizenIV у тебя уже есть, хватит одного обновления.
+Download the update	Скачать обновление
+Download the update from the same page and unpack it into the same folder, replacing the files. Without it servers may refuse to let you in.	Скачай с той же страницы обновление и распакуй в ту же папку с заменой файлов. Без него серверы могут тебя не пустить.
+All files are on our Discord	Все файлы в нашем Discord
+The client, the server and Red RP are given out there. You can also ask for help and find people to play with.	Там можно скачать клиент, сервер и Red RP, спросить совета и найти, с кем поиграть.
+Open Discord	Открыть Discord
+Download the client from our [Discord](downloads.html#client).	Скачай клиент в нашем [Discord](downloads.html#client).
+Download the server from our [Discord](downloads.html#server) and unpack it.	Скачай сервер в нашем [Discord](downloads.html#server) и распакуй.
+Download the archive from our [Discord](downloads.html#server) and unpack it. It is a whole server, nothing else is needed.	Скачай архив в нашем [Discord](downloads.html#server) и распакуй. Это целый сервер, больше ничего не нужно.
+Download the client from our [Discord](downloads.html#client) and unpack it over yours.	Скачай клиент в нашем [Discord](downloads.html#client) и распакуй поверх своего.
+In the server from our [Discord](downloads.html#server) it is already on. The number of slots is 32 by default: set `MaxPlayers` in `citmp-server.yml` to what you need, up to 150.	В сервере из нашего [Discord](downloads.html#server) это уже включено. Число мест по умолчанию 32: укажи в `MaxPlayers` в `citmp-server.yml` сколько нужно, до 150.
+Opens our Discord, in the right channel.	Откроется наш Discord, сразу нужный канал.
+Lies in the same Discord channel as the server.	Лежит в том же канале Discord, что и сервер.
+Download the archive from our [Discord](downloads.html#redrp), from the same channel as the server, and unpack it. It is a whole server, nothing else is needed.	Скачай архив в нашем [Discord](downloads.html#redrp), в том же канале, что и сервер, и распакуй. Это целый сервер, больше ничего не нужно.
+CitizenIV: Reborn | GTA IV multiplayer	CitizenIV: Reborn | мультиплеер для GTA IV
+CitizenIV: Reborn is a multiplayer mod for GTA IV: servers with up to 150 players, a server of your own, Lua scripts and a developer wiki	CitizenIV: Reborn это мультиплеер для GTA IV: серверы до 150 игроков, свой сервер, скрипты на Lua и вики для разработчиков
+CitizenIV: Reborn is a multiplayer mod for GTA IV. Install the client and join your friends, or run a server and write a game mode for it in Lua.	CitizenIV: Reborn это мультиплеер для GTA IV. Установи клиент и играй с друзьями или запусти сервер и напиши для него режим на Lua.
+Screen resolution	Разрешение экрана
+Choose any resolution in the graphics settings of the game. The window has no borders and always covers the whole monitor, a lower resolution is stretched to it.	Выбирай любое разрешение в настройках графики игры. Окно без рамки всегда занимает весь монитор, меньшее разрешение растягивается на него.
+If you want an ordinary window with a title, add `-border` to `commandline.txt`. Its size is then the resolution you choose.	Если нужно обычное окно с заголовком, добавь `-border` в `commandline.txt`. Тогда его размер равен выбранному разрешению.
+GTA IV only knows 32 players. CitizenIV: Reborn goes around this limit: up to 150 can be on the server, and each of them sees up to 127 nearest ones.	GTA IV знает только 32 игроков. CitizenIV: Reborn снимает этот предел: на сервере может быть до 150, и каждый видит до 127 ближайших.
+Update a server you already have	Как обновить свой сервер
+Copy `CitizenMP.Server.exe`, `ScopeRelay.dll` and `resources/[managers]/sessionmanager` from that server into yours.	Скопируй из него в свой `CitizenMP.Server.exe`, `ScopeRelay.dll` и `resources/[managers]/sessionmanager`.
+Delete the resources `moreplayers`, `fix` and `clientversion` and their lines in `citmp-server.yml`: the client and the server do their work now.	Удали ресурсы `moreplayers`, `fix` и `clientversion` и их строки в `citmp-server.yml`: их работу теперь делают клиент и сервер.
+In your scripts, replace `exports.fix:SpawnCar` and the like with `CreateCar`, `CreateChar` and `CreateObject`. Scripts that call `exports.cleanup` still need `cleanup` and the `entity` resources.	В своих скриптах замени `exports.fix:SpawnCar` и подобные вызовы на `CreateCar`, `CreateChar` и `CreateObject`. Скриптам, которые вызывают `exports.cleanup`, по-прежнему нужны `cleanup` и ресурсы `entity`.
+The client and the server are updated together	Клиент и сервер обновляются вместе
+A client and a server of different versions don't work together: the player gets a message that his client doesn't match the server.	Клиент и сервер разных версий вместе не работают: игрок увидит сообщение, что его клиент не подходит серверу.
+The distance is set by `LoadRadius` in the same file, in metres. Players come back 50 metres closer.	Расстояние задаёт `LoadRadius` в том же файле, в метрах. Обратно игроки появляются на 50 метров ближе.
+The server accepts up to 250. We recommend no more than 150: with more, too little is left for each player.	Сервер принимает до 250. Мы советуем не больше 150: дальше на каждого игрока остаётся слишком мало.
+No more than 127 others around one player, the nearest ones.	Рядом с одним игроком не больше 127 других, самых близких.
+Lets players into the game. Leave it on	Впускает игроков в игру. Не выключай его
+What the client repairs by itself	Что клиент исправляет сам
+cars and people that freeze in the air after spawning;	машины и людей, застывающих в воздухе после появления;
+a character who reaches for his weapon and never takes it out;	персонажа, который тянется за оружием и никак его не достаёт;
+a jump that never ends, and the speed of shooting at any frame rate.	прыжок, который не заканчивается, и темп стрельбы при любой частоте кадров.
+No resources are needed for this, and things are spawned with [ordinary natives](cars.html).	Ресурсы для этого не нужны, а создавать всё можно [обычными нативами](cars.html).
+32 by default, up to 150 if you want. Only change `MaxPlayers` in `citmp-server.yml`. More about it in [Up to 150 players](moreplayers.html).	По умолчанию 32, при желании до 150. Поменяй только `MaxPlayers` в `citmp-server.yml`. Подробнее: [До 150 игроков](moreplayers.html).
+Distance in metres at which players disappear for each other, 400 by default	Расстояние в метрах, на котором игроки исчезают друг для друга, по умолчанию 400
+The last one is the number of things that exist at the same time. What has been deleted or has vanished doesn't count. A new car or ped is frozen until the ground under it has loaded, and the game unfreezes only what is on the list of its resource. If more than 256 exist at once, the next ones **hang in the air**.	Последний предел это число вещей, которые существуют одновременно. Удалённые и исчезнувшие не считаются. Новая машина или человек заморожены, пока под ними не загрузится земля, а размораживает игра только то, что есть в списке ресурса. Если одновременно существует больше 256, следующие **висят в воздухе**.
+Delete what you don't need with `DeleteCar`, `DeleteChar` and `DeleteObject`, or split the work between two resources.	Удаляй ненужное через `DeleteCar`, `DeleteChar` и `DeleteObject` или раздели работу между двумя ресурсами.
+200, including the traffic he controls. [Fewer](moreplayers.html#how-many-slots-to-choose) on servers with more than 73 slots	200, вместе с трафиком, которым он управляет. [Меньше](moreplayers.html#how-many-slots-to-choose) на серверах, где больше 73 мест
+The shooter's game decides whether a bullet hit, and the victim's game takes the health away. GTA IV used to check the shot once more on the victim's side and lose part of the hits. Our client counts every hit that arrives, once.	Попала ли пуля, решает игра того, кто стреляет, а здоровье отнимает игра того, в кого попали. Раньше GTA IV ещё раз проверяла выстрел у жертвы и теряла часть попаданий. Наш клиент засчитывает каждое дошедшее попадание, один раз.
+Delete everything that is no longer needed: one resource can have up to [256 things](network.html#limits-of-the-game) at the same time.	Удаляй всё, что больше не нужно: у одного ресурса может быть до [256 вещей](network.html#limits-of-the-game) одновременно.
+The default `sessionmanager` already does this. Everyone has a session of his own, so the server passes the weather and the time on. It takes them from one player, usually the first.	Стандартный `sessionmanager` уже это делает. У каждого своя сессия, поэтому погоду и время передаёт сервер. Он берёт их у одного игрока, обычно у первого.
+The client searches every local network your computer is in and the computer itself, ports 30120 to 30130, and shows every server it finds. A VPN such as Radmin counts as a local network too, so members of the community network see its servers.	Клиент ищет серверы во всех локальных сетях, в которых есть твой компьютер, и на нём самом, порты от 30120 до 30130, и показывает все найденные. VPN вроде Radmin это тоже локальная сеть, поэтому участники сети сообщества видят её серверы.
+The client and the server have different versions. Download the client from our [Discord](downloads.html#client) and unpack it over yours. If yours is already the latest, the server has not been updated yet: tell its owner.	У клиента и сервера разные версии. Скачай клиент из нашего [Discord](downloads.html#client) и распакуй поверх своего. Если твой уже последний, значит, сервер ещё не обновлён: напиши его владельцу.
+An older client could do this after a long session: update it. If it still happens, a resource has too many things at once. [Why it happens and what to do](network.html#limits-of-the-game).	Старый клиент мог так делать после долгой игры: обнови его. Если это повторяется, у ресурса слишком много вещей одновременно. [Почему так бывает и что делать](network.html#limits-of-the-game).
+Work with players, meetings and partings	Работа с игроками, их встречи и расставания
+Your CitizenIV client does not match the version used by this server	Your CitizenIV client does not match the version used by this server
+[Fixed bugs of the game](server-start.html#what-the-client-repairs-by-itself): lost damage, cars frozen in the air, a weapon that is never drawn.	[Исправленные баги игры](server-start.html#what-the-client-repairs-by-itself): потерянный урон, машины, застывшие в воздухе, оружие, которое не достаётся.
+You don't need to do anything: a server doesn't let in a client that doesn't match it, and the player gets a message.	Делать ничего не нужно: сервер не впускает клиент, который ему не подходит, и игрок видит сообщение.
+Up to 127 players around you	До 127 игроков вокруг тебя

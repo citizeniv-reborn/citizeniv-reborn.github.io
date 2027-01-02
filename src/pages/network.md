@@ -58,17 +58,13 @@ end
 |---|---|
 | Cars in the world at once | 140 |
 | Objects in the world at once | 1300, including those of the map |
-| Networked things of one player | 200, including the traffic he controls |
+| Networked things of one player | 200, including the traffic he controls. [Fewer](moreplayers.html#how-many-slots-to-choose) on servers with more than 73 slots |
 | Spawned things one resource can keep track of | 256 |
 
-The last limit causes a well-known bug. A new car or ped is frozen until the ground under it has loaded, and the game unfreezes only what is on the list of its resource. When the list is full, everything new **hangs in the air**. Things that vanished on their own can stay on the list, so on a long session it fills up even if few things exist at a time.
+The last one is the number of things that exist at the same time. What has been deleted or has vanished doesn't count. A new car or ped is frozen until the ground under it has loaded, and the game unfreezes only what is on the list of its resource. If more than 256 exist at once, the next ones **hang in the air**.
 
-What helps:
-
-- spawn through `exports.fix:SpawnCar`, `SpawnPed` and `SpawnObject`. The work is spread over the `entity1`, `entity2`... resources, and each has a list of its own;
-- delete what you don't need with `DeleteCar`, `DeleteChar` and `DeleteObject`;
-- restarting a resource empties its list.
+Delete what you don't need with `DeleteCar`, `DeleteChar` and `DeleteObject`, or split the work between two resources.
 
 ## Damage
 
-GTA IV loses part of the damage between players. The `fix` resource notices a hit on the shooter's side and reports it through the server.
+The shooter's game decides whether a bullet hit, and the victim's game takes the health away. GTA IV used to check the shot once more on the victim's side and lose part of the hits. Our client counts every hit that arrives, once.

@@ -3,7 +3,7 @@ The server is an ordinary Windows program. It needs .NET Framework, which Window
 
 ## First start
 
-1. Download the server from the [downloads page](downloads.html) and unpack it.
+1. Download the server from our [Discord](downloads.html#server) and unpack it.
 2. Open `citmp-server.yml` and change at least `Hostname` and `RconPassword`. [All options](config.html).
 3. Open the port from that file, 30120 by default, for both **TCP and UDP**.
 4. Start `CitizenMP.Server.exe`.
@@ -11,7 +11,7 @@ The server is an ordinary Windows program. It needs .NET Framework, which Window
 
 ## How many players
 
-Up to 150. Set `MaxPlayers` in `citmp-server.yml` and keep `players64` in the autostart list. More about it in [Up to 150 players](players64.html).
+32 by default, up to 150 if you want. Only change `MaxPlayers` in `citmp-server.yml`. More about it in [Up to 150 players](moreplayers.html).
 
 ## The folder
 
@@ -41,26 +41,16 @@ In a Radmin VPN network it is enough to allow the port in Windows Firewall. To p
 | `freeroam` | The game mode and its chat commands. `gameclient.lua` also draws player blips |
 | `playerlist` | The player list on ++Tab++ |
 | `betaguns` | Weapon pickups with blips. Remove it to get rid of the blips |
-| `fix` | Works around bugs of the game, see below |
-| `cleanup` and `entity1`, `entity2`... | Spawn things for `fix`. They have to run together with it |
+| `sessionmanager` | Lets players into the game. Leave it on |
 
-## What the fix resource repairs
+## What the client repairs by itself
 
-- weapon switching, shooting, jumping and car entering animations;
-- endless respawn;
 - damage between players that the game loses;
-- cars and people that freeze in the air after spawning.
+- cars and people that freeze in the air after spawning;
+- a character who reaches for his weapon and never takes it out;
+- a jump that never ends, and the speed of shooting at any frame rate.
 
-For the last one, spawn things through its functions:
-
-```lua
-local car = exports.fix:SpawnCar(model, x, y, z, heading)
-local ped = exports.fix:SpawnPed(model, x, y, z, heading, roomkey)
-local obj = exports.fix:SpawnObject(model, x, y, z, heading, roomkey)
-local someone = exports.fix:SpawnRandomPed(x, y, z, heading, roomkey)
-```
-
-`roomkey` is only needed inside interiors. [Load the model](cars.html) before the call.
+No resources are needed for this, and things are spawned with [ordinary natives](cars.html).
 
 ## After changing files
 

@@ -16,7 +16,7 @@ Everything server scripts can use besides Lua itself.
 | `GetPlayerEP(id)` | Address in the form `ip:port` |
 | `GetPlayerLastMsg(id)` | Milliseconds since the last data from him |
 | `GetHostId()` | ID of the player who hosts the session |
-| `GetMaxPlayers()` | Number of slots. Only in the build with 150-player support |
+| `GetMaxPlayers()` | Number of slots |
 | `DropPlayer(id, reason)` | Disconnects |
 | `TempBanPlayer(id, reason)` | Disconnects and blocks for a while |
 

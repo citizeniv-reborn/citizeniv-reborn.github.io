@@ -7,7 +7,7 @@ Start with the messages: the reason is almost always written in the log or in th
 |---|---|
 | `CitizenFX.log` in the client folder | Startup, connection and resource downloads |
 | ++F8++ console in the game | Errors and messages of client scripts. They are not written to the log, so make a screenshot |
-| `scope.log` in the client folder | Work with players on servers with more than 32 slots |
+| `scope.log` in the client folder | Work with players, meetings and partings |
 | `crashes` folder | Crash dumps |
 | `CitizenMP.Server.log` in the server folder | Joins, leaves, server script errors |
 
@@ -41,9 +41,9 @@ The client doesn't allow changed vehicle models in the game itself. Restore the 
 
 The old project website is gone, so the client shouldn't ask it for updates. Check that an empty file called `CitizenIV.exe.dev` lies next to `CitizenIV.exe`: it switches that check off.
 
-### The server asks for a newer client
+### Your CitizenIV client does not match the version used by this server
 
-Your client is too old for this server. Update it.
+The client and the server have different versions. Download the client from our [Discord](downloads.html#client) and unpack it over yours. If yours is already the latest, the server has not been updated yet: tell its owner.
 
 ## Script errors
 
@@ -63,4 +63,4 @@ The resource isn't running, or its manifest has no `export` line for this functi
 
 ### Cars and people hang in the air
 
-A resource has used up its list of spawned things. [Why it happens and what to do](network.html#limits-of-the-game).
+An older client could do this after a long session: update it. If it still happens, a resource has too many things at once. [Why it happens and what to do](network.html#limits-of-the-game).

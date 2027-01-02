@@ -28,14 +28,10 @@ Every release is signed with a key stored on the publisher's computer. The launc
 
 ## Check versions on a server
 
-The `clientversion` resource writes every player's version to the log. Set the version you need in its `server.lua`, and players with an older client get a message:
+You don't need to do anything: a server doesn't let in a client that doesn't match it, and the player gets a message.
+
+Your own scripts can ask `GetClientVersion()`:
 
 ```lua
-local NEED = 5
-```
-
-Your own scripts can ask `GetClientVersion()`. Old clients don't have this function, so check first:
-
-```lua
-local version = GetClientVersion and GetClientVersion() or 0
+local version = GetClientVersion()
 ```

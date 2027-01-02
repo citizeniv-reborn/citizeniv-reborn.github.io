@@ -30,5 +30,3 @@ end)
 | 4 | Fire |
 | 8, 9 | Next and previous weapon |
 | 87 | Aim |
-
-These are the numbers used by the `fix` resource.

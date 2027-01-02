@@ -37,4 +37,4 @@ local hour, minute = GetTimeOfDay()
 SetSyncWeatherAndGameTime(true)
 ```
 
-The default `sessionmanager` already does this. On servers with more than 32 slots everyone has a session of his own, so `players64` passes the weather and the time on. It takes them from the first player.
+The default `sessionmanager` already does this. Everyone has a session of his own, so the server passes the weather and the time on. It takes them from one player, usually the first.

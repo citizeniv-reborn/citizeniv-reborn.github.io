@@ -60,4 +60,3 @@ end)
 | `exports.spawnmanager:forceRespawn()` | Respawn now |
 | `exports.spawnmanager:addSpawnPoint{...}` | Add a spawn point |
 | `exports.spawnmanager:setAutoSpawnCallback(f)` | Respawn with your own function |
-| `exports.fix:SpawnCar(model, x, y, z, heading)` | Spawn a car that won't freeze in the air |

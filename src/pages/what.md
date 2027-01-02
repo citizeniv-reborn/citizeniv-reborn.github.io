@@ -17,9 +17,10 @@ The original developer has ended support. The client, the server and this wiki a
 
 ## What Reborn has added
 
-- [Up to 150 players](players64.html) instead of 32. Each computer loads only those who are near.
-- [The same radio for everybody](players64.html#radio): one song at one moment, and the driver chooses the station for the whole car.
+- [Up to 150 players](moreplayers.html) instead of 32. Each computer loads only those who are near.
+- [The same radio for everybody](moreplayers.html#radio): one song at one moment, and the driver chooses the station for the whole car.
 - [New natives](own-natives.html): turn signals, loud speakers in cars, lists of peds, vehicles and objects.
+- [Fixed bugs of the game](server-start.html#what-the-client-repairs-by-itself): lost damage, cars frozen in the air, a weapon that is never drawn.
 - Weapons shoot at the same speed at any frame rate.
 - [Client updates](updates.html) through a launcher.
 

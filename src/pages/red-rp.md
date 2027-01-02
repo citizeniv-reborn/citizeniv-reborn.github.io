@@ -14,7 +14,7 @@ A complete roleplay gamemode to run as it is or to learn from: jobs, factions, h
 
 ## Start it
 
-1. Download the archive from the [downloads page](downloads.html#redrp) and unpack it. It is a whole server, nothing else is needed.
+1. Download the archive from our [Discord](downloads.html#redrp), from the same channel as the server, and unpack it. It is a whole server, nothing else is needed.
 2. Open `citmp-server.yml`, change `RconPassword` and `Hostname`.
 3. Open port 30120, TCP and UDP.
 4. Start `CitizenMP.Server.exe` and join. The first download takes a while: the server has about 250 MB of models.

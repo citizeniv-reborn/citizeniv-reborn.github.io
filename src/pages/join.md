@@ -3,7 +3,7 @@ Most players currently meet through a shared Radmin VPN network.
 
 ## From the list
 
-The client searches your local network and your own computer, ports 30120 to 30130, and shows every server it finds. Members of the community Radmin VPN network see its servers the same way.
+The client searches every local network your computer is in and the computer itself, ports 30120 to 30130, and shows every server it finds. A VPN such as Radmin counts as a local network too, so members of the community network see its servers.
 
 1. Install Radmin VPN.
 2. Join the community network. Its name and password are on [Discord](downloads.html#radmin).

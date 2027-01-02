@@ -34,7 +34,8 @@ Encryption: true
 | `Hostname` | Name in the server list. [Colour codes](colors.html) work here |
 | `Website` | Link to a website or Discord |
 | `Language` | Server language, only shown in the list |
-| `MaxPlayers` | Number of slots, 1 to [150](players64.html) |
+| `MaxPlayers` | Number of slots, 1 to [150](moreplayers.html) |
+| `LoadRadius` | Distance in metres at which players disappear for each other, 400 by default |
 | `Password` | Password to join |
 | `RconPassword` | Password for the [remote console](rcon.html) |
 | `ScriptHookAllowed` | Whether client-side mods such as trainers are allowed |
@@ -51,4 +52,4 @@ Encryption: true
 
 ## Encryption and non-English text
 
-In older builds, `Encryption: true` turned Cyrillic and other non-English letters in client scripts into garbage: the server read the file in one encoding and the client decoded it in another. The Reborn build with 150-player support fixes it. Save scripts as UTF-8 and write normally.
+Save scripts as UTF-8 and write in any language. `Encryption: true` does not spoil the letters.

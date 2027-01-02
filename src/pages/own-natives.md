@@ -5,9 +5,6 @@ The original client and the game itself don't have these functions. They work in
 
 In the [list of natives](natives.html) they are in the section "Added in our client".
 
-!!! note "If a player has an older client"
-    The function doesn't exist there, and calling it stops the script. Check first: `if GetGamePool then`.
-
 ## GetGamePool
 
 ```lua

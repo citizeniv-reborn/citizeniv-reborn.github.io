@@ -14,7 +14,7 @@ Before the first launch, check that your GTA IV folder has a text file called `c
 
 ## Install
 
-1. Download the client from the [downloads page](downloads.html).
+1. Download the client from our [Discord](downloads.html#client).
 2. Unpack it into a folder of its own, close to the root of a drive, for example `D:\CitizenIV`.
 3. Start `CitizenIV.exe`. On the first launch it asks for the folder where GTA IV is installed.
 4. Type your nickname in the bottom right corner. It is saved automatically.
