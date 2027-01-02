@@ -15,7 +15,7 @@
 <li>Запусти клієнт і вибери свій сервер зі списку або додай за адресою.</li>
 </ol>
 <h2 id="how-many-players"><a href="#how-many-players">Скільки гравців</a></h2>
-<p>За замовчуванням 32, за бажання до 150. Зміни лише <code>MaxPlayers</code> у <code>citmp-server.yml</code>: ресурс <code>moreplayers</code> уже ввімкнено. Докладніше: <a href="moreplayers.html">До 150 гравців</a>.</p>
+<p>За замовчуванням 32, за бажання до 150. Зміни лише <code>MaxPlayers</code> у <code>citmp-server.yml</code>. Докладніше: <a href="moreplayers.html">До 150 гравців</a>.</p>
 <h2 id="the-folder"><a href="#the-folder">Що в теці</a></h2>
 <div class="code"><pre><code>CitizenMP.Server.exe     сервер
 citmp-server.yml         налаштування
@@ -52,38 +52,25 @@ system/                  внутрішні скрипти, не чіпай їх
 <td>Зброя на землі з мітками. Прибери ресурс, щоб прибрати мітки</td>
 </tr>
 <tr>
-<td><code>moreplayers</code></td>
-<td>Пускає більше 32 гравців і тримає радіо однаковим у всіх. Не вимикай його</td>
-</tr>
-<tr>
-<td><code>fix</code></td>
-<td>Обходить помилки гри, про це нижче</td>
-</tr>
-<tr>
-<td><code>cleanup</code> і <code>entity1</code>, <code>entity2</code>...</td>
-<td>Створюють речі для <code>fix</code>. Мають працювати разом із ним</td>
+<td><code>sessionmanager</code></td>
+<td>Впускає гравців у гру. Не вимикай його</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="what-the-fix-resource-repairs"><a href="#what-the-fix-resource-repairs">Що лагодить ресурс fix</a></h2>
+<h2 id="what-the-client-repairs-by-itself"><a href="#what-the-client-repairs-by-itself">Що клієнт виправляє сам</a></h2>
 <ul>
-<li>анімації зміни зброї, стрільби, стрибків і посадки в машину;</li>
-<li>нескінченне відродження;</li>
-<li>шкоду між гравцями, яку губить гра;</li>
-<li>машини й людей, що застигають у повітрі після появи.</li>
+<li>шкоду між гравцями, яку гра губить;</li>
+<li>машини й людей, що застигають у повітрі після появи;</li>
+<li>персонажа, який тягнеться по зброю й ніяк її не дістає;</li>
+<li>стрибок, що не закінчується, і темп стрільби за будь-якої частоти кадрів.</li>
 </ul>
-<p>Щоб не було останнього, створюй речі через його функції:</p>
-<div class="code"><pre><code><span class="kd">local</span><span class="w"> </span><span class="nv">car</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">exports</span><span class="p">.</span><span class="py">fix</span><span class="p">:</span><span class="nf">SpawnCar</span><span class="p">(</span><span class="nv">model</span><span class="p">,</span><span class="w"> </span><span class="nv">x</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="p">,</span><span class="w"> </span><span class="nv">z</span><span class="p">,</span><span class="w"> </span><span class="nv">heading</span><span class="p">)</span>
-<span class="kd">local</span><span class="w"> </span><span class="nv">ped</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">exports</span><span class="p">.</span><span class="py">fix</span><span class="p">:</span><span class="nf">SpawnPed</span><span class="p">(</span><span class="nv">model</span><span class="p">,</span><span class="w"> </span><span class="nv">x</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="p">,</span><span class="w"> </span><span class="nv">z</span><span class="p">,</span><span class="w"> </span><span class="nv">heading</span><span class="p">,</span><span class="w"> </span><span class="nv">roomkey</span><span class="p">)</span>
-<span class="kd">local</span><span class="w"> </span><span class="nv">obj</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">exports</span><span class="p">.</span><span class="py">fix</span><span class="p">:</span><span class="nf">SpawnObject</span><span class="p">(</span><span class="nv">model</span><span class="p">,</span><span class="w"> </span><span class="nv">x</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="p">,</span><span class="w"> </span><span class="nv">z</span><span class="p">,</span><span class="w"> </span><span class="nv">heading</span><span class="p">,</span><span class="w"> </span><span class="nv">roomkey</span><span class="p">)</span>
-<span class="kd">local</span><span class="w"> </span><span class="nv">someone</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">exports</span><span class="p">.</span><span class="py">fix</span><span class="p">:</span><span class="nf">SpawnRandomPed</span><span class="p">(</span><span class="nv">x</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="p">,</span><span class="w"> </span><span class="nv">z</span><span class="p">,</span><span class="w"> </span><span class="nv">heading</span><span class="p">,</span><span class="w"> </span><span class="nv">roomkey</span><span class="p">)</span></code></pre></div>
-<p><code>roomkey</code> потрібен лише в приміщеннях. Перед викликом <a href="cars.html">завантаж модель</a>.</p>
+<p>Ресурси для цього не потрібні, а створювати все можна <a href="cars.html">звичайними нативами</a>.</p>
 <h2 id="after-changing-files"><a href="#after-changing-files">Після зміни файлів</a></h2>
 <p>Перезапусти ресурс командою <a href="rcon.html">rcon</a> <code>restart name</code> або весь сервер.</p>
 <div class="admonition note">
 <p class="admonition-title">Гравці отримують старі файли?</p>
 <p>Зупини сервер, видали все з <code>cache/http-files</code> і запусти знову. Файли запакуються наново.</p>
-</div><nav class="next" aria-label="Сусідні сторінки"><a class="l2" href="trouble.html"><small>Попередня сторінка</small>Помилки та рішення</a><a class="l3" href="moreplayers.html"><small>Наступна сторінка</small>До 150 гравців</a></nav></article></main><nav class="toc" aria-label="На цій сторінці"><b>На цій сторінці</b><a href="#first-start">Перший запуск</a><a href="#how-many-players">Скільки гравців</a><a href="#the-folder">Що в теці</a><a href="#let-others-in">Як пустити інших</a><a href="#what-the-default-server-contains">Що є у стандартному сервері</a><a href="#what-the-fix-resource-repairs">Що лагодить ресурс fix</a><a href="#after-changing-files">Після зміни файлів</a></nav></div>
+</div><nav class="next" aria-label="Сусідні сторінки"><a class="l2" href="trouble.html"><small>Попередня сторінка</small>Помилки та рішення</a><a class="l3" href="moreplayers.html"><small>Наступна сторінка</small>До 150 гравців</a></nav></article></main><nav class="toc" aria-label="На цій сторінці"><b>На цій сторінці</b><a href="#first-start">Перший запуск</a><a href="#how-many-players">Скільки гравців</a><a href="#the-folder">Що в теці</a><a href="#let-others-in">Як пустити інших</a><a href="#what-the-default-server-contains">Що є у стандартному сервері</a><a href="#what-the-client-repairs-by-itself">Що клієнт виправляє сам</a><a href="#after-changing-files">Після зміни файлів</a></nav></div>
 <footer><div class="wrap"><p>CitizenIV: Reborn це проєкт спільноти, який живе завдяки гравцям.</p><p>Не пов'язаний із Rockstar Games і Take-Two Interactive. Grand Theft Auto це їхня торгова марка. Щоб грати, потрібна власна копія GTA IV.</p></div></footer>
 <dialog class="dlg" id="search" aria-label="Пошук"><form><input type="search" placeholder="Що шукаєш?" autocomplete="off" aria-label="Що шукаєш?"></form><div class="hits"></div></dialog>
 <script src="../assets/site-config.js"></script><script>window.L={"Copied":"Готово","Failed":"Не вийшло","Copy":"Копіювати","fractional number, for example 1.0":"дробове число, наприклад 1.0","whole number":"ціле число","true or false":"true або false","text":"текст","ped":"персонаж","car":"машина","object":"предмет","player ID":"ігровий номер гравця","model hash":"хеш моделі","unknown":"невідомо","does nothing":"нічого не робить","hidden parameters":"приховані параметри","doubtful":"сумнівна","This function is empty in GTA IV 1.0.7.0, calling it has no effect.":"У GTA IV 1.0.7.0 ця функція порожня, виклик нічого не дає.","It always returns":"Завжди повертає","Alexander Blade marked it as broken in his list. It has code, but it may do nothing useful or crash the game.":"Alexander Blade позначив її у своєму списку як непрацюючу. Код у ній є, але користі може не бути, або гра вилетить.","The game reads more parameters here than the client passes, so the last ones are lost. To pass them all, call the function directly. Number of parameters:":"Гра читає тут більше параметрів, ніж передає клієнт, тож останні губляться. Щоб передати всі, виклич функцію напряму. Кількість параметрів:","Section":"Розділ","Hash":"Хеш","Original name":"Оригінальна назва","Player ID":"Ігровий номер","Accepts IDs above 31 on servers with more than 32 slots":"Приймає номери понад 31 на серверах, де більше ніж 32 місця","Description and examples":"Опис і приклади","Found":"Знайдено","Nothing found. Try part of a name, for example car or blip.":"Нічого не знайдено. Спробуй частину назви, наприклад car або blip.","Nothing found. Try another word or a function name.":"Нічого не знайдено. Спробуй інше слово або назву функції."}</script><script src="../assets/app.js"></script></body></html>
